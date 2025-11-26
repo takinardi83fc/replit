@@ -17,21 +17,21 @@ export default function HomePage() {
       iconBgColor: '#DBEAFE',
       title: '음양오행 테스트',
       description: '나의 오행 밸런스를 알아보고 성향을 체크해보세요',
-      href: '/yin-yang-five-elements.html',
+      href: '/five-elements-test',
     },
     {
       emoji: '🌙',
       iconBgColor: '#FCE7F3',
       title: '사주 테스트',
       description: '태어난 날로 보는 나의 기질과 기본 운',
-      href: '/saju.html',
+      href: '/saju-test',
     },
     {
       emoji: '💼',
       iconBgColor: '#FEF3C7',
       title: '직업 적합도 테스트',
       description: '내 성향에 딱 맞는 직업 스타일 찾기',
-      href: '/job-test.html',
+      href: '/job-test',
     },
     {
       emoji: '✨',
@@ -45,7 +45,7 @@ export default function HomePage() {
       iconBgColor: '#E5E7EB',
       title: '더 많은 테스트 준비 중',
       description: '곧 더 많은 자기이해 컨텐츠가 추가될 예정이에요.',
-      href: '#',
+      href: '/coming-soon',
       isComingSoon: true,
     },
   ];
