@@ -4,7 +4,13 @@
 
 LET ME KNOW ME is a Korean-language self-discovery platform that provides a centralized hub for various personality and aptitude assessment tests. The application offers a gentle, pastel-themed user experience designed to help users explore different aspects of their personality through tests including MBTI, Enneagram, and other personality frameworks.
 
-The platform is built as a single-page application with a card-based navigation system, where users can browse available tests from a homepage and navigate to individual test experiences. Each test provides a multi-question assessment followed by personalized results.
+The platform is built as a single-page application with a card-based navigation system. Users browse available tests from the homepage and navigate to individual test experiences. Each test provides a multi-question assessment followed by personalized, detailed results.
+
+**Current Status (November 2024)**: Two fully functional tests are live:
+- MBTI test (16 questions, 16 personality types)
+- Enneagram test (10 questions, 9 personality types)
+
+Additional test placeholders (음양오행, 사주, 직업적합도) are displayed on the homepage for future implementation.
 
 ## User Preferences
 
@@ -59,9 +65,16 @@ Preferred communication style: Simple, everyday language.
 **Database Configuration**: Drizzle configured for PostgreSQL dialect with the Neon serverless driver. Migration files stored in the `migrations` directory.
 
 **Data Models**: 
-- Test questions stored as TypeScript constants in data files
+- Test questions stored as TypeScript constants in data files (`client/src/data/`)
 - Results calculated client-side from user responses
-- No persistent storage of test results in current implementation
+- No persistent storage of test results - tests are single-session experiences
+- No user accounts or authentication required
+
+**Test Data Files**:
+- `mbti-questions.ts` - 16 MBTI questions with two options each
+- `mbti-results.ts` - 16 personality type descriptions with characteristics, strengths, and weaknesses
+- `enneagram-questions.ts` - 10 Enneagram questions with 9 options each
+- `enneagram-results.ts` - 9 type descriptions with characteristics, strengths, weaknesses, and growth paths
 
 ### Test Implementation Pattern
 
@@ -73,9 +86,9 @@ Each personality test follows a consistent pattern:
 4. **Result Calculation**: Algorithm to determine personality type from answer distribution
 5. **Result Display**: Detailed presentation of personality type with characteristics, strengths, and weaknesses
 
-**MBTI Test**: 20 questions across 4 dimensions (E/I, S/N, T/F, J/P), calculated by tallying responses per dimension.
+**MBTI Test**: 16 questions across 4 dimensions (E/I, S/N, T/F, J/P). Each question presents two options that map to opposite ends of a dimension. The result is calculated by tallying responses per dimension and determining the dominant side for each, producing one of 16 personality types (e.g., ISTJ, ENFP).
 
-**Enneagram Test**: 10 questions mapping to 9 personality types, calculated by finding the type with most selections.
+**Enneagram Test**: 10 questions with 9 options each. Each option maps to one of the 9 Enneagram types. The result is calculated by counting selections per type and identifying the type with the most votes. The test tracks answers per question (not aggregate scores) to properly handle backward navigation and answer changes.
 
 ## External Dependencies
 
