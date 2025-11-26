@@ -10,7 +10,7 @@ export default function HomePage() {
       iconBgColor: '#E9D5FF',
       title: 'MBTI 테스트',
       description: '16가지 성격유형으로 나를 분석해보는 기본 심리테스트',
-      href: '/mbti.html',
+      href: '/mbti-test',
     },
     {
       emoji: '☯️',
@@ -38,7 +38,7 @@ export default function HomePage() {
       iconBgColor: '#D1FAE5',
       title: '에니어그램 테스트',
       description: '9가지 성격 유형으로 보는 나의 깊은 성향',
-      href: '/enneagram.html',
+      href: '/enneagram-test',
     },
     {
       emoji: '🔮',
