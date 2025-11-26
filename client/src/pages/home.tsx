@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Header from '@/components/Header';
 import IntroCard from '@/components/IntroCard';
 import TestCard from '@/components/TestCard';
@@ -50,27 +51,73 @@ export default function HomePage() {
     },
   ];
 
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = 'https://ads-partners.coupang.com/g.js';
+    script.async = true;
+    document.head.appendChild(script);
+
+    const loadBanners = () => {
+      if (window.PartnersCoupang) {
+        new window.PartnersCoupang.G({
+          id: 930335,
+          trackingCode: 'AF0734094',
+          subId: null,
+          template: 'carousel',
+          width: '140',
+          height: '680'
+        });
+      }
+    };
+
+    script.onload = loadBanners;
+    if (document.readyState === 'complete') {
+      loadBanners();
+    }
+
+    return () => {
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
+      }
+    };
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
       
-      <main className="flex-1 container mx-auto px-6 py-12">
-        <div className="max-w-4xl mx-auto mb-12">
-          <IntroCard />
-        </div>
+      <main className="flex-1 w-full">
+        <div className="flex justify-center gap-4 lg:gap-6 px-2 md:px-6 py-12">
+          {/* Left Banner - Hidden on mobile and tablet */}
+          <div className="hidden lg:flex lg:w-[140px] lg:flex-shrink-0 justify-center sticky top-24 h-fit">
+            <div id="coupang-left-banner" style={{ width: '140px' }}></div>
+          </div>
 
-        <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
-          {tests.map((test, index) => (
-            <TestCard
-              key={index}
-              emoji={test.emoji}
-              iconBgColor={test.iconBgColor}
-              title={test.title}
-              description={test.description}
-              href={test.href}
-              isComingSoon={test.isComingSoon}
-            />
-          ))}
+          {/* Main Content */}
+          <div className="flex-1 max-w-4xl">
+            <div className="mb-12">
+              <IntroCard />
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+              {tests.map((test, index) => (
+                <TestCard
+                  key={index}
+                  emoji={test.emoji}
+                  iconBgColor={test.iconBgColor}
+                  title={test.title}
+                  description={test.description}
+                  href={test.href}
+                  isComingSoon={test.isComingSoon}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Right Banner - Hidden on mobile and tablet */}
+          <div className="hidden lg:flex lg:w-[140px] lg:flex-shrink-0 justify-center sticky top-24 h-fit">
+            <div id="coupang-right-banner" style={{ width: '140px' }}></div>
+          </div>
         </div>
       </main>
 
