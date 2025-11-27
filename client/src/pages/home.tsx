@@ -91,7 +91,7 @@ export default function HomePage() {
       title: '내향·외향 성향 테스트',
       description: '당신은 내향인일까, 외향인일까? 에너지 원천을 확인해보세요',
       href: '/introvert-extrovert-test',
-      isComingSoon: true,
+      isComingSoon: false,
     },
     {
       emoji: '💎',

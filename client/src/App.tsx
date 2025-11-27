@@ -25,6 +25,8 @@ import TrueColorTestPage from "@/pages/truecolor-test";
 import TrueColorResultPage from "@/pages/truecolor-result";
 import DISCTestPage from "@/pages/disc-test";
 import DISCResultPage from "@/pages/disc-result";
+import IntrovertExtrovertTestPage from "@/pages/introvert-extrovert-test";
+import IntrovertExtrovertResultPage from "@/pages/introvert-extrovert-result";
 import ComingSoonPage from "@/pages/coming-soon";
 import NotFound from "@/pages/not-found";
 
@@ -52,6 +54,8 @@ function Router() {
       <Route path="/truecolor-result" component={TrueColorResultPage} />
       <Route path="/disc-test" component={DISCTestPage} />
       <Route path="/disc-result" component={DISCResultPage} />
+      <Route path="/introvert-extrovert-test" component={IntrovertExtrovertTestPage} />
+      <Route path="/introvert-extrovert-result" component={IntrovertExtrovertResultPage} />
       <Route path="/coming-soon" component={ComingSoonPage} />
       <Route component={NotFound} />
     </Switch>
