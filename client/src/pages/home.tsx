@@ -96,10 +96,10 @@ export default function HomePage() {
     {
       emoji: '💎',
       iconBgColor: '#FFFACD',
-      title: '감정지능 테스트',
-      description: '감정 인식·조절·공감 능력으로 보는 당신의 감정지능 수준',
-      href: '/emotional-intelligence-test',
-      isComingSoon: true,
+      title: '감정지능(EQ) 성향 테스트',
+      description: '자기인식·자기조절·사회적 인식·관계관리로 보는 당신의 감정지능 유형',
+      href: '/eq-test',
+      isComingSoon: false,
     },
     {
       emoji: '🧪',

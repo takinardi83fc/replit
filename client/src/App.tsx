@@ -27,6 +27,8 @@ import DISCTestPage from "@/pages/disc-test";
 import DISCResultPage from "@/pages/disc-result";
 import IntrovertExtrovertTestPage from "@/pages/introvert-extrovert-test";
 import IntrovertExtrovertResultPage from "@/pages/introvert-extrovert-result";
+import EQTestPage from "@/pages/eq-test";
+import EQResultPage from "@/pages/eq-result";
 import ComingSoonPage from "@/pages/coming-soon";
 import NotFound from "@/pages/not-found";
 
@@ -56,6 +58,8 @@ function Router() {
       <Route path="/disc-result" component={DISCResultPage} />
       <Route path="/introvert-extrovert-test" component={IntrovertExtrovertTestPage} />
       <Route path="/introvert-extrovert-result" component={IntrovertExtrovertResultPage} />
+      <Route path="/eq-test" component={EQTestPage} />
+      <Route path="/eq-result" component={EQResultPage} />
       <Route path="/coming-soon" component={ComingSoonPage} />
       <Route component={NotFound} />
     </Switch>
