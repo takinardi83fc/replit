@@ -21,6 +21,8 @@ import SociopathyTestPage from "@/pages/sociopathy-test";
 import SociopathyResultPage from "@/pages/sociopathy-result";
 import PsychopathyTestPage from "@/pages/psychopathy-test";
 import PsychopathyResultPage from "@/pages/psychopathy-result";
+import TrueColorTestPage from "@/pages/truecolor-test";
+import TrueColorResultPage from "@/pages/truecolor-result";
 import ComingSoonPage from "@/pages/coming-soon";
 import NotFound from "@/pages/not-found";
 
@@ -44,6 +46,8 @@ function Router() {
       <Route path="/sociopathy-result" component={SociopathyResultPage} />
       <Route path="/psychopathy-test" component={PsychopathyTestPage} />
       <Route path="/psychopathy-result" component={PsychopathyResultPage} />
+      <Route path="/truecolor-test" component={TrueColorTestPage} />
+      <Route path="/truecolor-result" component={TrueColorResultPage} />
       <Route path="/coming-soon" component={ComingSoonPage} />
       <Route component={NotFound} />
     </Switch>

@@ -74,8 +74,8 @@ export default function HomePage() {
       iconBgColor: '#F3D1FF',
       title: 'True Colors 성격 테스트',
       description: '4가지 색상으로 나의 성격 유형과 커뮤니케이션 스타일을 알아보세요',
-      href: '/true-colors-test',
-      isComingSoon: true,
+      href: '/truecolor-test',
+      isComingSoon: false,
     },
     {
       emoji: '🔄',
