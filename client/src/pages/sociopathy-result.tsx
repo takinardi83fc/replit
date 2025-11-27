@@ -74,7 +74,7 @@ export default function SociopathyResultPage() {
                 title="당신의 공감·자기중심성 스펙트럼"
                 leftLabel="공감"
                 rightLabel="자기중심"
-                value={(empathy / (empathy + egocentric)) * 100}
+                value={(egocentric / (empathy + egocentric)) * 100}
                 leftColor="#D1FAE5"
                 rightColor="#FCE7F3"
               />

@@ -83,7 +83,7 @@ export default function IntrovertExtrovertResultPage() {
                 title="당신의 에너지 성향"
                 leftLabel="내향"
                 rightLabel="외향"
-                value={(intro / (intro + extra)) * 100}
+                value={(extra / (intro + extra)) * 100}
                 leftColor="#E9D5FF"
                 rightColor="#FCD34D"
               />
