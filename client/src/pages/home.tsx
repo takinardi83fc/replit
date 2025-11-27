@@ -52,8 +52,8 @@ export default function HomePage() {
   ];
 
   useEffect(() => {
-    if (window.initCoupangBanners) {
-      window.initCoupangBanners();
+    if (typeof window !== 'undefined' && (window as any).initCoupangBanners) {
+      (window as any).initCoupangBanners();
     }
   }, []);
 

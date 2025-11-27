@@ -25,9 +25,6 @@
       }
     </script>
     <style>
-      @media (max-width: 1024px) {
-        #coupang-left, #coupang-right { display: none !important; }
-      }
       #coupang-left, #coupang-right {
         position: fixed;
         top: 100px;
@@ -36,8 +33,17 @@
         z-index: 40;
         overflow: auto;
       }
-      #coupang-left { left: 16px; }
-      #coupang-right { right: 16px; }
+      #coupang-left { left: 8px; }
+      #coupang-right { right: 8px; }
+      @media (max-width: 768px) {
+        #coupang-left, #coupang-right {
+          width: 100px;
+          height: 500px;
+          top: 120px;
+        }
+        #coupang-left { left: 4px; }
+        #coupang-right { right: 4px; }
+      }
     </style>
   </head>
   <body>
