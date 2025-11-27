@@ -83,7 +83,7 @@ export default function HomePage() {
       title: 'DISC 행동 유형 테스트',
       description: '주도형·영향형·안정형·신중형 중 나의 행동 패턴을 파악하세요',
       href: '/disc-test',
-      isComingSoon: true,
+      isComingSoon: false,
     },
     {
       emoji: '🌊',
