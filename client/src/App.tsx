@@ -39,6 +39,8 @@ import InnerPersonaTestPage from "@/pages/innerpersona-test";
 import InnerPersonaResultPage from "@/pages/innerpersona-result";
 import ShadowPersonaTestPage from "@/pages/shadowpersona-test";
 import ShadowPersonaResultPage from "@/pages/shadowpersona-result";
+import OverloadTestPage from "@/pages/overload-test";
+import OverloadResultPage from "@/pages/overload-result";
 import ComingSoonPage from "@/pages/coming-soon";
 import NotFound from "@/pages/not-found";
 
@@ -80,6 +82,8 @@ function Router() {
       <Route path="/innerpersona-result" component={InnerPersonaResultPage} />
       <Route path="/shadowpersona-test" component={ShadowPersonaTestPage} />
       <Route path="/shadowpersona-result" component={ShadowPersonaResultPage} />
+      <Route path="/overload-test" component={OverloadTestPage} />
+      <Route path="/overload-result" component={OverloadResultPage} />
       <Route path="/coming-soon" component={ComingSoonPage} />
       <Route component={NotFound} />
     </Switch>

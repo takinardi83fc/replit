@@ -141,6 +141,14 @@ export default function HomePage() {
       href: '/shadowpersona-test',
       isComingSoon: false,
     },
+    {
+      emoji: '💫',
+      iconBgColor: '#FEE2E2',
+      title: '감정 과부하 테스트',
+      description: '민감형·흡수형·균형형·차단형 중 당신의 감정 처리 방식을 알아보세요',
+      href: '/overload-test',
+      isComingSoon: false,
+    },
   ];
 
   return (
