@@ -3,6 +3,18 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { getEnneagramProfile } from '@/data/enneagramProfiles';
+
+const typeNames: Record<number, string> = {
+  1: '개혁가',
+  2: '조력가',
+  3: '성취자',
+  4: '예술가',
+  5: '탐구자',
+  6: '충성가',
+  7: '열광가',
+  8: '도전자',
+  9: '평화주의자'
+};
 import { 
   Home, 
   RotateCcw,
@@ -170,7 +182,7 @@ export default function EnneagramResultPage() {
               <div className="space-y-3" data-testid="list-good-types">
                 {profile.goodTypes.map((item, index) => (
                   <div key={index} className="bg-background/50 rounded-lg p-4">
-                    <h4 className="font-semibold text-foreground mb-1">유형 {item.type}</h4>
+                    <h4 className="font-semibold text-foreground mb-1">유형 {item.type} {typeNames[item.type]}</h4>
                     <p className="text-muted-foreground text-sm">{item.reason}</p>
                   </div>
                 ))}
@@ -183,7 +195,7 @@ export default function EnneagramResultPage() {
               <div className="space-y-3" data-testid="list-bad-types">
                 {profile.badTypes.map((item, index) => (
                   <div key={index} className="bg-background/50 rounded-lg p-4">
-                    <h4 className="font-semibold text-foreground mb-1">유형 {item.type}</h4>
+                    <h4 className="font-semibold text-foreground mb-1">유형 {item.type} {typeNames[item.type]}</h4>
                     <p className="text-muted-foreground text-sm">{item.reason}</p>
                   </div>
                 ))}
