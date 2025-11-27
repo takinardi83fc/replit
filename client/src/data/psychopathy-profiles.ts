@@ -164,16 +164,17 @@ export const psychopathyProfiles: Record<string, PsychopathyProfile> = {
 };
 
 export function getPsychopathyProfile(impulsivityScore: number, riskSeekingScore: number): PsychopathyProfile | null {
-  const maxScore = 40;
-  const impulsivityPercent = (impulsivityScore / maxScore) * 100;
-  const riskSeekingPercent = (riskSeekingScore / maxScore) * 100;
+  const impulsivityMax = 30;
+  const riskSeekingMax = 50;
+  const impulsivityPercent = (impulsivityScore / impulsivityMax) * 100;
+  const riskSeekingPercent = (riskSeekingScore / riskSeekingMax) * 100;
 
   // Dark 4 types
   if (impulsivityPercent >= 70 && riskSeekingPercent >= 70) {
     return psychopathyProfiles['adrenaline-chaser'];
   } else if (impulsivityPercent >= 60 && riskSeekingPercent >= 55) {
     return psychopathyProfiles['impulse-breaker'];
-  } else if (impulsivityPercent >= 45 && impulsivityPercent < 70 && riskSeekingPercent >= 50 && riskSeekingPercent < 70) {
+  } else if (impulsivityPercent >= 45 && impulsivityPercent < 70 && riskSeekingPercent >= 45 && riskSeekingPercent < 70) {
     return psychopathyProfiles['equilibrium-seeker'];
   } else if (impulsivityPercent >= 50 && riskSeekingPercent >= 60 && impulsivityPercent <= 65) {
     return psychopathyProfiles['controlled-predator'];

@@ -70,16 +70,16 @@ export default function PsychopathyResultPage() {
             
             <SectionCard>
               <SectionTitle icon={Target}>나의 결정 스타일 분석</SectionTitle>
-              <p className="text-foreground leading-relaxed whitespace-pre-line">{profile.decisionStyle}</p>
+              <p className="text-foreground leading-relaxed whitespace-pre-line">{profile.coreEnergyDescription}</p>
             </SectionCard>
 
             <SectionCard>
               <SectionTitle icon={Lightbulb}>위험추구로 인한 장점</SectionTitle>
               <ul className="space-y-3" data-testid="list-advantages">
-                {profile.advantages.map((advantage, index) => (
+                {profile.strengths.map((strength, index) => (
                   <li key={index} className="flex items-start gap-3 text-foreground">
                     <span className="text-green-500 mt-1">✓</span>
-                    <span className="leading-relaxed">{advantage}</span>
+                    <span className="leading-relaxed">{strength}</span>
                   </li>
                 ))}
               </ul>
@@ -88,10 +88,10 @@ export default function PsychopathyResultPage() {
             <SectionCard>
               <SectionTitle icon={AlertTriangle}>위험추구로 인한 단점</SectionTitle>
               <ul className="space-y-3" data-testid="list-disadvantages">
-                {profile.disadvantages.map((disadvantage, index) => (
+                {profile.cautions.map((caution, index) => (
                   <li key={index} className="flex items-start gap-3 text-foreground">
                     <span className="text-amber-500 mt-1">!</span>
-                    <span className="leading-relaxed">{disadvantage}</span>
+                    <span className="leading-relaxed">{caution}</span>
                   </li>
                 ))}
               </ul>

@@ -82,7 +82,6 @@ export default function HomePage() {
                 title={test.title}
                 description={test.description}
                 href={test.href}
-                isComingSoon={test.isComingSoon}
               />
             ))}
           </div>

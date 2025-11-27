@@ -133,9 +133,10 @@ export const sociopathyProfiles: Record<string, SociopathyProfile> = {
 };
 
 export function getSociopathyProfile(empathyScore: number, egocentricScore: number): SociopathyProfile | null {
-  const maxScore = 40;
-  const empathyPercent = (empathyScore / maxScore) * 100;
-  const egocentricPercent = (egocentricScore / maxScore) * 100;
+  const empathyMax = 40;
+  const egocentricMax = 40;
+  const empathyPercent = (empathyScore / empathyMax) * 100;
+  const egocentricPercent = (egocentricScore / egocentricMax) * 100;
 
   if (empathyPercent >= 70) {
     return sociopathyProfiles['warm-empath'];
