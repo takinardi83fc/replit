@@ -29,6 +29,7 @@ export default function HomePage() {
     { emoji: '🏆', iconBgColor: '#FEF3C7', key: 'competition', href: '/competition-test', isComingSoon: false },
     { emoji: '💕', iconBgColor: '#FFD1DC', key: 'compatibility', href: '/compatibility-test', isComingSoon: false },
     { emoji: '🧠', iconBgColor: '#FFE5CC', key: 'adhd', href: '/adhd-test', isComingSoon: false },
+    { emoji: '🎯', iconBgColor: '#E9D5FF', key: 'borderlineStyle', href: '/borderline-style-test', isComingSoon: false },
   ].map((test) => ({
     ...test,
     title: t(`tests.${test.key}.title`),

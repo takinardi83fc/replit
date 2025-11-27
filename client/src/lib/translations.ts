@@ -124,6 +124,10 @@ export const ko = {
       title: 'ADHD 성향 체크',
       description: '집중·산만·충동 성향을 가볍게 점검해보세요',
     },
+    borderlineStyle: {
+      title: '경계성 지능성향 체크(자기이해용)',
+      description: '나는 어떤 방식으로 생각하고 배우는 사람인지 가볍게 확인해보세요',
+    },
   },
   footer: {
     disclaimer: '이 테스트는 자기 성향을 탐색하기 위한 엔터테인먼트용이며, 심리적 진단이 아닙니다',
@@ -255,6 +259,10 @@ export const en = {
     adhd: {
       title: 'ADHD Trait Check',
       description: 'Lightly assess your focus, attention, and impulsivity traits',
+    },
+    borderlineStyle: {
+      title: 'Borderline Intelligence Style Check',
+      description: 'Lightly check how you think and learn',
     },
   },
   footer: {

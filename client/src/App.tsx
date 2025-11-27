@@ -49,6 +49,8 @@ import CompatibilityTestPage from "@/pages/compatibility-test";
 import CompatibilityResultPage from "@/pages/compatibility-result";
 import ADHDTestPage from "@/pages/adhd-test";
 import ADHDResultPage from "@/pages/adhd-result";
+import BorderlineStyleTestPage from "@/pages/borderline-style-test";
+import BorderlineStyleResultPage from "@/pages/borderline-style-result";
 import ComingSoonPage from "@/pages/coming-soon";
 import NotFound from "@/pages/not-found";
 
@@ -98,6 +100,8 @@ function Router() {
       <Route path="/compatibility-result" component={CompatibilityResultPage} />
       <Route path="/adhd-test" component={ADHDTestPage} />
       <Route path="/adhd-result" component={ADHDResultPage} />
+      <Route path="/borderline-style-test" component={BorderlineStyleTestPage} />
+      <Route path="/borderline-style-result" component={BorderlineStyleResultPage} />
       <Route path="/coming-soon" component={ComingSoonPage} />
       <Route component={NotFound} />
     </Switch>
