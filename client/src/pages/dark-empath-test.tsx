@@ -11,12 +11,16 @@ export default function DarkEmpathTestPage() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [empathyScore, setEmpathyScore] = useState(0);
   const [influenceScore, setInfluenceScore] = useState(0);
+  const [answers, setAnswers] = useState<Record<number, number>>({});
 
   const currentQuestion = darkEmpathQuestions[currentQuestionIndex];
   const progress = ((currentQuestionIndex + 1) / darkEmpathQuestions.length) * 100;
   const isLastQuestion = currentQuestionIndex === darkEmpathQuestions.length - 1;
 
   const handleScore = (points: number) => {
+    const newAnswers = { ...answers, [currentQuestion.id]: points };
+    setAnswers(newAnswers);
+
     if (currentQuestion.type === 'empathy') {
       setEmpathyScore(empathyScore + points);
     } else {
@@ -39,6 +43,17 @@ export default function DarkEmpathTestPage() {
 
   const handlePrevious = () => {
     if (currentQuestionIndex > 0) {
+      const prevQuestion = darkEmpathQuestions[currentQuestionIndex - 1];
+      const prevAnswer = answers[prevQuestion.id];
+      
+      if (prevAnswer) {
+        if (prevQuestion.type === 'empathy') {
+          setEmpathyScore(empathyScore - prevAnswer);
+        } else {
+          setInfluenceScore(influenceScore - prevAnswer);
+        }
+      }
+      
       setCurrentQuestionIndex(currentQuestionIndex - 1);
     }
   };

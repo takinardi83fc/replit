@@ -70,12 +70,16 @@ export default function DarkEmpathResultPage() {
             
             <SectionCard>
               <SectionTitle icon={Heart}>기본 성향 분석</SectionTitle>
-              <p className="text-foreground leading-relaxed whitespace-pre-line">{profile.basicPersonality}</p>
+              <p className="text-foreground leading-relaxed whitespace-pre-line" data-testid="text-personality">
+                {profile.basicPersonality}
+              </p>
             </SectionCard>
 
             <SectionCard>
               <SectionTitle icon={Heart}>관계 스타일</SectionTitle>
-              <p className="text-foreground leading-relaxed whitespace-pre-line">{profile.relationshipStyle}</p>
+              <p className="text-foreground leading-relaxed whitespace-pre-line" data-testid="text-relationships">
+                {profile.relationshipStyle}
+              </p>
             </SectionCard>
 
             <SectionCard>
@@ -104,7 +108,9 @@ export default function DarkEmpathResultPage() {
 
             <SectionCard>
               <SectionTitle icon={Target}>성장 방향 & 조언</SectionTitle>
-              <p className="text-foreground leading-relaxed whitespace-pre-line">{profile.growthAdvice}</p>
+              <p className="text-foreground leading-relaxed whitespace-pre-line" data-testid="text-growth">
+                {profile.growthAdvice}
+              </p>
             </SectionCard>
 
             <SectionCard>
