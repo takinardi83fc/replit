@@ -49,7 +49,7 @@ export default function TestCard({
         <h3 className="text-lg md:text-xl font-semibold text-foreground mb-3" data-testid={`text-title-${title.toLowerCase().replace(/\s+/g, '-')}`}>
           {title}
         </h3>
-        <p className="text-sm md:text-base text-muted-foreground leading-relaxed" data-testid={`text-description-${title.toLowerCase().replace(/\s+/g, '-')}`}>
+        <p className="text-sm md:text-base text-muted-foreground leading-relaxed whitespace-pre-line" data-testid={`text-description-${title.toLowerCase().replace(/\s+/g, '-')}`}>
           {description}
         </p>
       </CardContent>

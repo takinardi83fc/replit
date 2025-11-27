@@ -125,8 +125,8 @@ export const ko = {
       description: '집중·산만·충동 성향을 가볍게 점검해보세요',
     },
     borderlineStyle: {
-      title: '경계성 지능성향 체크(자기이해용)',
-      description: '나는 어떤 방식으로 생각하고 배우는 사람인지 가볍게 확인해보세요',
+      title: '경계성 지능성향 체크',
+      description: '나는 어떤 방식으로 생각하고 배우는 사람인지 가볍게 확인해보세요\n(자기이해용)',
     },
   },
   footer: {
@@ -262,7 +262,7 @@ export const en = {
     },
     borderlineStyle: {
       title: 'Borderline Intelligence Style Check',
-      description: 'Lightly check how you think and learn',
+      description: 'Lightly check how you think and learn\n(For self-understanding)',
     },
   },
   footer: {
