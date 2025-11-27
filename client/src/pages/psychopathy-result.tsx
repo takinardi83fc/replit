@@ -27,9 +27,9 @@ export default function PsychopathyResultPage() {
   const [, setLocation] = useLocation();
   
   const params = new URLSearchParams(window.location.search);
-  const impulsivity = parseInt(params.get('impulsivity') || '0');
-  const riskSeeking = parseInt(params.get('riskSeeking') || '0');
-  const profile = getPsychopathyProfile(impulsivity, riskSeeking);
+  const score = parseInt(params.get('score') || '48');
+  const spectrumValue = ((score - 16) / 64) * 100;
+  const profile = getPsychopathyProfile(score);
 
   if (!profile) {
     return (
@@ -74,7 +74,7 @@ export default function PsychopathyResultPage() {
                 title="당신의 의사결정 스타일"
                 leftLabel="신중함"
                 rightLabel="위험추구"
-                value={(riskSeeking / (impulsivity + riskSeeking)) * 100}
+                value={spectrumValue}
                 leftColor="#DBEAFE"
                 rightColor="#FCD34D"
               />

@@ -9,8 +9,7 @@ import { ArrowLeft } from 'lucide-react';
 export default function PsychopathyTestPage() {
   const [, setLocation] = useLocation();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [impulsivityScore, setImpulsivityScore] = useState(0);
-  const [riskSeekingScore, setRiskSeekingScore] = useState(0);
+  const [totalScore, setTotalScore] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
 
   const currentQuestion = psychopathyQuestions[currentQuestionIndex];
@@ -21,28 +20,18 @@ export default function PsychopathyTestPage() {
     const newAnswers = { ...answers, [currentQuestion.id]: points };
     setAnswers(newAnswers);
 
-    if ([1, 3, 5, 7, 9, 11, 13, 15].includes(currentQuestion.id)) {
-      setImpulsivityScore(impulsivityScore + points);
-    } else {
-      setRiskSeekingScore(riskSeekingScore + points);
-    }
+    const newTotalScore = totalScore + points;
+    setTotalScore(newTotalScore);
 
     if (isLastQuestion) {
-      navigateToResults(
-        [1, 3, 5, 7, 9, 11, 13, 15].includes(currentQuestion.id)
-          ? impulsivityScore + points
-          : impulsivityScore,
-        [1, 3, 5, 7, 9, 11, 13, 15].includes(currentQuestion.id)
-          ? riskSeekingScore
-          : riskSeekingScore + points
-      );
+      navigateToResults(newTotalScore);
     } else {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
   };
 
-  const navigateToResults = (finalImpulsivity: number, finalRiskSeeking: number) => {
-    setLocation(`/psychopathy-result?impulsivity=${finalImpulsivity}&riskSeeking=${finalRiskSeeking}`);
+  const navigateToResults = (finalTotal: number) => {
+    setLocation(`/psychopathy-result?score=${finalTotal}`);
   };
 
   const handlePrevious = () => {
@@ -51,11 +40,7 @@ export default function PsychopathyTestPage() {
       const prevAnswer = answers[prevQuestion.id];
       
       if (prevAnswer) {
-        if ([1, 3, 5, 7, 9, 11, 13, 15].includes(prevQuestion.id)) {
-          setImpulsivityScore(impulsivityScore - prevAnswer);
-        } else {
-          setRiskSeekingScore(riskSeekingScore - prevAnswer);
-        }
+        setTotalScore(totalScore - prevAnswer);
       }
       
       setCurrentQuestionIndex(currentQuestionIndex - 1);
