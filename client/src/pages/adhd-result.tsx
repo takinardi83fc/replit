@@ -94,7 +94,7 @@ export default function ADHDResultPage() {
                 title={language === 'ko' ? '당신의 성향 스펙트럼' : 'Your Trait Spectrum'}
                 leftLabel={language === 'ko' ? '집중' : 'Focus'}
                 rightLabel={language === 'ko' ? 'ADHD 성향' : 'ADHD Tendency'}
-                value={(distractionScore + impulsivityScore) / (focusScore + distractionScore + impulsivityScore) * 100}
+                value={focusScore / (focusScore + distractionScore + impulsivityScore) * 100}
                 leftColor="#E9D5FF"
                 rightColor="#FCD34D"
               />

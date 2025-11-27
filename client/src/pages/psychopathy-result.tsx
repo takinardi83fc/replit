@@ -74,7 +74,7 @@ export default function PsychopathyResultPage() {
                 title="당신의 의사결정 스타일"
                 leftLabel="신중함"
                 rightLabel="위험추구"
-                value={(riskSeeking / (impulsivity + riskSeeking)) * 100}
+                value={(impulsivity / (impulsivity + riskSeeking)) * 100}
                 leftColor="#DBEAFE"
                 rightColor="#FCD34D"
               />

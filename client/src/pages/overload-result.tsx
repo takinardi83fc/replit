@@ -85,7 +85,7 @@ export default function OverloadResultPage() {
                 title="당신의 감정 처리 스타일"
                 leftLabel="차단형"
                 rightLabel="흡수형"
-                value={(absorber / (sensitivity + absorber + balanced + blocker)) * 100}
+                value={(blocker / (sensitivity + absorber + balanced + blocker)) * 100}
                 leftColor="#DBEAFE"
                 rightColor="#D1FAE5"
               />

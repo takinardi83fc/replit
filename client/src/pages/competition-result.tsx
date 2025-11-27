@@ -85,7 +85,7 @@ export default function CompetitionResultPage() {
                 title="당신의 경쟁 성향 스펙트럼"
                 leftLabel="낮은 경쟁"
                 rightLabel="높은 경쟁"
-                value={((strategic + fire) / (fire + strategic + balanced + harmonizer)) * 100}
+                value={((balanced + harmonizer) / (fire + strategic + balanced + harmonizer)) * 100}
                 leftColor="#D1FAE5"
                 rightColor="#FCD34D"
               />

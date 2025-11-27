@@ -97,7 +97,7 @@ export default function BorderlineStyleResultPage() {
                 title={language === 'ko' ? '당신의 처리 스타일 스펙트럼' : 'Your Processing Style'}
                 leftLabel={language === 'ko' ? '직관,속도 중심' : 'Intuitive, Speed'}
                 rightLabel={language === 'ko' ? '심층·경계선' : 'Deep, Borderline'}
-                value={(processingSpeed / 9) * 100}
+                value={(9 - processingSpeed) / 9 * 100}
                 leftColor="#FCD34D"
                 rightColor="#E9D5FF"
               />

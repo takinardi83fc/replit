@@ -85,7 +85,7 @@ export default function DopamineResultPage() {
                 title="당신의 자극 추구 성향"
                 leftLabel="낮은 자극"
                 rightLabel="높은 자극"
-                value={((stimulation + instant + reward) / (reward + stimulation + boredom + instant)) * 100}
+                value={((boredom + reward) / (reward + stimulation + boredom + instant)) * 100}
                 leftColor="#DBEAFE"
                 rightColor="#FCD34D"
               />
