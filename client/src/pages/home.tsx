@@ -47,6 +47,20 @@ export default function HomePage() {
       description: '타인의 감정을 얼마나 잘 느끼고 공감하는지 가볍게 점검해보세요',
       href: '/empathy-test',
     },
+    {
+      emoji: '🧬',
+      iconBgColor: '#E8D5FF',
+      title: '소시오패스 성향 체크',
+      description: '공감·도덕성·타인 배려 수준을 가볍게 점검해보세요',
+      href: '/sociopathy-test',
+    },
+    {
+      emoji: '⚡',
+      iconBgColor: '#FCD34D',
+      title: '사이코패스 성향 체크',
+      description: '나는 신중형일까, 충동형일까? 내 위험추구 성향을 확인해보세요',
+      href: '/psychopathy-test',
+    },
   ];
 
   return (

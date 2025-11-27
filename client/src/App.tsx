@@ -17,6 +17,10 @@ import JobTestPage from "@/pages/job-test";
 import JobResultPage from "@/pages/job-result";
 import EmpathyTestPage from "@/pages/empathy-test";
 import EmpathyResultPage from "@/pages/empathy-result";
+import SociopathyTestPage from "@/pages/sociopathy-test";
+import SociopathyResultPage from "@/pages/sociopathy-result";
+import PsychopathyTestPage from "@/pages/psychopathy-test";
+import PsychopathyResultPage from "@/pages/psychopathy-result";
 import ComingSoonPage from "@/pages/coming-soon";
 import NotFound from "@/pages/not-found";
 
@@ -36,6 +40,10 @@ function Router() {
       <Route path="/job-result" component={JobResultPage} />
       <Route path="/empathy-test" component={EmpathyTestPage} />
       <Route path="/empathy-result" component={EmpathyResultPage} />
+      <Route path="/sociopathy-test" component={SociopathyTestPage} />
+      <Route path="/sociopathy-result" component={SociopathyResultPage} />
+      <Route path="/psychopathy-test" component={PsychopathyTestPage} />
+      <Route path="/psychopathy-result" component={PsychopathyResultPage} />
       <Route path="/coming-soon" component={ComingSoonPage} />
       <Route component={NotFound} />
     </Switch>
