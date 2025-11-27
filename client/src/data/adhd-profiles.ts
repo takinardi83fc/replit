@@ -11,20 +11,26 @@ export interface ADHDProfile {
 }
 
 export function getADHDProfile(focusScore: number, distractionScore: number, impulsivityScore: number): ADHDProfile {
-  const total = focusScore + distractionScore + impulsivityScore;
-  const focusRatio = focusScore / total;
-  const distractionRatio = distractionScore / total;
-  const impulsivityRatio = impulsivityScore / total;
+  // 정규화: 각 카테고리별로 평균값으로 변환 (질문 개수 차이 보정)
+  const focusAvg = focusScore / 6;      // 6개 질문
+  const distractionAvg = distractionScore / 6;  // 6개 질문
+  const impulsivityAvg = impulsivityScore / 4;  // 4개 질문
+  
+  const total = focusAvg + distractionAvg + impulsivityAvg;
+  const focusRatio = focusAvg / total;
+  const distractionRatio = distractionAvg / total;
+  const impulsivityRatio = impulsivityAvg / total;
 
-  // 결정 로직: 가장 높은 점수 영역으로 분류
+  // 결정 로직: 정규화된 평균 점수로 비교
   const scores = [
-    { type: 'stable', value: focusScore, ratio: focusRatio },
-    { type: 'distractible', value: distractionScore, ratio: distractionRatio },
-    { type: 'impulsive', value: impulsivityScore, ratio: impulsivityRatio }
+    { type: 'stable', value: focusAvg, ratio: focusRatio },
+    { type: 'distractible', value: distractionAvg, ratio: distractionRatio },
+    { type: 'impulsive', value: impulsivityAvg, ratio: impulsivityRatio }
   ];
 
   // Hyperfocus & Swing은 focus와 distraction이 모두 높고 균형잡힐 때
-  if (focusScore > total * 0.25 && distractionScore > total * 0.30 && Math.abs(focusScore - distractionScore) < total * 0.15) {
+  if (focusAvg > distractionAvg * 0.8 && distractionAvg > focusAvg * 0.8 && 
+      focusAvg >= 3.0 && distractionAvg >= 3.0) {
     return profiles.hyperfocus;
   }
 
