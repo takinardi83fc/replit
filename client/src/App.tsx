@@ -15,6 +15,8 @@ import SajuTestPage from "@/pages/saju-test";
 import SajuResultPage from "@/pages/saju-result";
 import JobTestPage from "@/pages/job-test";
 import JobResultPage from "@/pages/job-result";
+import EmpathyTestPage from "@/pages/empathy-test";
+import ImpulsivityTestPage from "@/pages/impulsivity-test";
 import ComingSoonPage from "@/pages/coming-soon";
 import NotFound from "@/pages/not-found";
 
@@ -32,6 +34,8 @@ function Router() {
       <Route path="/saju-result" component={SajuResultPage} />
       <Route path="/job-test" component={JobTestPage} />
       <Route path="/job-result" component={JobResultPage} />
+      <Route path="/empathy-test" component={EmpathyTestPage} />
+      <Route path="/impulsivity-test" component={ImpulsivityTestPage} />
       <Route path="/coming-soon" component={ComingSoonPage} />
       <Route component={NotFound} />
     </Switch>
