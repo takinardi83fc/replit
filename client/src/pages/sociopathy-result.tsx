@@ -70,12 +70,16 @@ export default function SociopathyResultPage() {
             
             <SectionCard>
               <SectionTitle icon={Target}>내 공감·도덕성 스타일 분석</SectionTitle>
-              <p className="text-foreground leading-relaxed whitespace-pre-line">{profile.mainDescription}</p>
+              <p className="text-foreground leading-relaxed whitespace-pre-line" data-testid="text-analysis">
+                {profile.mainDescription}
+              </p>
             </SectionCard>
 
             <SectionCard>
               <SectionTitle icon={Heart}>관계에서 보이는 패턴</SectionTitle>
-              <p className="text-foreground leading-relaxed whitespace-pre-line">{profile.relationshipPattern}</p>
+              <p className="text-foreground leading-relaxed whitespace-pre-line" data-testid="text-relationships">
+                {profile.relationshipPattern}
+              </p>
             </SectionCard>
 
             <SectionCard>
@@ -104,7 +108,9 @@ export default function SociopathyResultPage() {
 
             <SectionCard>
               <SectionTitle icon={Lightbulb}>공감 능력 향상 팁</SectionTitle>
-              <p className="text-foreground leading-relaxed whitespace-pre-line">{profile.developmentTips}</p>
+              <p className="text-foreground leading-relaxed whitespace-pre-line" data-testid="text-development">
+                {profile.developmentTips}
+              </p>
             </SectionCard>
 
             <div className="bg-amber-50 dark:bg-amber-950/30 rounded-lg p-6 border border-amber-200 dark:border-amber-900/50">

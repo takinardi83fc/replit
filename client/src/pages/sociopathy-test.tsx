@@ -11,12 +11,16 @@ export default function SociopathyTestPage() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [empathyScore, setEmpathyScore] = useState(0);
   const [egocentricScore, setEgocentricScore] = useState(0);
+  const [answers, setAnswers] = useState<Record<number, number>>({});
 
   const currentQuestion = sociopathyQuestions[currentQuestionIndex];
   const progress = ((currentQuestionIndex + 1) / sociopathyQuestions.length) * 100;
   const isLastQuestion = currentQuestionIndex === sociopathyQuestions.length - 1;
 
   const handleScore = (points: number) => {
+    const newAnswers = { ...answers, [currentQuestion.id]: points };
+    setAnswers(newAnswers);
+
     if ([1, 2, 5, 7, 9, 10, 13, 16].includes(currentQuestion.id)) {
       setEmpathyScore(empathyScore + points);
     } else {
@@ -43,6 +47,17 @@ export default function SociopathyTestPage() {
 
   const handlePrevious = () => {
     if (currentQuestionIndex > 0) {
+      const prevQuestion = sociopathyQuestions[currentQuestionIndex - 1];
+      const prevAnswer = answers[prevQuestion.id];
+      
+      if (prevAnswer) {
+        if ([1, 2, 5, 7, 9, 10, 13, 16].includes(prevQuestion.id)) {
+          setEmpathyScore(empathyScore - prevAnswer);
+        } else {
+          setEgocentricScore(egocentricScore - prevAnswer);
+        }
+      }
+      
       setCurrentQuestionIndex(currentQuestionIndex - 1);
     }
   };

@@ -11,12 +11,16 @@ export default function PsychopathyTestPage() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [impulsivityScore, setImpulsivityScore] = useState(0);
   const [riskSeekingScore, setRiskSeekingScore] = useState(0);
+  const [answers, setAnswers] = useState<Record<number, number>>({});
 
   const currentQuestion = psychopathyQuestions[currentQuestionIndex];
   const progress = ((currentQuestionIndex + 1) / psychopathyQuestions.length) * 100;
   const isLastQuestion = currentQuestionIndex === psychopathyQuestions.length - 1;
 
   const handleScore = (points: number) => {
+    const newAnswers = { ...answers, [currentQuestion.id]: points };
+    setAnswers(newAnswers);
+
     if ([1, 5, 9, 11, 13, 15].includes(currentQuestion.id)) {
       setImpulsivityScore(impulsivityScore + points);
     } else {
@@ -43,6 +47,17 @@ export default function PsychopathyTestPage() {
 
   const handlePrevious = () => {
     if (currentQuestionIndex > 0) {
+      const prevQuestion = psychopathyQuestions[currentQuestionIndex - 1];
+      const prevAnswer = answers[prevQuestion.id];
+      
+      if (prevAnswer) {
+        if ([1, 5, 9, 11, 13, 15].includes(prevQuestion.id)) {
+          setImpulsivityScore(impulsivityScore - prevAnswer);
+        } else {
+          setRiskSeekingScore(riskSeekingScore - prevAnswer);
+        }
+      }
+      
       setCurrentQuestionIndex(currentQuestionIndex - 1);
     }
   };

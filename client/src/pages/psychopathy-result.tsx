@@ -99,12 +99,16 @@ export default function PsychopathyResultPage() {
 
             <SectionCard>
               <SectionTitle icon={Zap}>일·관계에서 주의할 점</SectionTitle>
-              <p className="text-foreground leading-relaxed whitespace-pre-line">{profile.workLifeWarnings}</p>
+              <p className="text-foreground leading-relaxed whitespace-pre-line" data-testid="text-warnings">
+                {profile.workLifeWarnings}
+              </p>
             </SectionCard>
 
             <SectionCard>
               <SectionTitle icon={Lightbulb}>건강하게 에너지를 쓰는 방법</SectionTitle>
-              <p className="text-foreground leading-relaxed whitespace-pre-line">{profile.healthyEnergyUse}</p>
+              <p className="text-foreground leading-relaxed whitespace-pre-line" data-testid="text-energy">
+                {profile.healthyEnergyUse}
+              </p>
             </SectionCard>
 
             <div className="bg-amber-50 dark:bg-amber-950/30 rounded-lg p-6 border border-amber-200 dark:border-amber-900/50">
