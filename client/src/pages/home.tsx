@@ -1,11 +1,16 @@
+import { useState } from 'react';
 import Header from '@/components/Header';
 import IntroCard from '@/components/IntroCard';
 import TestCard from '@/components/TestCard';
 import Footer from '@/components/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { Input } from '@/components/ui/input';
+import { Search, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export default function HomePage() {
   const { language, t } = useLanguage();
+  const [searchQuery, setSearchQuery] = useState('');
   
   const tests = [
     { emoji: '🧠', iconBgColor: '#E9D5FF', key: 'mbti', href: '/mbti-test', isComingSoon: false },
@@ -36,6 +41,15 @@ export default function HomePage() {
     description: t(`tests.${test.key}.description`),
   }));
 
+  const filteredTests = tests.filter((test) => {
+    const query = searchQuery.toLowerCase();
+    return (
+      test.title.toLowerCase().includes(query) ||
+      test.description.toLowerCase().includes(query) ||
+      test.key.toLowerCase().includes(query)
+    );
+  });
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
@@ -46,19 +60,60 @@ export default function HomePage() {
             <IntroCard />
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-            {tests.map((test, index) => (
-              <TestCard
-                key={index}
-                emoji={test.emoji}
-                iconBgColor={test.iconBgColor}
-                title={test.title}
-                description={test.description}
-                href={test.href}
-                isComingSoon={test.isComingSoon}
+          <div className="mb-8 relative">
+            <div className="relative">
+              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+              <Input
+                type="text"
+                placeholder={language === 'ko' ? '테스트를 검색해보세요...' : 'Search tests...'}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-12 pr-12 h-12 text-base rounded-lg"
+                data-testid="input-search-tests"
               />
-            ))}
+              {searchQuery && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-2 top-1/2 transform -translate-y-1/2"
+                  data-testid="button-clear-search"
+                >
+                  <X className="w-4 h-4" />
+                </Button>
+              )}
+            </div>
+            {searchQuery && (
+              <p className="text-sm text-muted-foreground mt-2 ml-4">
+                {language === 'ko' ? `${filteredTests.length}개의 테스트를 찾았습니다` : `Found ${filteredTests.length} tests`}
+              </p>
+            )}
           </div>
+
+          {filteredTests.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-16">
+              <p className="text-xl text-muted-foreground mb-2" data-testid="text-no-results">
+                {language === 'ko' ? '찾는 테스트가 없습니다' : 'No tests found'}
+              </p>
+              <p className="text-sm text-muted-foreground">
+                {language === 'ko' ? '다른 키워드로 검색해보세요' : 'Try another keyword'}
+              </p>
+            </div>
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+              {filteredTests.map((test, index) => (
+                <TestCard
+                  key={index}
+                  emoji={test.emoji}
+                  iconBgColor={test.iconBgColor}
+                  title={test.title}
+                  description={test.description}
+                  href={test.href}
+                  isComingSoon={test.isComingSoon}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </main>
 
