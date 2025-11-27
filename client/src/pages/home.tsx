@@ -173,7 +173,7 @@ export default function HomePage() {
       
       <main className="flex-1">
         <div className="container mx-auto px-6 py-12 max-w-4xl">
-          <div className="mb-12">
+          <div className="mb-6">
             <IntroCard />
           </div>
 
