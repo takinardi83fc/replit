@@ -9,7 +9,7 @@ export const ko = {
     dark: '다크',
     light: '라이트',
   },
-  language: '영문',
+  language: 'English',
   tests: {
     mbti: {
       title: 'MBTI 테스트',
@@ -108,7 +108,7 @@ export const en = {
     dark: 'Dark',
     light: 'Light',
   },
-  language: '한글',
+  language: 'Korean',
   tests: {
     mbti: {
       title: 'MBTI Test',
