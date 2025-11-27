@@ -1,0 +1,153 @@
+import { useLocation } from 'wouter';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { getDarkEmpathProfile } from '@/data/darkEmpathProfiles';
+import { Home, RotateCcw, Heart, AlertTriangle, Lightbulb, Target } from 'lucide-react';
+
+function SectionTitle({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string }>, children: React.ReactNode }) {
+  return (
+    <h3 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+      <Icon className="w-5 h-5 text-primary" />
+      {children}
+    </h3>
+  );
+}
+
+function SectionCard({ children, className = '' }: { children: React.ReactNode, className?: string }) {
+  return (
+    <div className={`bg-card/50 rounded-xl p-6 border border-border/50 ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+export default function DarkEmpathResultPage() {
+  const [, setLocation] = useLocation();
+  
+  const params = new URLSearchParams(window.location.search);
+  const empathy = parseInt(params.get('empathy') || '0');
+  const influence = parseInt(params.get('influence') || '0');
+  const profile = getDarkEmpathProfile(empathy, influence);
+
+  if (!profile) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center px-6">
+        <Card className="max-w-md">
+          <CardContent className="p-8 text-center">
+            <p className="text-foreground mb-4">결과를 찾을 수 없습니다.</p>
+            <Button onClick={() => setLocation('/')} data-testid="button-go-home">홈으로</Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  const handleRetakeTest = () => {
+    setLocation('/dark-empath-test');
+  };
+
+  const handleGoHome = () => {
+    setLocation('/');
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-primary/5 via-background to-primary/5 py-8 md:py-12 px-4 md:px-6">
+      <div className="container mx-auto max-w-4xl">
+        <Card className="shadow-2xl mb-8" style={{ borderRadius: '18px' }}>
+          <CardHeader className="text-center py-10 md:py-12 bg-gradient-to-b from-primary/10 to-transparent" style={{ borderRadius: '18px 18px 0 0' }}>
+            <div className="mb-6">
+              <Badge className="text-xl md:text-2xl font-bold px-6 py-2" data-testid="badge-type">
+                {profile.title}
+              </Badge>
+            </div>
+            <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-4" data-testid="text-title">
+              {profile.summary}
+            </h1>
+          </CardHeader>
+
+          <CardContent className="p-6 md:p-10 space-y-10">
+            
+            <SectionCard>
+              <SectionTitle icon={Heart}>기본 성향 분석</SectionTitle>
+              <p className="text-foreground leading-relaxed whitespace-pre-line">{profile.basicPersonality}</p>
+            </SectionCard>
+
+            <SectionCard>
+              <SectionTitle icon={Heart}>관계 스타일</SectionTitle>
+              <p className="text-foreground leading-relaxed whitespace-pre-line">{profile.relationshipStyle}</p>
+            </SectionCard>
+
+            <SectionCard>
+              <SectionTitle icon={Lightbulb}>강점</SectionTitle>
+              <ul className="space-y-3" data-testid="list-strengths">
+                {profile.strengths.map((strength, index) => (
+                  <li key={index} className="flex items-start gap-3 text-foreground">
+                    <span className="text-green-500 mt-1">✓</span>
+                    <span className="leading-relaxed">{strength}</span>
+                  </li>
+                ))}
+              </ul>
+            </SectionCard>
+
+            <SectionCard>
+              <SectionTitle icon={AlertTriangle}>주의할 점</SectionTitle>
+              <ul className="space-y-3" data-testid="list-cautions">
+                {profile.cautions.map((caution, index) => (
+                  <li key={index} className="flex items-start gap-3 text-foreground">
+                    <span className="text-amber-500 mt-1">!</span>
+                    <span className="leading-relaxed">{caution}</span>
+                  </li>
+                ))}
+              </ul>
+            </SectionCard>
+
+            <SectionCard>
+              <SectionTitle icon={Target}>성장 방향 & 조언</SectionTitle>
+              <p className="text-foreground leading-relaxed whitespace-pre-line">{profile.growthAdvice}</p>
+            </SectionCard>
+
+            <SectionCard>
+              <SectionTitle icon={Lightbulb}>추천 라이프스타일 키워드</SectionTitle>
+              <div className="flex flex-wrap gap-2" data-testid="list-keywords">
+                {profile.lifestyleKeywords.map((keyword, index) => (
+                  <Badge key={index} variant="outline" className="text-sm py-1.5 px-3">
+                    {keyword}
+                  </Badge>
+                ))}
+              </div>
+            </SectionCard>
+
+            <div className="bg-amber-50 dark:bg-amber-950/30 rounded-lg p-6 border border-amber-200 dark:border-amber-900/50">
+              <p className="text-sm text-muted-foreground">
+                ※ 이 테스트는 가벼운 자기이해용 체크이며, 심리 진단이나 성격 분류를 제공하지 않습니다. 순수하게 성향을 이해하기 위한 엔터테인먼트입니다.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button
+            onClick={handleRetakeTest}
+            size="lg"
+            variant="outline"
+            className="gap-2"
+            data-testid="button-retake-test"
+          >
+            <RotateCcw className="w-4 h-4" />
+            다시 테스트하기
+          </Button>
+          <Button
+            onClick={handleGoHome}
+            size="lg"
+            className="gap-2"
+            data-testid="button-go-home"
+          >
+            <Home className="w-4 h-4" />
+            다른 테스트 보기
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

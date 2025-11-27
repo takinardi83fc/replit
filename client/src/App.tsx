@@ -15,8 +15,8 @@ import SajuTestPage from "@/pages/saju-test";
 import SajuResultPage from "@/pages/saju-result";
 import JobTestPage from "@/pages/job-test";
 import JobResultPage from "@/pages/job-result";
-import EmpathyTestPage from "@/pages/empathy-test";
-import EmpathyResultPage from "@/pages/empathy-result";
+import DarkEmpathTestPage from "@/pages/dark-empath-test";
+import DarkEmpathResultPage from "@/pages/dark-empath-result";
 import SociopathyTestPage from "@/pages/sociopathy-test";
 import SociopathyResultPage from "@/pages/sociopathy-result";
 import PsychopathyTestPage from "@/pages/psychopathy-test";
@@ -38,8 +38,8 @@ function Router() {
       <Route path="/saju-result" component={SajuResultPage} />
       <Route path="/job-test" component={JobTestPage} />
       <Route path="/job-result" component={JobResultPage} />
-      <Route path="/empathy-test" component={EmpathyTestPage} />
-      <Route path="/empathy-result" component={EmpathyResultPage} />
+      <Route path="/dark-empath-test" component={DarkEmpathTestPage} />
+      <Route path="/dark-empath-result" component={DarkEmpathResultPage} />
       <Route path="/sociopathy-test" component={SociopathyTestPage} />
       <Route path="/sociopathy-result" component={SociopathyResultPage} />
       <Route path="/psychopathy-test" component={PsychopathyTestPage} />

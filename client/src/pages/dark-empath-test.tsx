@@ -2,43 +2,39 @@ import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { empathyQuestions } from '@/data/empathy-questions';
+import { darkEmpathQuestions } from '@/data/darkEmpathQuestions';
 import { useLocation } from 'wouter';
 import { ArrowLeft } from 'lucide-react';
 
-export default function EmpathyTestPage() {
+export default function DarkEmpathTestPage() {
   const [, setLocation] = useLocation();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [empathyScore, setEmpathyScore] = useState(0);
-  const [egocentricScore, setEgocentricScore] = useState(0);
+  const [influenceScore, setInfluenceScore] = useState(0);
 
-  const currentQuestion = empathyQuestions[currentQuestionIndex];
-  const progress = ((currentQuestionIndex + 1) / empathyQuestions.length) * 100;
-  const isLastQuestion = currentQuestionIndex === empathyQuestions.length - 1;
+  const currentQuestion = darkEmpathQuestions[currentQuestionIndex];
+  const progress = ((currentQuestionIndex + 1) / darkEmpathQuestions.length) * 100;
+  const isLastQuestion = currentQuestionIndex === darkEmpathQuestions.length - 1;
 
   const handleScore = (points: number) => {
-    if ([1, 2, 5, 7, 9, 10, 13, 15].includes(currentQuestion.id)) {
+    if (currentQuestion.type === 'empathy') {
       setEmpathyScore(empathyScore + points);
     } else {
-      setEgocentricScore(egocentricScore + points);
+      setInfluenceScore(influenceScore + points);
     }
 
     if (isLastQuestion) {
       navigateToResults(
-        [1, 2, 5, 7, 9, 10, 13, 15].includes(currentQuestion.id) 
-          ? empathyScore + points 
-          : empathyScore,
-        [1, 2, 5, 7, 9, 10, 13, 15].includes(currentQuestion.id)
-          ? egocentricScore
-          : egocentricScore + points
+        currentQuestion.type === 'empathy' ? empathyScore + points : empathyScore,
+        currentQuestion.type === 'empathy' ? influenceScore : influenceScore + points
       );
     } else {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
   };
 
-  const navigateToResults = (finalEmpathy: number, finalEgo: number) => {
-    setLocation(`/empathy-result?empathy=${finalEmpathy}&egocentric=${finalEgo}`);
+  const navigateToResults = (finalEmpathy: number, finalInfluence: number) => {
+    setLocation(`/dark-empath-result?empathy=${finalEmpathy}&influence=${finalInfluence}`);
   };
 
   const handlePrevious = () => {
@@ -62,11 +58,14 @@ export default function EmpathyTestPage() {
         <Card className="shadow-xl mb-6" style={{ borderRadius: '18px' }}>
           <CardContent className="p-8">
             <h1 className="text-3xl font-bold text-foreground mb-2 text-center" data-testid="text-page-title">
-              공감 성향 체크
+              Dark Empath 성향 테스트
             </h1>
-            <p className="text-center text-muted-foreground mb-8">
-              타인의 감정을 얼마나 잘 느끼고 공감하는지, 나의 공감 성향을 가볍게 점검해보세요.
+            <p className="text-center text-muted-foreground mb-4">
+              내 안의 공감 능력과 그림자 에너지의 균형을 확인해보세요
             </p>
+            <div className="bg-amber-50 dark:bg-amber-950/30 rounded-lg p-4 text-sm text-muted-foreground border border-amber-200 dark:border-amber-900/50">
+              ※ 이 테스트는 가벼운 자기이해용 체크이며, 심리 진단이나 성격 분류를 제공하지 않습니다. 순수하게 성향을 이해하기 위한 엔터테인먼트입니다.
+            </div>
           </CardContent>
         </Card>
 
@@ -75,7 +74,7 @@ export default function EmpathyTestPage() {
             <div className="mb-8">
               <div className="flex justify-between items-center mb-3">
                 <h2 className="text-xl font-semibold text-foreground" data-testid="text-question-count">
-                  질문 {currentQuestionIndex + 1} / {empathyQuestions.length}
+                  질문 {currentQuestionIndex + 1} / {darkEmpathQuestions.length}
                 </h2>
                 <span className="text-sm text-muted-foreground">{Math.round(progress)}%</span>
               </div>

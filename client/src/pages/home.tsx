@@ -41,11 +41,11 @@ export default function HomePage() {
       href: '/enneagram-test',
     },
     {
-      emoji: '💝',
-      iconBgColor: '#FBCFE8',
-      title: '공감 성향 체크',
-      description: '타인의 감정을 얼마나 잘 느끼고 공감하는지 가볍게 점검해보세요',
-      href: '/empathy-test',
+      emoji: '🌑',
+      iconBgColor: '#C7D2E8',
+      title: 'Dark Empath 성향 테스트',
+      description: '내 안의 공감 능력과 그림자 에너지의 균형을 확인해보세요',
+      href: '/dark-empath-test',
     },
     {
       emoji: '🧬',
