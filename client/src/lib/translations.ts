@@ -43,6 +43,74 @@ export const ko = {
       backHome: '홈으로',
       previousQuestion: '이전 질문',
     },
+    saju: {
+      title: '사주 테스트',
+      description: '태어난 날로 보는 나의 기질과 기본 운',
+    },
+    job: {
+      title: '직업 적합도 테스트',
+      description: '내 성향에 딱 맞는 직업 스타일 찾기',
+    },
+    darkEmpath: {
+      title: 'Dark Empath 성향 테스트',
+      description: '내 안의 공감 능력과 그림자 에너지의 균형을 확인해보세요',
+    },
+    sociopathy: {
+      title: '소시오패스 성향 체크',
+      description: '공감·도덕성·타인 배려 수준을 가볍게 점검해보세요',
+    },
+    psychopathy: {
+      title: '사이코패스 성향 체크',
+      description: '나는 신중형일까, 충동형일까? 내 위험추구 성향을 확인해보세요',
+    },
+    trueColor: {
+      title: 'True Colors 성격 테스트',
+      description: '4가지 색상으로 나의 성격 유형과 커뮤니케이션 스타일을 알아보세요',
+    },
+    disc: {
+      title: 'DISC 행동 유형 테스트',
+      description: '주도형·영향형·안정형·신중형 중 나의 행동 패턴을 파악하세요',
+    },
+    introvertExtrovert: {
+      title: '내향·외향 성향 테스트',
+      description: '당신은 내향인일까, 외향인일까? 에너지 원천을 확인해보세요',
+    },
+    eq: {
+      title: '감정지능(EQ) 성향 테스트',
+      description: '자기인식·자기조절·사회적 인식·관계관리로 보는 당신의 감정지능 유형',
+    },
+    dopamine: {
+      title: '도파민 성향 테스트',
+      description: '자극 추구와 보상 패턴으로 보는 당신의 도파민 성향 유형',
+    },
+    attachment: {
+      title: '연애 애착유형 테스트',
+      description: '불안과 회피로 보는 당신의 연애 애착 유형과 관계 패턴',
+    },
+    loveStyle: {
+      title: '연애 스타일 테스트',
+      description: '돌봄형·열정형·분석형·독립형 중 당신의 연애 스타일을 알아보세요',
+    },
+    innerPersona: {
+      title: '마음속 또 다른 나 테스트',
+      description: '숨은 전략가·조용한 보호자·감정의 바다·내면의 불꽃 중 당신의 내면 페르소나를 발견해보세요',
+    },
+    shadowPersona: {
+      title: '섀도우 페르소나 테스트',
+      description: '당신이 숨긴 면을 마주해보세요. 가려진 전략가부터 말 없는 보호자까지 6가지 섀도우 타입',
+    },
+    overload: {
+      title: '감정 과부하 테스트',
+      description: '민감형·흡수형·균형형·차단형 중 당신의 감정 처리 방식을 알아보세요',
+    },
+    competition: {
+      title: '승부욕 성향 테스트',
+      description: '불꽃형·전략형·균형형·안정형 중 당신의 경쟁 성향을 알아보세요',
+    },
+    compatibility: {
+      title: '궁합 테스트',
+      description: '두 사람의 성향 정보를 입력하고 궁합 점수를 확인해보세요',
+    },
   },
   footer: {
     disclaimer: '이 테스트는 자기 성향을 탐색하기 위한 엔터테인먼트용이며, 심리적 진단이 아닙니다',
@@ -93,6 +161,74 @@ export const en = {
       questionLabel: (current: number, total: number) => `Question ${current} / ${total}`,
       backHome: 'Back Home',
       previousQuestion: 'Previous Question',
+    },
+    saju: {
+      title: 'Saju Test',
+      description: 'Discover your innate traits based on birth date',
+    },
+    job: {
+      title: 'Career Aptitude Test',
+      description: 'Find your ideal career style that matches your traits',
+    },
+    darkEmpath: {
+      title: 'Dark Empath Trait Test',
+      description: 'Check the balance of your empathy and shadow energy',
+    },
+    sociopathy: {
+      title: 'Sociopathy Trait Check',
+      description: 'Lightly assess your empathy, morality, and consideration for others',
+    },
+    psychopathy: {
+      title: 'Psychopathy Trait Check',
+      description: 'Are you cautious or impulsive? Assess your risk-seeking tendencies',
+    },
+    trueColor: {
+      title: 'True Colors Personality Test',
+      description: 'Discover your personality type and communication style through 4 colors',
+    },
+    disc: {
+      title: 'DISC Behavior Type Test',
+      description: 'Identify your behavior pattern: Dominant, Influential, Steady, or Conscientious',
+    },
+    introvertExtrovert: {
+      title: 'Introvert/Extrovert Trait Test',
+      description: 'Are you an introvert or extrovert? Discover your energy source',
+    },
+    eq: {
+      title: 'Emotional Intelligence (EQ) Test',
+      description: 'Assess your EQ through self-awareness, self-regulation, social awareness, and relationship management',
+    },
+    dopamine: {
+      title: 'Dopamine Dependency Test',
+      description: 'Discover your dopamine trait type through stimulation-seeking and reward patterns',
+    },
+    attachment: {
+      title: 'Romantic Attachment Style Test',
+      description: 'Understand your attachment style and relationship patterns through anxiety and avoidance',
+    },
+    loveStyle: {
+      title: 'Love Style Test',
+      description: 'Discover your love style: Caregiver, Passionate, Analytical, or Independent',
+    },
+    innerPersona: {
+      title: 'Inner Persona Test',
+      description: 'Discover your inner persona: Hidden strategist, quiet protector, ocean of emotions, or inner fire',
+    },
+    shadowPersona: {
+      title: 'Shadow Persona Test',
+      description: 'Face your hidden side. Identify your shadow type among 6 archetypes',
+    },
+    overload: {
+      title: 'Emotional Overload Test',
+      description: 'Discover your emotion processing style: Sensitive, Absorbing, Balanced, or Blocking',
+    },
+    competition: {
+      title: 'Competitiveness Trait Test',
+      description: 'Identify your competition style: Passionate, Strategic, Balanced, or Stable',
+    },
+    compatibility: {
+      title: 'Compatibility Test',
+      description: 'Enter two people\'s traits and check their compatibility score',
     },
   },
   footer: {
