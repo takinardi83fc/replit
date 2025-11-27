@@ -15,6 +15,10 @@ export const ko = {
     paragraph1: '나를 이해하는 가장 쉬운 방법은 질문을 통해 나를 바라보는 거예요.',
     paragraph2: 'LET ME KNOW ME에서는 MBTI, 음양오행, 사주, 직업적합도, 에니어그램 테스트로 나를 여러 각도에서 살펴볼 수 있어요.',
   },
+  testCard: {
+    startButton: '테스트 하러가기',
+    comingSoon: '준비중',
+  },
   tests: {
     mbti: {
       title: 'MBTI 테스트',
@@ -138,6 +142,10 @@ export const en = {
     heading: 'Who Am I?',
     paragraph1: 'The easiest way to understand yourself is to look at yourself through questions.',
     paragraph2: 'At LET ME KNOW ME, you can explore yourself from multiple angles through MBTI, Five Elements, Saju, Career Aptitude, and Enneagram tests.',
+  },
+  testCard: {
+    startButton: 'Start Test',
+    comingSoon: 'Coming Soon',
   },
   tests: {
     mbti: {

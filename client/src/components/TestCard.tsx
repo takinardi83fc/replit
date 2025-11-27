@@ -1,5 +1,6 @@
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface TestCardProps {
   emoji: string;
@@ -18,6 +19,7 @@ export default function TestCard({
   href, 
   isComingSoon = false 
 }: TestCardProps) {
+  const { t } = useLanguage();
   const handleClick = () => {
     if (isComingSoon) {
       console.log('Coming soon test card clicked');
@@ -58,7 +60,7 @@ export default function TestCard({
           variant={isComingSoon ? "secondary" : "default"}
           data-testid={`button-start-${title.toLowerCase().replace(/\s+/g, '-')}`}
         >
-          {isComingSoon ? '준비 중' : '테스트 하러가기'}
+          {isComingSoon ? t('testCard.comingSoon') : t('testCard.startButton')}
         </Button>
       </CardFooter>
     </Card>
