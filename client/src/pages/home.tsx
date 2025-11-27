@@ -47,13 +47,6 @@ export default function HomePage() {
       description: '타인의 감정을 얼마나 잘 느끼고 공감하는지 가볍게 점검해보세요',
       href: '/empathy-test',
     },
-    {
-      emoji: '⚡',
-      iconBgColor: '#FCD34D',
-      title: '충동·위험추구 성향 체크',
-      description: '나는 신중형일까, 스릴을 즐기는 타입일까? 나의 성향을 알아보세요',
-      href: '/impulsivity-test',
-    },
   ];
 
   return (
