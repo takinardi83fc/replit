@@ -30,9 +30,13 @@ export default function FiveElementsTestPage() {
 
   const navigateToResults = (finalScores: Record<string, number>) => {
     const scores_array = Object.entries(finalScores);
-    const topElement = scores_array.reduce((max, current) => 
-      current[1] > max[1] ? current : max
-    )[0];
+    
+    // 최고 점수 찾기
+    const maxScore = Math.max(...scores_array.map(([_, score]) => score));
+    
+    // 최고 점수를 가진 오행 찾기
+    const topElement = scores_array.find(([_, score]) => score === maxScore)?.[0] || 'wood';
+    
     setLocation(`/five-elements-result?element=${topElement}`);
   };
 
