@@ -34,8 +34,28 @@ export default function FiveElementsTestPage() {
     // 최고 점수 찾기
     const maxScore = Math.max(...scores_array.map(([_, score]) => score));
     
-    // 최고 점수를 가진 오행 찾기
-    const topElement = scores_array.find(([_, score]) => score === maxScore)?.[0] || 'wood';
+    // 최고 점수를 가진 모든 오행 찾기
+    const topElements = scores_array.filter(([_, score]) => score === maxScore).map(([element]) => element);
+    
+    // 동점인 경우 순서: wood > fire > earth > metal > water
+    const elementPriority: Record<string, number> = {
+      'wood': 0,
+      'fire': 1,
+      'earth': 2,
+      'metal': 3,
+      'water': 4
+    };
+    
+    const topElement = topElements.sort((a, b) => elementPriority[a] - elementPriority[b])[0];
+    
+    // 개발용 로그: 점수 분포 출력
+    if (process.env.NODE_ENV === 'development') {
+      console.log('=== 음양오행 테스트 결과 ===');
+      console.log('오행별 점수:', finalScores);
+      console.log('최고 점수:', maxScore);
+      console.log('최고 오행:', topElements.join(' / '));
+      console.log('최종 결과:', topElement);
+    }
     
     setLocation(`/five-elements-result?element=${topElement}`);
   };

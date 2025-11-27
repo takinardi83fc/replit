@@ -1,85 +1,216 @@
 export interface FiveElementsProfile {
   element: string;
+  name: string;
   color: string;
   title: string;
+  summary: string;
   description: string;
+  basic: string;
+  relationship: string;
+  work: string;
   characteristics: string;
   strengths: string[];
-  cautions: string[];
-  balanceTips: string;
+  weaknesses: string[];
+  emotion: string;
+  growth: string;
+  goodElements: { name: string; reason: string }[];
+  balanceElements: { name: string; reason: string }[];
+  luckyColors: string[];
+  goodActivities: string[];
+  lifestyleKeywords: string[];
+  keywords: string[];
 }
 
 export const fiveElementsProfiles: Record<string, FiveElementsProfile> = {
   'wood': {
     element: '목(木)',
+    name: '목(木)',
     color: '#2D5016',
     title: '목의 에너지',
+    summary: '성장과 발전을 추구하는 에너지로 새로운 시작과 리더십을 상징합니다.\n당신은 앞으로 나아가는 힘과 변화를 이끄는 능력이 있습니다.',
     description: '성장과 발전을 추구하는 에너지로 새로운 시작과 리더십을 상징합니다.',
-    characteristics: '진취적, 창의적, 리더십 있음, 변화 추구',
-    strengths: ['새로운 시작 능력', '리더십', '창의성', '행동력'],
-    cautions: ['급성으로 진행할 수 있음', '계획 없는 도전', '타인 무시 가능', '갈등 유발 가능'],
-    balanceTips: '목의 에너지가 강하면 충동성을 조절하고, 약하면 용기를 내세요.'
+    basic: '당신은 행동력 있는 개척자의 성향을 가지고 있습니다. 새로운 도전을 두려워하지 않으며, 변화를 주도하고 나아갈 방향을 설정하는 능력이 탁월합니다. 에너지가 넘치고 진취적이며, 주변 사람들을 자극하고 영감을 줄 수 있습니다.',
+    relationship: '목의 에너지가 강한 사람은 관계에서 주도권을 잡는 경향이 있습니다. 상대방을 이끌고 격려하는 것을 좋아하며, 함께 성장하는 관계를 원합니다. 다만 때로는 너무 앞서가서 상대방을 무시할 수 있으니 주의가 필요합니다.',
+    work: '목의 에너지는 새로운 프로젝트 시작, 사업 확장, 조직 개편 등에서 빛을 발합니다. 리더십이 있어서 팀을 이끌고 목표 달성을 추진하는 데 탁월합니다. 단조로운 업무보다는 변화와 성장을 추구하는 환경에서 최고의 능력을 발휘합니다.',
+    characteristics: '진취적, 창의적, 리더십 있음, 변화 추구, 행동력, 개척정신',
+    strengths: ['새로운 시작 능력', '리더십과 추진력', '창의성과 혁신성', '행동력과 용기', '변화에 강함'],
+    weaknesses: ['급성으로 진행할 수 있음', '계획보다 행동 우선', '타인의 의견 무시 가능', '갈등 유발 가능', '과도한 확장 욕구'],
+    emotion: '목의 에너지가 강할 때는 동적이고 긍정적이지만, 약할 때는 무기력해집니다. 스트레스를 받으면 더 공격적이고 충동적으로 변할 수 있습니다. 분노 표현이 강렬할 수 있으니, 감정을 조절하고 반성하는 시간을 가지세요.',
+    growth: '목의 에너지가 강하면 융통성을 기르고 상대방의 의견을 더 존중하세요. 계획 단계를 더 신중하게 거치고, 성공 후에도 현재에 안주하는 법을 배우세요. 약하면 용기를 내서 새로운 도전을 시작하고, 자신감 있게 목표를 설정하세요.',
+    goodElements: [
+      { name: '화(火)', reason: '화는 목의 에너지를 증폭시켜 더 큰 성과를 만듭니다.' },
+      { name: '수(水)', reason: '수는 목의 충동성을 완화하고 깊이 있는 생각을 제공합니다.' }
+    ],
+    balanceElements: [
+      { name: '금(金)', reason: '금과의 조화로 계획적이고 신중한 리더가 될 수 있습니다.' },
+      { name: '토(土)', reason: '토는 목의 확장 욕구를 안정화하고 현실감을 줍니다.' }
+    ],
+    luckyColors: ['초록색', '파란색', '갈색'],
+    goodActivities: ['신체활동', '야외활동', '새로운 프로젝트 시작', '팀 활동'],
+    lifestyleKeywords: ['도전적인', '적극적인', '개척적인', '주도적인', '성장지향적인'],
+    keywords: ['도전', '창의', '확장', '성장', '진취', '리더십', '개척정신']
   },
   'fire': {
     element: '화(火)',
+    name: '화(火)',
     color: '#DC2626',
     title: '화의 에너지',
+    summary: '열정과 활력을 상징하는 에너지로 기쁨과 소통을 추구합니다.\n당신은 주변을 밝게 만드는 에너지와 표현력이 풍부합니다.',
     description: '열정과 활력을 상징하는 에너지로 기쁨과 소통을 추구합니다.',
-    characteristics: '열정적, 사교적, 낙천적, 표현력 풍부',
-    strengths: ['높은 에너지', '사교성', '표현력', '낙천성'],
-    cautions: ['과도한 에너지 소비', '깊이 부족', '피상적 관계', '감정 변동'],
-    balanceTips: '화의 에너지가 강하면 깊이를 추구하고, 약하면 더 활발해지세요.'
+    basic: '당신은 활발하고 긍정적인 에너지를 가진 사람입니다. 감정 표현이 풍부하고 사교성이 뛰어나며, 주변 사람들을 즐겁게 만드는 능력이 있습니다. 현재의 기쁨과 즐거움을 중시하며, 삶을 활기차게 누리는 것을 좋아합니다.',
+    relationship: '화의 에너지가 강한 사람은 매력적이고 친근한 인간관계를 만듭니다. 상대방을 즐겁게 해주고, 분위기를 밝게 만드는 능력이 있습니다. 하지만 때로는 표면적인 관계에 머물 수 있으니, 깊이 있는 감정 연결을 위해 노력하세요.',
+    work: '화의 에너지는 대인 관계가 중요한 업무, 창의적인 표현이 필요한 일, 사람들을 영감주는 역할에서 탁월합니다. 마케팅, 강의, 공연, 상담, 이벤트 기획 등에 적합합니다. 단조로운 반복 업무보다는 변화 있는 환경에서 잘 일합니다.',
+    work: '화의 에너지는 대인 관계가 중요한 업무, 창의적인 표현이 필요한 일, 사람들을 영감주는 역할에서 탁월합니다. 마케팅, 강의, 공연, 상담, 이벤트 기획 등에 적합합니다.',
+    characteristics: '열정적, 사교적, 낙천적, 표현력 풍부, 활발함, 긍정성',
+    strengths: ['높은 에너지와 활력', '뛰어난 사교성', '풍부한 표현력', '낙천성과 긍정성', '영감을 주는 능력'],
+    weaknesses: ['과도한 에너지 소비', '깊이 부족', '피상적 관계', '감정 변동', '집중력 부족'],
+    emotion: '화의 에너지가 강할 때는 충동적이고 과잉 반응할 수 있습니다. 스트레스를 받으면 더 흥분하거나 피상적으로 될 수 있습니다. 감정의 파도를 타며 살기보다, 안정감을 찾는 시간을 가지세요.',
+    growth: '화의 에너지가 강하면 깊이 있는 사고와 명상의 시간을 가지세요. 한 가지에 집중하는 연습을 하고, 지속적인 관계를 더 소중하게 여기세요. 약하면 새로운 경험을 더 많이 하고, 자신의 감정을 더 자유롭게 표현하세요.',
+    goodElements: [
+      { name: '목(木)', reason: '목은 화의 창의성을 더욱 발화시킵니다.' },
+      { name: '토(土)', reason: '토는 화의 에너지를 안정화하고 현실감을 줍니다.' }
+    ],
+    balanceElements: [
+      { name: '수(水)', reason: '수와의 조화로 감정의 깊이를 더할 수 있습니다.' },
+      { name: '금(金)', reason: '금은 화의 충동성을 조절합니다.' }
+    ],
+    luckyColors: ['빨간색', '주황색', '보라색'],
+    goodActivities: ['사교활동', '공연·표현', '창의적인 작업', '축제·이벤트'],
+    lifestyleKeywords: ['활기찬', '표현적인', '사교적인', '낙천적인', '에너지넘치는'],
+    keywords: ['열정', '표현', '활동', '활기', '긍정', '사교성', '즐거움']
   },
   'earth': {
     element: '토(土)',
+    name: '토(土)',
     color: '#92400E',
     title: '토의 에너지',
+    summary: '안정과 중심을 상징하는 에너지로 신뢰와 보살핌을 추구합니다.\n당신은 현실적이고 안정감 있는 에너지를 가진 사람입니다.',
     description: '안정과 중심을 상징하는 에너지로 신뢰와 보살핌을 추구합니다.',
-    characteristics: '신뢰할 수 있음, 안정적, 배려심 깊음, 관계 지향',
-    strengths: ['안정성', '신뢰성', '배려심', '구체성'],
-    cautions: ['변화 저항', '과도한 걱정', '경계 부족', '의존성'],
-    balanceTips: '토의 에너지가 강하면 변화를 수용하고, 약하면 근거를 찾으세요.'
+    basic: '당신은 안정적이고 신뢰할 수 있는 에너지를 가진 사람입니다. 현실적이고 실용적이며, 주변 사람들을 돌보고 배려하는 능력이 있습니다. 균형 잡힌 삶을 추구하며, 변화보다 안정성을 선호하는 경향이 있습니다.',
+    relationship: '토의 에너지가 강한 사람은 신뢰성 있는 파트너입니다. 상대방의 필요를 챙기고 배려하는 것을 좋아하며, 안정적이고 예측 가능한 관계를 원합니다. 하지만 때로는 과도한 보살핌이 상대방을 답답하게 할 수 있으니 주의하세요.',
+    work: '토의 에너지는 안정성이 중요한 업무, 사람들을 지원하는 역할, 체계적인 관리가 필요한 업무에서 탁월합니다. 인사, 총무, 사무, 복지, 상담 등에 적합합니다. 신뢰와 책임감으로 조직의 기반을 다지는 역할을 잘합니다.',
+    characteristics: '신뢰할 수 있음, 안정적, 배려심 깊음, 관계 지향, 현실적, 실용적',
+    strengths: ['높은 안정성', '신뢰성과 책임감', '배려심과 공감능력', '구체적인 계획', '실질적인 해결능력'],
+    weaknesses: ['변화 저항', '과도한 걱정', '경계 설정 부족', '의존적 경향', '경직된 사고'],
+    emotion: '토의 에너지가 강할 때는 과도한 걱정과 우려가 생길 수 있습니다. 스트레스를 받으면 더 불안해지고 반복적인 생각에 빠질 수 있습니다. 마음을 내려놓고 현재의 순간에 집중하는 명상을 추천합니다.',
+    growth: '토의 에너지가 강하면 변화를 수용하는 연습을 하고, 자신과 타인의 경계를 존중하세요. 새로운 환경에 더 적응하려고 노력하세요. 약하면 근거 있는 계획을 세우고, 더 많은 책임감을 가지세요.',
+    goodElements: [
+      { name: '화(火)', reason: '화는 토의 에너지를 따뜻하고 생명감 있게 만듭니다.' },
+      { name: '금(金)', reason: '금은 토의 안정성을 더욱 강화합니다.' }
+    ],
+    balanceElements: [
+      { name: '목(木)', reason: '목과의 조화로 변화를 수용할 수 있습니다.' },
+      { name: '수(水)', reason: '수는 토의 경직된 사고를 유연하게 합니다.' }
+    ],
+    luckyColors: ['갈색', '노란색', '주황색'],
+    goodActivities: ['가정관리', '정원 가꾸기', '요리', '봉사활동'],
+    lifestyleKeywords: ['안정적인', '신뢰성있는', '배려하는', '현실적인', '중심있는'],
+    keywords: ['안정', '신뢰', '현실', '배려', '조화', '안내감', '실질성']
   },
   'metal': {
     element: '금(金)',
+    name: '금(金)',
     color: '#F5F5DC',
     title: '금의 에너지',
+    summary: '수렴과 정결을 상징하는 에너지로 명확함과 질서를 추구합니다.\n당신은 원칙 있고 체계적인 에너지를 가진 사람입니다.',
     description: '수렴과 정결을 상징하는 에너지로 명확함과 질서를 추구합니다.',
-    characteristics: '정직함, 질서 있음, 원칙 지향, 전문성 높음',
-    strengths: ['명확한 기준', '전문성', '정직성', '자기통제'],
-    cautions: ['경직된 사고', '지나친 비판', '감정 억압', '고립 경향'],
-    balanceTips: '금의 에너지가 강하면 유연해지고, 약하면 구조를 만드세요.'
+    basic: '당신은 원칙이 있고 체계적인 에너지를 가진 사람입니다. 논리적이고 객관적이며, 명확한 기준과 질서를 중시합니다. 정직함과 자기통제력이 강하며, 전문성을 추구하는 경향이 있습니다.',
+    relationship: '금의 에너지가 강한 사람은 신뢰할 수 있고 정직한 파트너입니다. 원칙을 지키고 약속을 잘 지키며, 공정한 관계를 원합니다. 다만 때로는 너무 엄격하거나 감정 표현이 부족할 수 있으니 더 따뜻함을 보여주세요.',
+    work: '금의 에너지는 정확성과 질서가 중요한 업무, 전문 지식이 필요한 일, 기준 설정과 품질 관리가 필요한 업무에서 탁월합니다. 회계, 법무, 엔지니어링, 감사, 연구 등에 적합합니다. 높은 전문성과 신뢰성으로 신뢰받습니다.',
+    characteristics: '정직함, 질서 있음, 원칙 지향, 전문성 높음, 논리적, 객관적',
+    strengths: ['명확한 기준과 원칙', '높은 전문성', '정직성과 신뢰성', '뛰어난 자기통제', '체계적 사고'],
+    weaknesses: ['경직된 사고', '지나친 비판성', '감정 억압', '변화 저항', '고립 경향'],
+    emotion: '금의 에너지가 강할 때는 비판적이 되기 쉽고, 스트레스를 받으면 더 경직되고 냉정해질 수 있습니다. 완벽주의로 인해 자신과 타인을 너무 엄격하게 평가할 수 있습니다. 자신에게도 자비로움을 연습하세요.',
+    growth: '금의 에너지가 강하면 유연성을 기르고 감정을 더 표현하세요. 완벽함보다 충분함을 추구하고, 타인의 약점을 수용하세요. 약하면 명확한 목표와 원칙을 세우고, 더 엄격한 기준을 가지세요.',
+    goodElements: [
+      { name: '토(土)', reason: '토는 금의 에너지를 안정화하고 풍요롭게 만듭니다.' },
+      { name: '수(水)', reason: '수는 금의 창의성을 자극합니다.' }
+    ],
+    balanceElements: [
+      { name: '화(火)', reason: '화와의 조화로 따뜻함과 유연성을 가질 수 있습니다.' },
+      { name: '목(木)', reason: '목은 금의 경직된 사고를 탈피시킵니다.' }
+    ],
+    luckyColors: ['흰색', '은색', '금색'],
+    goodActivities: ['정리정돈', '학습·연구', '계획 세우기', '명상'],
+    lifestyleKeywords: ['질서있는', '원칙적인', '전문적인', '논리적인', '신뢰성있는'],
+    keywords: ['논리', '결단', '질서', '효율', '정확', '전문성', '명확함']
   },
   'water': {
     element: '수(水)',
+    name: '수(水)',
     color: '#1E40AF',
     title: '수의 에너지',
+    summary: '흐름과 변화를 상징하는 에너지로 적응과 지혜를 추구합니다.\n당신은 깊이 있고 적응력 있는 에너지를 가진 사람입니다.',
     description: '흐름과 변화를 상징하는 에너지로 적응과 지혜를 추구합니다.',
-    characteristics: '적응력 있음, 신비로움, 깊이 있음, 유연함',
-    strengths: ['적응력', '지혜', '깊이', '신비감'],
-    cautions: ['방향 부족', '경계 없음, 우유부단함', '회피 경향'],
-    balanceTips: '수의 에너지가 강하면 방향을 설정하고, 약하면 흐름을 따르세요.'
+    basic: '당신은 깊이 있고 적응력 있는 에너지를 가진 사람입니다. 직관이 뛰어나고 내면의 세계가 풍부하며, 변화에 유연하게 대응합니다. 명상과 성찰을 좋아하며, 삶의 의미를 탐색하는 것을 중시합니다.',
+    relationship: '수의 에너지가 강한 사람은 감정적 깊이가 있는 관계를 추구합니다. 상대방의 감정을 세밀하게 감지하고, 이해와 공감 능력이 뛰어납니다. 하지만 때로는 우유부단하거나 자신을 과도하게 희생할 수 있으니 조심하세요.',
+    work: '수의 에너지는 창의성과 통찰력이 필요한 업무, 변화하는 환경에 대응하는 일, 감정 지능이 중요한 분야에서 탁월합니다. 상담, 교육, 예술, 기획, 심리 분석 등에 적합합니다. 혁신적 아이디어를 제시하는 능력이 있습니다.',
+    characteristics: '적응력 있음, 신비로움, 깊이 있음, 유연함, 직관적, 창의적',
+    strengths: ['뛰어난 적응력', '높은 지혜와 통찰력', '감정의 깊이', '창의적 사고', '직관력'],
+    weaknesses: ['방향 부족', '경계 설정 미흡', '우유부단함', '회피 경향', '자기 희생'],
+    emotion: '수의 에너지가 강할 때는 감정에 빠지기 쉽고, 스트레스를 받으면 회피하거나 우울해질 수 있습니다. 감정의 파도에 휩쓸릴 수 있으니, 명확한 원칙과 경계를 설정하세요. 마음을 정화하는 시간을 가지세요.',
+    growth: '수의 에너지가 강하면 명확한 목표를 설정하고, 자신의 의견을 표현하는 연습을 하세요. 현실적인 행동력을 키우세요. 약하면 더 많이 내면을 탐색하고, 직관을 신뢰하며 창의성을 표현하세요.',
+    goodElements: [
+      { name: '금(金)', reason: '금은 수의 창의성을 형태 있게 만듭니다.' },
+      { name: '목(木)', reason: '목은 수의 에너지를 새로운 성장으로 이끕니다.' }
+    ],
+    balanceElements: [
+      { name: '토(土)', reason: '토와의 조화로 현실감각을 가질 수 있습니다.' },
+      { name: '화(火)', reason: '화는 수의 에너지를 따뜻하고 활발하게 만듭니다.' }
+    ],
+    luckyColors: ['파란색', '검은색', '보라색'],
+    goodActivities: ['명상', '예술활동', '자연산책', '독서·창작'],
+    lifestyleKeywords: ['깊이있는', '창의적인', '적응력있는', '신비로운', '유연한'],
+    keywords: ['감성', '직관', '창의', '유연', '깊이', '흐름', '지혜']
   }
 };
 
-export function getFiveElementsProfile(woodScore: number, fireScore: number, earthScore: number, metalScore: number, waterScore: number): FiveElementsProfile | null {
-  const scores = {
-    'wood': woodScore,
-    'fire': fireScore,
-    'earth': earthScore,
-    'metal': metalScore,
-    'water': waterScore
-  };
+export function getFiveElementProfile(element: 'wood' | 'fire' | 'earth' | 'metal' | 'water'): FiveElementsProfile | null {
+  return fiveElementsProfiles[element] || null;
+}
 
-  let maxElement = 'wood';
-  let maxScore = woodScore;
-
-  Object.entries(scores).forEach(([element, score]) => {
-    if (score > maxScore) {
-      maxScore = score;
-      maxElement = element;
+// 테스트 코드: 점수 분포 검증
+export function testElementDistribution() {
+  console.log('=== Five Elements Test Distribution Verification ===');
+  
+  // 각 오행별 테스트 케이스
+  const testCases = [
+    {
+      name: '중간값 모두 (균형잡힌 경우)',
+      scores: { wood: 30, fire: 30, earth: 30, metal: 30, water: 30 }
+    },
+    {
+      name: '목(木) 강조',
+      scores: { wood: 60, fire: 30, earth: 20, metal: 20, water: 20 }
+    },
+    {
+      name: '화(火) 강조',
+      scores: { wood: 20, fire: 60, earth: 30, metal: 20, water: 20 }
+    },
+    {
+      name: '토(土) 강조',
+      scores: { wood: 20, fire: 20, earth: 60, metal: 30, water: 20 }
+    },
+    {
+      name: '금(金) 강조',
+      scores: { wood: 20, fire: 20, earth: 20, metal: 60, water: 30 }
+    },
+    {
+      name: '수(水) 강조',
+      scores: { wood: 20, fire: 20, earth: 20, metal: 20, water: 60 }
     }
-  });
+  ];
 
-  return fiveElementsProfiles[maxElement] || null;
+  testCases.forEach(testCase => {
+    const scores = Object.entries(testCase.scores);
+    const maxScore = Math.max(...scores.map(([_, score]) => score));
+    const topElements = scores.filter(([_, score]) => score === maxScore).map(([element]) => element);
+    
+    console.log(`\n${testCase.name}:`);
+    console.log(`  점수:`, testCase.scores);
+    console.log(`  최고 점수:`, maxScore);
+    console.log(`  결과 오행:`, topElements.join(' / '));
+  });
+  
+  console.log('\n=== 테스트 완료 ===');
 }
