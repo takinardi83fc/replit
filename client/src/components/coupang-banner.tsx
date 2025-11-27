@@ -1,33 +1,20 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 export function CoupangBanner() {
+  const [isMobile, setIsMobile] = useState(false);
+
   useEffect(() => {
-    // 데스크톱에서만 로드
-    if (typeof window === 'undefined' || window.innerWidth <= 768) {
-      return;
-    }
-
-    // Coupang 스크립트 로드
-    const script = document.createElement('script');
-    script.src = 'https://ads-partners.coupang.com/js/base.js';
-    script.async = true;
-    script.onload = () => {
-      // 스크립트 로드 후 위젯 렌더링
-      if (window.coupangSetup) {
-        (window as any).coupangSetup();
-      }
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
     };
-    document.body.appendChild(script);
-
-    return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // 모바일에서는 렌더링하지 않음
-  if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+  // 모바일에서는 배너 렌더링 안 함
+  if (isMobile) {
     return null;
   }
 
@@ -44,13 +31,13 @@ export function CoupangBanner() {
         }}
         data-testid="coupang-banner-left"
       >
-        <div 
-          data-coupang-product-id="930335"
-          data-coupang-widget-id="carousel"
-          data-coupang-tracking-code="AF0734094"
-          data-coupang-subid=""
-          data-coupang-width="140"
-          data-coupang-height="680"
+        <iframe 
+          src="https://ads-partners.coupang.com/widgets.html?id=930335&template=carousel&trackingCode=AF0734094&subId=&width=140&height=680&tsource=" 
+          width="140" 
+          height="680" 
+          frameBorder="0" 
+          scrolling="no"
+          style={{ border: 'none' }}
         />
         <p style={{
           width: '140px',
@@ -76,13 +63,13 @@ export function CoupangBanner() {
         }}
         data-testid="coupang-banner-right"
       >
-        <div 
-          data-coupang-product-id="930335"
-          data-coupang-widget-id="carousel"
-          data-coupang-tracking-code="AF0734094"
-          data-coupang-subid=""
-          data-coupang-width="140"
-          data-coupang-height="680"
+        <iframe 
+          src="https://ads-partners.coupang.com/widgets.html?id=930335&template=carousel&trackingCode=AF0734094&subId=&width=140&height=680&tsource=" 
+          width="140" 
+          height="680" 
+          frameBorder="0" 
+          scrolling="no"
+          style={{ border: 'none' }}
         />
         <p style={{
           width: '140px',
