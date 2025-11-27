@@ -11,6 +11,7 @@ export default function HomePage() {
       title: 'MBTI 테스트',
       description: '16가지 성격유형으로 나를 분석해보는 기본 심리테스트',
       href: '/mbti-test',
+      isComingSoon: false,
     },
     {
       emoji: '☯️',
@@ -18,6 +19,7 @@ export default function HomePage() {
       title: '음양오행 테스트',
       description: '나의 오행 밸런스를 알아보고 성향을 체크해보세요',
       href: '/five-elements-test',
+      isComingSoon: false,
     },
     {
       emoji: '🌙',
@@ -25,6 +27,7 @@ export default function HomePage() {
       title: '사주 테스트',
       description: '태어난 날로 보는 나의 기질과 기본 운',
       href: '/saju-test',
+      isComingSoon: false,
     },
     {
       emoji: '💼',
@@ -32,6 +35,7 @@ export default function HomePage() {
       title: '직업 적합도 테스트',
       description: '내 성향에 딱 맞는 직업 스타일 찾기',
       href: '/job-test',
+      isComingSoon: false,
     },
     {
       emoji: '✨',
@@ -39,6 +43,7 @@ export default function HomePage() {
       title: '에니어그램 테스트',
       description: '9가지 성격 유형으로 보는 나의 깊은 성향',
       href: '/enneagram-test',
+      isComingSoon: false,
     },
     {
       emoji: '🌑',
@@ -46,6 +51,7 @@ export default function HomePage() {
       title: 'Dark Empath 성향 테스트',
       description: '내 안의 공감 능력과 그림자 에너지의 균형을 확인해보세요',
       href: '/dark-empath-test',
+      isComingSoon: false,
     },
     {
       emoji: '🧬',
@@ -53,6 +59,7 @@ export default function HomePage() {
       title: '소시오패스 성향 체크',
       description: '공감·도덕성·타인 배려 수준을 가볍게 점검해보세요',
       href: '/sociopathy-test',
+      isComingSoon: false,
     },
     {
       emoji: '⚡',
@@ -60,6 +67,47 @@ export default function HomePage() {
       title: '사이코패스 성향 체크',
       description: '나는 신중형일까, 충동형일까? 내 위험추구 성향을 확인해보세요',
       href: '/psychopathy-test',
+      isComingSoon: false,
+    },
+    {
+      emoji: '🎨',
+      iconBgColor: '#F3D1FF',
+      title: 'True Colors 성격 테스트',
+      description: '4가지 색상으로 나의 성격 유형과 커뮤니케이션 스타일을 알아보세요',
+      href: '/true-colors-test',
+      isComingSoon: true,
+    },
+    {
+      emoji: '🔄',
+      iconBgColor: '#FFE5CC',
+      title: 'DISC 행동 유형 테스트',
+      description: '주도형·영향형·안정형·신중형 중 나의 행동 패턴을 파악하세요',
+      href: '/disc-test',
+      isComingSoon: true,
+    },
+    {
+      emoji: '🌊',
+      iconBgColor: '#CCF3FF',
+      title: '내향·외향 성향 테스트',
+      description: '당신은 내향인일까, 외향인일까? 에너지 원천을 확인해보세요',
+      href: '/introvert-extrovert-test',
+      isComingSoon: true,
+    },
+    {
+      emoji: '💎',
+      iconBgColor: '#FFFACD',
+      title: '감정지능 테스트',
+      description: '감정 인식·조절·공감 능력으로 보는 당신의 감정지능 수준',
+      href: '/emotional-intelligence-test',
+      isComingSoon: true,
+    },
+    {
+      emoji: '🧪',
+      iconBgColor: '#E8F5E9',
+      title: '도파민 성향 테스트',
+      description: '동기 부여 스타일과 보상 추구 패턴을 알아보세요',
+      href: '/dopamine-type-test',
+      isComingSoon: true,
     },
   ];
 
@@ -82,6 +130,7 @@ export default function HomePage() {
                 title={test.title}
                 description={test.description}
                 href={test.href}
+                isComingSoon={test.isComingSoon}
               />
             ))}
           </div>
