@@ -47,6 +47,8 @@ import CompetitionTestPage from "@/pages/competition-test";
 import CompetitionResultPage from "@/pages/competition-result";
 import CompatibilityTestPage from "@/pages/compatibility-test";
 import CompatibilityResultPage from "@/pages/compatibility-result";
+import ADHDTestPage from "@/pages/adhd-test";
+import ADHDResultPage from "@/pages/adhd-result";
 import ComingSoonPage from "@/pages/coming-soon";
 import NotFound from "@/pages/not-found";
 
@@ -94,6 +96,8 @@ function Router() {
       <Route path="/competition-result" component={CompetitionResultPage} />
       <Route path="/compatibility-test" component={CompatibilityTestPage} />
       <Route path="/compatibility-result" component={CompatibilityResultPage} />
+      <Route path="/adhd-test" component={ADHDTestPage} />
+      <Route path="/adhd-result" component={ADHDResultPage} />
       <Route path="/coming-soon" component={ComingSoonPage} />
       <Route component={NotFound} />
     </Switch>

@@ -120,6 +120,10 @@ export const ko = {
       title: '궁합 테스트',
       description: '두 사람의 성향 정보를 입력하고 궁합 점수를 확인해보세요',
     },
+    adhd: {
+      title: 'ADHD 성향 체크',
+      description: '집중·산만·충동 성향을 가볍게 점검해보세요',
+    },
   },
   footer: {
     disclaimer: '이 테스트는 자기 성향을 탐색하기 위한 엔터테인먼트용이며, 심리적 진단이 아닙니다',
@@ -247,6 +251,10 @@ export const en = {
     compatibility: {
       title: 'Compatibility Test',
       description: 'Enter two people\'s traits and check their compatibility score',
+    },
+    adhd: {
+      title: 'ADHD Trait Check',
+      description: 'Lightly assess your focus, attention, and impulsivity traits',
     },
   },
   footer: {
