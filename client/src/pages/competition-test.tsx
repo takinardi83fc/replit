@@ -9,10 +9,7 @@ import { ArrowLeft } from 'lucide-react';
 export default function CompetitionTestPage() {
   const [, setLocation] = useLocation();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [fireScore, setFireScore] = useState(0);
-  const [strategicScore, setStrategicScore] = useState(0);
-  const [balancedScore, setBalancedScore] = useState(0);
-  const [harmonizerScore, setHarmonizerScore] = useState(0);
+  const [totalScore, setTotalScore] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
 
   const currentQuestion = competitionQuestions[currentQuestionIndex];
@@ -23,34 +20,18 @@ export default function CompetitionTestPage() {
     const newAnswers = { ...answers, [currentQuestion.id]: points };
     setAnswers(newAnswers);
 
-    let newFire = fireScore;
-    let newStrategic = strategicScore;
-    let newBalanced = balancedScore;
-    let newHarmonizer = harmonizerScore;
-
-    if (currentQuestion.drive === 'fire') {
-      newFire += points;
-    } else if (currentQuestion.drive === 'strategic') {
-      newStrategic += points;
-    } else if (currentQuestion.drive === 'balanced') {
-      newBalanced += points;
-    } else if (currentQuestion.drive === 'harmonizer') {
-      newHarmonizer += points;
-    }
+    const newTotalScore = totalScore + points;
+    setTotalScore(newTotalScore);
 
     if (isLastQuestion) {
-      navigateToResults(newFire, newStrategic, newBalanced, newHarmonizer);
+      navigateToResults(newTotalScore);
     } else {
-      setFireScore(newFire);
-      setStrategicScore(newStrategic);
-      setBalancedScore(newBalanced);
-      setHarmonizerScore(newHarmonizer);
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
   };
 
-  const navigateToResults = (fire: number, strategic: number, balanced: number, harmonizer: number) => {
-    setLocation(`/competition-result?fire=${fire}&strategic=${strategic}&balanced=${balanced}&harmonizer=${harmonizer}`);
+  const navigateToResults = (finalTotal: number) => {
+    setLocation(`/competition-result?score=${finalTotal}`);
   };
 
   const handlePrevious = () => {
@@ -59,15 +40,7 @@ export default function CompetitionTestPage() {
       const prevAnswer = answers[prevQuestion.id];
       
       if (prevAnswer) {
-        if (prevQuestion.drive === 'fire') {
-          setFireScore(fireScore - prevAnswer);
-        } else if (prevQuestion.drive === 'strategic') {
-          setStrategicScore(strategicScore - prevAnswer);
-        } else if (prevQuestion.drive === 'balanced') {
-          setBalancedScore(balancedScore - prevAnswer);
-        } else if (prevQuestion.drive === 'harmonizer') {
-          setHarmonizerScore(harmonizerScore - prevAnswer);
-        }
+        setTotalScore(totalScore - prevAnswer);
       }
       
       setCurrentQuestionIndex(currentQuestionIndex - 1);

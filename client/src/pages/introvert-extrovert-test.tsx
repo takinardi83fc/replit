@@ -9,8 +9,7 @@ import { ArrowLeft } from 'lucide-react';
 export default function IntrovertExtrovertTestPage() {
   const [, setLocation] = useLocation();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [introScore, setIntroScore] = useState(0);
-  const [extraScore, setExtraScore] = useState(0);
+  const [totalScore, setTotalScore] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
 
   const currentQuestion = introvertExtrovertQuestions[currentQuestionIndex];
@@ -21,26 +20,18 @@ export default function IntrovertExtrovertTestPage() {
     const newAnswers = { ...answers, [currentQuestion.id]: points };
     setAnswers(newAnswers);
 
-    let newIntro = introScore;
-    let newExtra = extraScore;
-
-    if (currentQuestion.type === 'introversion') {
-      newIntro += points;
-    } else if (currentQuestion.type === 'extraversion') {
-      newExtra += points;
-    }
+    const newTotalScore = totalScore + points;
+    setTotalScore(newTotalScore);
 
     if (isLastQuestion) {
-      navigateToResults(newIntro, newExtra);
+      navigateToResults(newTotalScore);
     } else {
-      setIntroScore(newIntro);
-      setExtraScore(newExtra);
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
   };
 
-  const navigateToResults = (intro: number, extra: number) => {
-    setLocation(`/introvert-extrovert-result?intro=${intro}&extra=${extra}`);
+  const navigateToResults = (finalTotal: number) => {
+    setLocation(`/introvert-extrovert-result?score=${finalTotal}`);
   };
 
   const handlePrevious = () => {
@@ -49,11 +40,7 @@ export default function IntrovertExtrovertTestPage() {
       const prevAnswer = answers[prevQuestion.id];
       
       if (prevAnswer) {
-        if (prevQuestion.type === 'introversion') {
-          setIntroScore(introScore - prevAnswer);
-        } else if (prevQuestion.type === 'extraversion') {
-          setExtraScore(extraScore - prevAnswer);
-        }
+        setTotalScore(totalScore - prevAnswer);
       }
       
       setCurrentQuestionIndex(currentQuestionIndex - 1);

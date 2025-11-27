@@ -9,10 +9,7 @@ import { ArrowLeft } from 'lucide-react';
 export default function OverloadTestPage() {
   const [, setLocation] = useLocation();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [sensitivityScore, setSensitivityScore] = useState(0);
-  const [absorberScore, setAbsorberScore] = useState(0);
-  const [balancedScore, setBalancedScore] = useState(0);
-  const [blockerScore, setBlockerScore] = useState(0);
+  const [totalScore, setTotalScore] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
 
   const currentQuestion = overloadQuestions[currentQuestionIndex];
@@ -23,34 +20,18 @@ export default function OverloadTestPage() {
     const newAnswers = { ...answers, [currentQuestion.id]: points };
     setAnswers(newAnswers);
 
-    let newSensitivity = sensitivityScore;
-    let newAbsorber = absorberScore;
-    let newBalanced = balancedScore;
-    let newBlocker = blockerScore;
-
-    if (currentQuestion.type === 'sensitivity') {
-      newSensitivity += points;
-    } else if (currentQuestion.type === 'absorber') {
-      newAbsorber += points;
-    } else if (currentQuestion.type === 'balanced') {
-      newBalanced += points;
-    } else if (currentQuestion.type === 'blocker') {
-      newBlocker += points;
-    }
+    const newTotalScore = totalScore + points;
+    setTotalScore(newTotalScore);
 
     if (isLastQuestion) {
-      navigateToResults(newSensitivity, newAbsorber, newBalanced, newBlocker);
+      navigateToResults(newTotalScore);
     } else {
-      setSensitivityScore(newSensitivity);
-      setAbsorberScore(newAbsorber);
-      setBalancedScore(newBalanced);
-      setBlockerScore(newBlocker);
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
   };
 
-  const navigateToResults = (sensitivity: number, absorber: number, balanced: number, blocker: number) => {
-    setLocation(`/overload-result?sensitivity=${sensitivity}&absorber=${absorber}&balanced=${balanced}&blocker=${blocker}`);
+  const navigateToResults = (finalTotal: number) => {
+    setLocation(`/overload-result?score=${finalTotal}`);
   };
 
   const handlePrevious = () => {
@@ -59,15 +40,7 @@ export default function OverloadTestPage() {
       const prevAnswer = answers[prevQuestion.id];
       
       if (prevAnswer) {
-        if (prevQuestion.type === 'sensitivity') {
-          setSensitivityScore(sensitivityScore - prevAnswer);
-        } else if (prevQuestion.type === 'absorber') {
-          setAbsorberScore(absorberScore - prevAnswer);
-        } else if (prevQuestion.type === 'balanced') {
-          setBalancedScore(balancedScore - prevAnswer);
-        } else if (prevQuestion.type === 'blocker') {
-          setBlockerScore(blockerScore - prevAnswer);
-        }
+        setTotalScore(totalScore - prevAnswer);
       }
       
       setCurrentQuestionIndex(currentQuestionIndex - 1);

@@ -9,10 +9,7 @@ import { ArrowLeft } from 'lucide-react';
 export default function DopamineTestPage() {
   const [, setLocation] = useLocation();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [rewardScore, setRewardScore] = useState(0);
-  const [stimulationScore, setStimulationScore] = useState(0);
-  const [boredomScore, setBoredomScore] = useState(0);
-  const [instantScore, setInstantScore] = useState(0);
+  const [totalScore, setTotalScore] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
 
   const currentQuestion = dopamineQuestions[currentQuestionIndex];
@@ -23,34 +20,18 @@ export default function DopamineTestPage() {
     const newAnswers = { ...answers, [currentQuestion.id]: points };
     setAnswers(newAnswers);
 
-    let newReward = rewardScore;
-    let newStimulation = stimulationScore;
-    let newBoredom = boredomScore;
-    let newInstant = instantScore;
-
-    if (currentQuestion.dimension === 'reward-seeking') {
-      newReward += points;
-    } else if (currentQuestion.dimension === 'stimulation-sensitivity') {
-      newStimulation += points;
-    } else if (currentQuestion.dimension === 'boredom-tolerance') {
-      newBoredom += points;
-    } else if (currentQuestion.dimension === 'instant-reward') {
-      newInstant += points;
-    }
+    const newTotalScore = totalScore + points;
+    setTotalScore(newTotalScore);
 
     if (isLastQuestion) {
-      navigateToResults(newReward, newStimulation, newBoredom, newInstant);
+      navigateToResults(newTotalScore);
     } else {
-      setRewardScore(newReward);
-      setStimulationScore(newStimulation);
-      setBoredomScore(newBoredom);
-      setInstantScore(newInstant);
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
   };
 
-  const navigateToResults = (reward: number, stimulation: number, boredom: number, instant: number) => {
-    setLocation(`/dopamine-result?reward=${reward}&stimulation=${stimulation}&boredom=${boredom}&instant=${instant}`);
+  const navigateToResults = (finalTotal: number) => {
+    setLocation(`/dopamine-result?score=${finalTotal}`);
   };
 
   const handlePrevious = () => {
@@ -59,15 +40,7 @@ export default function DopamineTestPage() {
       const prevAnswer = answers[prevQuestion.id];
       
       if (prevAnswer) {
-        if (prevQuestion.dimension === 'reward-seeking') {
-          setRewardScore(rewardScore - prevAnswer);
-        } else if (prevQuestion.dimension === 'stimulation-sensitivity') {
-          setStimulationScore(stimulationScore - prevAnswer);
-        } else if (prevQuestion.dimension === 'boredom-tolerance') {
-          setBoredomScore(boredomScore - prevAnswer);
-        } else if (prevQuestion.dimension === 'instant-reward') {
-          setInstantScore(instantScore - prevAnswer);
-        }
+        setTotalScore(totalScore - prevAnswer);
       }
       
       setCurrentQuestionIndex(currentQuestionIndex - 1);
