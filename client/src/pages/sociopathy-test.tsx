@@ -21,21 +21,20 @@ export default function SociopathyTestPage() {
     const newAnswers = { ...answers, [currentQuestion.id]: points };
     setAnswers(newAnswers);
 
-    // ID [1, 2, 5, 7, 9, 10, 13, 16]의 높은 응답은 이기적 성향을 의미하므로 egocentricScore에 더함
     if ([1, 2, 5, 7, 9, 10, 13, 16].includes(currentQuestion.id)) {
-      setEgocentricScore(egocentricScore + points);
-    } else {
       setEmpathyScore(empathyScore + points);
+    } else {
+      setEgocentricScore(egocentricScore + points);
     }
 
     if (isLastQuestion) {
       navigateToResults(
         [1, 2, 5, 7, 9, 10, 13, 16].includes(currentQuestion.id)
-          ? empathyScore
-          : empathyScore + points,
+          ? empathyScore + points
+          : empathyScore,
         [1, 2, 5, 7, 9, 10, 13, 16].includes(currentQuestion.id)
-          ? egocentricScore + points
-          : egocentricScore
+          ? egocentricScore
+          : egocentricScore + points
       );
     } else {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
@@ -53,9 +52,9 @@ export default function SociopathyTestPage() {
       
       if (prevAnswer) {
         if ([1, 2, 5, 7, 9, 10, 13, 16].includes(prevQuestion.id)) {
-          setEgocentricScore(egocentricScore - prevAnswer);
-        } else {
           setEmpathyScore(empathyScore - prevAnswer);
+        } else {
+          setEgocentricScore(egocentricScore - prevAnswer);
         }
       }
       
