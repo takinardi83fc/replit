@@ -149,6 +149,14 @@ export default function HomePage() {
       href: '/overload-test',
       isComingSoon: false,
     },
+    {
+      emoji: '🏆',
+      iconBgColor: '#FEF3C7',
+      title: '승부욕 성향 테스트',
+      description: '불꽃형·전략형·균형형·안정형 중 당신의 경쟁 성향을 알아보세요',
+      href: '/competition-test',
+      isComingSoon: false,
+    },
   ];
 
   return (
