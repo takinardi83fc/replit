@@ -5,13 +5,17 @@ import { Progress } from '@/components/ui/progress';
 import { mbtiQuestions, type MBTIQuestion } from '@/data/mbti-questions';
 import { useLocation } from 'wouter';
 import { ArrowLeft } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { mbtiQuestionsKo, mbtiQuestionsEn } from '@/lib/translations';
 
 export default function MBTITestPage() {
   const [, setLocation] = useLocation();
+  const { language } = useLanguage();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, 'A' | 'B'>>({});
 
   const currentQuestion = mbtiQuestions[currentQuestionIndex];
+  const currentQuestionData = language === 'ko' ? mbtiQuestionsKo[currentQuestionIndex] : mbtiQuestionsEn[currentQuestionIndex];
   const progress = ((currentQuestionIndex + 1) / mbtiQuestions.length) * 100;
   const isLastQuestion = currentQuestionIndex === mbtiQuestions.length - 1;
 
@@ -72,7 +76,7 @@ export default function MBTITestPage() {
           data-testid="button-back-home"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
-          홈으로
+          {language === 'ko' ? '홈으로' : 'Back Home'}
         </Button>
 
         <Card className="shadow-xl" style={{ borderRadius: '18px' }}>
@@ -80,7 +84,7 @@ export default function MBTITestPage() {
             <div className="mb-8">
               <div className="flex justify-between items-center mb-3">
                 <h2 className="text-xl font-semibold text-foreground" data-testid="text-question-count">
-                  질문 {currentQuestionIndex + 1} / {mbtiQuestions.length}
+                  {language === 'ko' ? `질문 ${currentQuestionIndex + 1} / ${mbtiQuestions.length}` : `Question ${currentQuestionIndex + 1} / ${mbtiQuestions.length}`}
                 </h2>
                 <span className="text-sm text-muted-foreground" data-testid="text-progress-percentage">
                   {Math.round(progress)}%
@@ -90,7 +94,7 @@ export default function MBTITestPage() {
             </div>
 
             <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-12 text-center leading-relaxed" data-testid="text-question">
-              {currentQuestion.question}
+              {currentQuestionData.question}
             </h3>
 
             <div className="space-y-4">
@@ -100,7 +104,7 @@ export default function MBTITestPage() {
                 variant="outline"
                 data-testid="button-answer-a"
               >
-                <span className="text-left w-full">{currentQuestion.optionA.text}</span>
+                <span className="text-left w-full">{currentQuestionData.optionA}</span>
               </Button>
               <Button
                 onClick={() => handleAnswer('B')}
@@ -108,7 +112,7 @@ export default function MBTITestPage() {
                 variant="outline"
                 data-testid="button-answer-b"
               >
-                <span className="text-left w-full">{currentQuestion.optionB.text}</span>
+                <span className="text-left w-full">{currentQuestionData.optionB}</span>
               </Button>
             </div>
 
@@ -119,7 +123,7 @@ export default function MBTITestPage() {
                   onClick={handlePrevious}
                   data-testid="button-previous"
                 >
-                  이전 질문
+                  {language === 'ko' ? '이전 질문' : 'Previous Question'}
                 </Button>
               </div>
             )}

@@ -14,82 +14,34 @@ export const ko = {
     mbti: {
       title: 'MBTI 테스트',
       description: '16가지 성격유형으로 나를 분석해보는 기본 심리테스트',
+      pageTitle: 'MBTI 테스트',
+      pageDescription: '당신의 성격을 파악하고 자신을 이해해보세요.',
+      questionLabel: (current: number, total: number) => `질문 ${current} / ${total}`,
+      backHome: '홈으로',
+      previousQuestion: '이전 질문',
     },
     fiveElements: {
       title: '음양오행 테스트',
       description: '나의 오행 밸런스를 알아보고 성향을 체크해보세요',
-    },
-    saju: {
-      title: '사주 테스트',
-      description: '태어난 날로 보는 나의 기질과 기본 운',
-    },
-    job: {
-      title: '직업 적합도 테스트',
-      description: '내 성향에 딱 맞는 직업 스타일 찾기',
+      pageTitle: '음양오행 테스트',
+      pageDescription: '나의 오행 밸런스를 통해 나의 기질과 성향을 살펴보는 테스트입니다.',
+      questionLabel: (current: number, total: number) => `질문 ${current} / ${total}`,
+      backHome: '홈으로',
+      previousQuestion: '이전 질문',
+      notAtAll: '전혀 아니다',
+      notMuch: '그렇지 않은 편이다',
+      neutral: '보통이다',
+      somewhat: '그런 편이다',
+      veryMuch: '매우 그렇다',
     },
     enneagram: {
       title: '에니어그램 테스트',
       description: '9가지 성격 유형으로 보는 나의 깊은 성향',
-    },
-    darkEmpath: {
-      title: 'Dark Empath 성향 테스트',
-      description: '내 안의 공감 능력과 그림자 에너지의 균형을 확인해보세요',
-    },
-    sociopathy: {
-      title: '소시오패스 성향 체크',
-      description: '공감·도덕성·타인 배려 수준을 가볍게 점검해보세요',
-    },
-    psychopathy: {
-      title: '사이코패스 성향 체크',
-      description: '나는 신중형일까, 충동형일까? 내 위험추구 성향을 확인해보세요',
-    },
-    trueColor: {
-      title: 'True Colors 성격 테스트',
-      description: '4가지 색깔로 보는 나의 성격 스타일',
-    },
-    disc: {
-      title: 'DISC 성격 분석',
-      description: '직무 역량 중심의 행동 유형 분석',
-    },
-    introvertExtrovert: {
-      title: '내향형/외향형 테스트',
-      description: '나의 사교성 성향을 확인해보세요',
-    },
-    eq: {
-      title: 'EQ 테스트',
-      description: '감정 지능 수준을 평가해보세요',
-    },
-    dopamine: {
-      title: '도파민 의존도 테스트',
-      description: '나의 도파민 추구 성향을 분석해보세요',
-    },
-    attachment: {
-      title: '애착 유형 테스트',
-      description: '관계 속 나의 애착 패턴을 알아보세요',
-    },
-    loveStyle: {
-      title: '사랑 스타일 테스트',
-      description: '연애에서 나타나는 나의 특징을 찾아보세요',
-    },
-    innerPersona: {
-      title: '내면 페르소나 테스트',
-      description: '내가 보이는 모습과 실제 모습의 차이를 알아보세요',
-    },
-    shadowPersona: {
-      title: '섀도우 페르소나 테스트',
-      description: '내 안의 숨겨진 성향을 발견해보세요',
-    },
-    overload: {
-      title: '감정 과부하 테스트',
-      description: '현재 나의 정서적 스트레스 수준을 확인해보세요',
-    },
-    competition: {
-      title: '경쟁심 테스트',
-      description: '나의 경쟁심 정도를 측정해보세요',
-    },
-    compatibility: {
-      title: '궁합 테스트',
-      description: '두 사람의 궁합을 재미있게 확인해보세요',
+      pageTitle: '에니어그램 테스트',
+      pageDescription: '9가지 성격 유형을 통해 자신의 성향을 탐색하세요.',
+      questionLabel: (current: number, total: number) => `질문 ${current} / ${total}`,
+      backHome: '홈으로',
+      previousQuestion: '이전 질문',
     },
   },
   footer: {
@@ -113,85 +65,200 @@ export const en = {
     mbti: {
       title: 'MBTI Test',
       description: 'Analyze yourself with 16 personality types',
+      pageTitle: 'MBTI Test',
+      pageDescription: 'Understand your personality through 16 types.',
+      questionLabel: (current: number, total: number) => `Question ${current} / ${total}`,
+      backHome: 'Back Home',
+      previousQuestion: 'Previous Question',
     },
     fiveElements: {
       title: 'Five Elements Test',
       description: 'Discover your Five Elements balance and traits',
-    },
-    saju: {
-      title: 'Saju Test',
-      description: 'Learn your innate traits based on birth date',
-    },
-    job: {
-      title: 'Career Aptitude Test',
-      description: 'Find your ideal career style',
+      pageTitle: 'Five Elements Test',
+      pageDescription: 'Discover your elemental energy through this test.',
+      questionLabel: (current: number, total: number) => `Question ${current} / ${total}`,
+      backHome: 'Back Home',
+      previousQuestion: 'Previous Question',
+      notAtAll: 'Strongly Disagree',
+      notMuch: 'Disagree',
+      neutral: 'Neutral',
+      somewhat: 'Agree',
+      veryMuch: 'Strongly Agree',
     },
     enneagram: {
       title: 'Enneagram Test',
       description: 'Explore 9 personality types deeply',
-    },
-    darkEmpath: {
-      title: 'Dark Empath Trait Test',
-      description: 'Check your empathy and shadow energy balance',
-    },
-    sociopathy: {
-      title: 'Sociopathy Trait Check',
-      description: 'Lightly assess your empathy and moral sensitivity',
-    },
-    psychopathy: {
-      title: 'Psychopathy Trait Check',
-      description: 'Check your risk-seeking tendencies',
-    },
-    trueColor: {
-      title: 'True Colors Personality Test',
-      description: 'Discover your personality style through 4 colors',
-    },
-    disc: {
-      title: 'DISC Personality Analysis',
-      description: 'Behavior type analysis based on job competencies',
-    },
-    introvertExtrovert: {
-      title: 'Introvert/Extrovert Test',
-      description: 'Assess your social tendencies',
-    },
-    eq: {
-      title: 'EQ Test',
-      description: 'Evaluate your emotional intelligence',
-    },
-    dopamine: {
-      title: 'Dopamine Dependency Test',
-      description: 'Analyze your dopamine-seeking tendencies',
-    },
-    attachment: {
-      title: 'Attachment Style Test',
-      description: 'Discover your attachment patterns in relationships',
-    },
-    loveStyle: {
-      title: 'Love Style Test',
-      description: 'Find your characteristics in romantic relationships',
-    },
-    innerPersona: {
-      title: 'Inner Persona Test',
-      description: 'Explore the difference between your appearance and reality',
-    },
-    shadowPersona: {
-      title: 'Shadow Persona Test',
-      description: 'Discover hidden aspects of yourself',
-    },
-    overload: {
-      title: 'Emotional Overload Test',
-      description: 'Check your current emotional stress level',
-    },
-    competition: {
-      title: 'Competitiveness Test',
-      description: 'Measure your competitive drive',
-    },
-    compatibility: {
-      title: 'Compatibility Test',
-      description: 'Check compatibility between two people',
+      pageTitle: 'Enneagram Test',
+      pageDescription: 'Explore yourself through 9 personality types.',
+      questionLabel: (current: number, total: number) => `Question ${current} / ${total}`,
+      backHome: 'Back Home',
+      previousQuestion: 'Previous Question',
     },
   },
   footer: {
     disclaimer: 'This test is for entertainment to explore self-understanding, not psychological diagnosis',
   },
 };
+
+// MBTI Questions Translations
+export const mbtiQuestionsKo = [
+  { question: '친구들과의 모임 후 당신은?', optionA: '에너지가 충전되고 기분이 좋다', optionB: '혼자만의 시간이 필요하다' },
+  { question: '새로운 사람을 만날 때 당신은?', optionA: '먼저 다가가서 대화를 시작한다', optionB: '상대방이 먼저 말을 걸어주길 기다린다' },
+  { question: '주말에 더 선호하는 활동은?', optionA: '친구들과 활발하게 놀기', optionB: '집에서 조용히 쉬기' },
+  { question: '생각을 정리할 때 당신은?', optionA: '다른 사람과 이야기하면서 정리한다', optionB: '혼자 조용히 생각하며 정리한다' },
+  { question: '새로운 것을 배울 때 당신은?', optionA: '구체적인 사실과 세부사항에 집중한다', optionB: '전체적인 개념과 의미를 파악한다' },
+  { question: '문제를 해결할 때 당신은?', optionA: '검증된 방법과 경험을 활용한다', optionB: '새로운 방법과 가능성을 탐색한다' },
+  { question: '일상에서 더 중요하게 생각하는 것은?', optionA: '현실적이고 실용적인 것', optionB: '창의적이고 혁신적인 것' },
+  { question: '대화할 때 당신은?', optionA: '구체적인 사실과 예시를 든다', optionB: '추상적인 개념과 아이디어를 말한다' },
+  { question: '결정을 내릴 때 더 중요한 것은?', optionA: '논리적 분석과 객관적 사실', optionB: '사람들의 감정과 관계' },
+  { question: '친구가 고민을 털어놓을 때 당신은?', optionA: '문제 해결 방법을 제시한다', optionB: '공감하고 위로한다' },
+  { question: '비판을 받을 때 당신은?', optionA: '합리적인지 객관적으로 판단한다', optionB: '감정적으로 먼저 반응한다' },
+  { question: '의견 충돌이 있을 때 당신은?', optionA: '논리적으로 설득한다', optionB: '상대방의 입장을 이해하려 한다' },
+  { question: '여행 계획을 세울 때 당신은?', optionA: '일정과 장소를 미리 상세히 정한다', optionB: '대략적인 방향만 정하고 즉흥적으로 움직인다' },
+  { question: '일을 시작할 때 당신은?', optionA: '계획을 세우고 체계적으로 진행한다', optionB: '일단 시작하고 상황에 따라 조정한다' },
+  { question: '마감 기한이 있는 일은?', optionA: '미리미리 끝내놓는다', optionB: '마감 직전에 집중해서 한다' },
+  { question: '예상치 못한 변화가 생기면?', optionA: '불편하고 스트레스를 받는다', optionB: '새로운 가능성으로 받아들인다' },
+];
+
+export const mbtiQuestionsEn = [
+  { question: 'After meeting with friends, you?', optionA: 'Feel energized and in good mood', optionB: 'Need alone time' },
+  { question: 'When meeting someone new, you?', optionA: 'Approach them first to start conversation', optionB: 'Wait for them to talk to you' },
+  { question: 'On weekends, you prefer?', optionA: 'Spending time actively with friends', optionB: 'Relaxing quietly at home' },
+  { question: 'When organizing your thoughts, you?', optionA: 'Talk it through with others', optionB: 'Think quietly alone' },
+  { question: 'When learning something new, you?', optionA: 'Focus on concrete facts and details', optionB: 'Grasp overall concepts and meanings' },
+  { question: 'When solving problems, you?', optionA: 'Use proven methods and experience', optionB: 'Explore new approaches and possibilities' },
+  { question: 'In daily life, what matters more?', optionA: 'Practical and realistic things', optionB: 'Creative and innovative things' },
+  { question: 'When conversing, you?', optionA: 'Provide concrete facts and examples', optionB: 'Discuss abstract concepts and ideas' },
+  { question: 'When making decisions, what\'s more important?', optionA: 'Logical analysis and objective facts', optionB: 'People\'s feelings and relationships' },
+  { question: 'When a friend shares their worries, you?', optionA: 'Suggest solutions', optionB: 'Empathize and comfort them' },
+  { question: 'When receiving criticism, you?', optionA: 'Judge objectively if it\'s rational', optionB: 'React emotionally first' },
+  { question: 'When there\'s disagreement, you?', optionA: 'Persuade logically', optionB: 'Try to understand their perspective' },
+  { question: 'When planning a trip, you?', optionA: 'Plan detailed itineraries in advance', optionB: 'Have a rough idea and go spontaneously' },
+  { question: 'When starting work, you?', optionA: 'Make a plan and proceed systematically', optionB: 'Start and adjust as you go' },
+  { question: 'With deadlines, you?', optionA: 'Finish well in advance', optionB: 'Work intensely just before deadline' },
+  { question: 'When unexpected changes occur, you?', optionA: 'Feel uncomfortable and stressed', optionB: 'See them as new possibilities' },
+];
+
+// Five Elements Questions Translations
+export const fiveElementsQuestionsKo = [
+  '나는 새로운 것을 시작하는 데 거리낌이 없다',
+  '나는 감정 표현이 풍부하고 사교적이다',
+  '나는 안정감과 신뢰감을 중요하게 생각한다',
+  '나는 논리적이고 체계적으로 행동한다',
+  '나는 깊이 있는 생각을 하고 직관을 신뢰한다',
+  '나는 주변 사람들에게 자극과 영감을 준다',
+  '나는 열정적이고 활기차다',
+  '나는 다른 사람을 돌보고 배려하는 것을 좋아한다',
+  '나는 규칙과 원칙을 중시한다',
+  '나는 변화에 유연하게 적응한다',
+  '나는 도전적이고 진취적인 편이다',
+  '나는 즐거움과 재미를 추구한다',
+  '나는 현실적이고 실용적이다',
+  '나는 계획을 세우고 체계적으로 실행한다',
+  '나는 명상이나 조용한 시간이 필요하다',
+  '나는 새로운 도전을 두려워하지 않는다',
+  '나는 주변을 밝고 긍정적으로 만든다',
+  '나는 편안하고 조화로운 관계를 원한다',
+  '나는 정확함과 효율성을 추구한다',
+  '나는 창의적인 아이디어를 많이 가지고 있다',
+];
+
+export const fiveElementsQuestionsEn = [
+  'I am not hesitant to start new things',
+  'I express emotions freely and enjoy socializing',
+  'I value stability and trust',
+  'I act logically and systematically',
+  'I think deeply and trust my intuition',
+  'I inspire and stimulate those around me',
+  'I am passionate and energetic',
+  'I enjoy caring for and supporting others',
+  'I value rules and principles',
+  'I adapt flexibly to change',
+  'I am challenging and entrepreneurial',
+  'I pursue joy and fun',
+  'I am realistic and practical',
+  'I make plans and execute systematically',
+  'I need meditation and quiet time',
+  'I am not afraid of new challenges',
+  'I make surroundings bright and positive',
+  'I want comfortable and harmonious relationships',
+  'I pursue accuracy and efficiency',
+  'I have many creative ideas',
+];
+
+// Enneagram Questions Translations
+export const enneagramQuestionsKo = {
+  1: '나는 주로...',
+  2: '스트레스를 받을 때 나는...',
+  3: '나의 강점은...',
+  4: '대인 관계에서 나는...',
+  5: '나의 약점은...',
+  6: '일할 때 나는...',
+  7: '갈등 상황에서 나는...',
+  8: '변화에 직면했을 때 나는...',
+  9: '나의 동기는...',
+  10: '나의 두려움은...',
+};
+
+export const enneagramQuestionsEn = {
+  1: 'I typically...',
+  2: 'When stressed, I...',
+  3: 'My strengths are...',
+  4: 'In relationships, I...',
+  5: 'My weaknesses are...',
+  6: 'At work, I...',
+  7: 'In conflict, I...',
+  8: 'When facing change, I...',
+  9: 'My motivation is...',
+  10: 'My fear is...',
+};
+
+export const enneagramOptionsKo = [
+  [
+    '옳고 그름을 명확히 구분하고 완벽을 추구한다',
+    '다른 사람을 돕고 사랑받고 싶어한다',
+    '성공하고 인정받기를 원한다',
+    '독특하고 특별한 존재로 인정받고 싶다',
+    '지식을 쌓고 이해하려고 노력한다',
+    '안전하고 확실한 것을 추구한다',
+    '즐겁고 재미있는 경험을 원한다',
+    '강하고 독립적이며 통제력을 갖고 싶다',
+    '평화롭고 조화로운 상태를 유지하고 싶다',
+  ],
+  [
+    '더욱 완벽해지려 노력하고 비판적이 된다',
+    '다른 사람의 인정을 더 갈구한다',
+    '더 많은 성과를 내려고 몰두한다',
+    '감정적으로 빠져들고 내면으로 침잠한다',
+    '혼자 있고 싶어하며 더 고립된다',
+    '불안해지고 최악의 상황을 상상한다',
+    '새로운 활동으로 관심을 돌린다',
+    '더 강하게 대응하고 대결적이 된다',
+    '회피하고 무기력해진다',
+  ],
+];
+
+export const enneagramOptionsEn = [
+  [
+    'Distinguish right from wrong clearly and pursue perfection',
+    'Help others and want to be loved',
+    'Want to succeed and be recognized',
+    'Want to be seen as unique and special',
+    'Build knowledge and try to understand',
+    'Pursue safety and certainty',
+    'Want joyful and fun experiences',
+    'Want to be strong, independent, and in control',
+    'Want to maintain peace and harmony',
+  ],
+  [
+    'Try harder to be perfect and become critical',
+    'Seek more recognition from others',
+    'Focus on achieving more results',
+    'Become emotional and withdrawn',
+    'Want to be alone and become more isolated',
+    'Feel anxious and imagine the worst',
+    'Turn attention to new activities',
+    'Respond more strongly and confrontationally',
+    'Avoid and become passive',
+  ],
+];

@@ -5,13 +5,18 @@ import { Progress } from '@/components/ui/progress';
 import { enneagramQuestions } from '@/data/enneagram-questions';
 import { useLocation } from 'wouter';
 import { ArrowLeft } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { enneagramQuestionsKo, enneagramQuestionsEn, enneagramOptionsKo, enneagramOptionsEn } from '@/lib/translations';
 
 export default function EnneagramTestPage() {
   const [, setLocation] = useLocation();
+  const { language } = useLanguage();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
 
   const currentQuestion = enneagramQuestions[currentQuestionIndex];
+  const questionText = language === 'ko' ? enneagramQuestionsKo[currentQuestionIndex + 1] : enneagramQuestionsEn[currentQuestionIndex + 1];
+  const optionsText = language === 'ko' ? enneagramOptionsKo[Math.min(currentQuestionIndex, 1)] : enneagramOptionsEn[Math.min(currentQuestionIndex, 1)];
   const progress = ((currentQuestionIndex + 1) / enneagramQuestions.length) * 100;
   const isLastQuestion = currentQuestionIndex === enneagramQuestions.length - 1;
 
@@ -68,7 +73,7 @@ export default function EnneagramTestPage() {
           data-testid="button-back-home"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
-          홈으로
+          {language === 'ko' ? '홈으로' : 'Back Home'}
         </Button>
 
         <Card className="shadow-xl" style={{ borderRadius: '18px' }}>
@@ -76,7 +81,7 @@ export default function EnneagramTestPage() {
             <div className="mb-8">
               <div className="flex justify-between items-center mb-3">
                 <h2 className="text-xl font-semibold text-foreground" data-testid="text-question-count">
-                  질문 {currentQuestionIndex + 1} / {enneagramQuestions.length}
+                  {language === 'ko' ? `질문 ${currentQuestionIndex + 1} / ${enneagramQuestions.length}` : `Question ${currentQuestionIndex + 1} / ${enneagramQuestions.length}`}
                 </h2>
                 <span className="text-sm text-muted-foreground" data-testid="text-progress-percentage">
                   {Math.round(progress)}%
@@ -86,19 +91,19 @@ export default function EnneagramTestPage() {
             </div>
 
             <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-8 text-center leading-relaxed" data-testid="text-question">
-              {currentQuestion.question}
+              {questionText}
             </h3>
 
             <div className="grid gap-3">
-              {currentQuestion.options.map((option, index) => (
+              {optionsText.map((optionText, index) => (
                 <Button
                   key={index}
-                  onClick={() => handleAnswer(option.type)}
+                  onClick={() => handleAnswer(index + 1)}
                   className="w-full h-auto py-4 px-6 text-sm md:text-base hover-elevate transition-all text-left justify-start"
                   variant="outline"
                   data-testid={`button-answer-${index}`}
                 >
-                  <span className="flex-1">{option.text}</span>
+                  <span className="flex-1">{optionText}</span>
                 </Button>
               ))}
             </div>
@@ -110,7 +115,7 @@ export default function EnneagramTestPage() {
                   onClick={handlePrevious}
                   data-testid="button-previous"
                 >
-                  이전 질문
+                  {language === 'ko' ? '이전 질문' : 'Previous Question'}
                 </Button>
               </div>
             )}
