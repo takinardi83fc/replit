@@ -33,6 +33,8 @@ import DopamineTestPage from "@/pages/dopamine-test";
 import DopamineResultPage from "@/pages/dopamine-result";
 import AttachmentTestPage from "@/pages/attachment-test";
 import AttachmentResultPage from "@/pages/attachment-result";
+import LoveStyleTestPage from "@/pages/lovestyle-test";
+import LoveStyleResultPage from "@/pages/lovestyle-result";
 import ComingSoonPage from "@/pages/coming-soon";
 import NotFound from "@/pages/not-found";
 
@@ -68,6 +70,8 @@ function Router() {
       <Route path="/dopamine-result" component={DopamineResultPage} />
       <Route path="/attachment-test" component={AttachmentTestPage} />
       <Route path="/attachment-result" component={AttachmentResultPage} />
+      <Route path="/lovestyle-test" component={LoveStyleTestPage} />
+      <Route path="/lovestyle-result" component={LoveStyleResultPage} />
       <Route path="/coming-soon" component={ComingSoonPage} />
       <Route component={NotFound} />
     </Switch>

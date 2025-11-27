@@ -117,6 +117,14 @@ export default function HomePage() {
       href: '/attachment-test',
       isComingSoon: false,
     },
+    {
+      emoji: '💞',
+      iconBgColor: '#FFCCCC',
+      title: '연애 스타일 테스트',
+      description: '돌봄형·열정형·분석형·독립형 중 당신의 연애 스타일을 알아보세요',
+      href: '/lovestyle-test',
+      isComingSoon: false,
+    },
   ];
 
   return (
