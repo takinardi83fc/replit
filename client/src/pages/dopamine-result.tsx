@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { getDopamineProfile } from '@/data/dopamine-profiles';
 import { Home, RotateCcw, Heart, AlertTriangle, Lightbulb, Target } from 'lucide-react';
+import { SpectrumBar } from '@/components/SpectrumBar';
 
 function SectionTitle({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string }>, children: React.ReactNode }) {
   return (
@@ -79,6 +80,17 @@ export default function DopamineResultPage() {
 
           <CardContent className="p-6 md:p-10 space-y-10">
             
+            <SectionCard>
+              <SpectrumBar
+                title="당신의 자극 추구 성향"
+                leftLabel="낮은 자극"
+                rightLabel="높은 자극"
+                value={((stimulation + instant + reward) / (reward + stimulation + boredom + instant)) * 100}
+                leftColor="#DBEAFE"
+                rightColor="#FCD34D"
+              />
+            </SectionCard>
+
             <SectionCard>
               <SectionTitle icon={Target}>당신의 도파민 성향</SectionTitle>
               <p className="text-foreground leading-relaxed whitespace-pre-line" data-testid="text-description">

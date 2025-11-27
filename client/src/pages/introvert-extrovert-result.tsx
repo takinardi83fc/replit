@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { getIntrovertExtrovertProfile } from '@/data/introvert-extrovert-profiles';
 import { Home, RotateCcw, Heart, AlertTriangle, Lightbulb, Target } from 'lucide-react';
+import { SpectrumBar } from '@/components/SpectrumBar';
 
 function SectionTitle({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string }>, children: React.ReactNode }) {
   return (
@@ -77,6 +78,17 @@ export default function IntrovertExtrovertResultPage() {
 
           <CardContent className="p-6 md:p-10 space-y-10">
             
+            <SectionCard>
+              <SpectrumBar
+                title="당신의 에너지 성향"
+                leftLabel="내향"
+                rightLabel="외향"
+                value={(extra / (intro + extra)) * 100}
+                leftColor="#E9D5FF"
+                rightColor="#FCD34D"
+              />
+            </SectionCard>
+
             <SectionCard>
               <SectionTitle icon={Target}>당신의 에너지 성향</SectionTitle>
               <p className="text-foreground leading-relaxed whitespace-pre-line" data-testid="text-description">

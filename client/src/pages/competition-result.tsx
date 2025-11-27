@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { getCompetitionProfile } from '@/data/competition-profiles';
 import { Home, RotateCcw, Heart, AlertTriangle, Lightbulb, Target, Zap } from 'lucide-react';
+import { SpectrumBar } from '@/components/SpectrumBar';
 
 function SectionTitle({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string }>, children: React.ReactNode }) {
   return (
@@ -79,6 +80,17 @@ export default function CompetitionResultPage() {
 
           <CardContent className="p-6 md:p-10 space-y-10">
             
+            <SectionCard>
+              <SpectrumBar
+                title="당신의 경쟁 성향 스펙트럼"
+                leftLabel="낮은 경쟁"
+                rightLabel="높은 경쟁"
+                value={((strategic + fire) / (fire + strategic + balanced + harmonizer)) * 100}
+                leftColor="#D1FAE5"
+                rightColor="#FCD34D"
+              />
+            </SectionCard>
+
             <SectionCard>
               <SectionTitle icon={Target}>당신의 승부욕 성향</SectionTitle>
               <p className="text-foreground leading-relaxed whitespace-pre-line" data-testid="text-description">

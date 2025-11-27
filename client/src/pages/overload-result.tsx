@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { getOverloadProfile } from '@/data/overload-profiles';
 import { Home, RotateCcw, Heart, AlertTriangle, Lightbulb, Target, Zap } from 'lucide-react';
+import { SpectrumBar } from '@/components/SpectrumBar';
 
 function SectionTitle({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string }>, children: React.ReactNode }) {
   return (
@@ -79,6 +80,17 @@ export default function OverloadResultPage() {
 
           <CardContent className="p-6 md:p-10 space-y-10">
             
+            <SectionCard>
+              <SpectrumBar
+                title="당신의 감정 처리 스타일"
+                leftLabel="차단형"
+                rightLabel="흡수형"
+                value={(absorber / (sensitivity + absorber + balanced + blocker)) * 100}
+                leftColor="#DBEAFE"
+                rightColor="#D1FAE5"
+              />
+            </SectionCard>
+
             <SectionCard>
               <SectionTitle icon={Target}>당신의 감정 특성</SectionTitle>
               <p className="text-foreground leading-relaxed whitespace-pre-line" data-testid="text-description">

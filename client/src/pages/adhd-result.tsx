@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { getADHDProfile } from '@/data/adhd-profiles';
 import { Home, RotateCcw, AlertTriangle, Lightbulb, Zap, Heart, Target } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { SpectrumBar } from '@/components/SpectrumBar';
 
 function SectionTitle({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string }>, children: React.ReactNode }) {
   return (
@@ -87,6 +88,18 @@ export default function ADHDResultPage() {
           </CardHeader>
 
           <CardContent className="p-8 md:p-12 space-y-10">
+            {/* 스펙트럼 바 */}
+            <SectionCard>
+              <SpectrumBar
+                title={language === 'ko' ? '당신의 성향 스펙트럼' : 'Your Trait Spectrum'}
+                leftLabel={language === 'ko' ? '집중' : 'Focus'}
+                rightLabel={language === 'ko' ? 'ADHD 성향' : 'ADHD Tendency'}
+                value={(distractionScore + impulsivityScore) / (focusScore + distractionScore + impulsivityScore) * 100}
+                leftColor="#E9D5FF"
+                rightColor="#FCD34D"
+              />
+            </SectionCard>
+
             {/* 성향 설명 */}
             <SectionCard>
               <SectionTitle icon={Zap}>

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { getSociopathyProfile } from '@/data/sociopathy-profiles';
 import { Home, RotateCcw, Heart, AlertTriangle, Lightbulb, Target } from 'lucide-react';
+import { SpectrumBar } from '@/components/SpectrumBar';
 
 function SectionTitle({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string }>, children: React.ReactNode }) {
   return (
@@ -68,6 +69,17 @@ export default function SociopathyResultPage() {
 
           <CardContent className="p-6 md:p-10 space-y-10">
             
+            <SectionCard>
+              <SpectrumBar
+                title="당신의 공감·자기중심성 스펙트럼"
+                leftLabel="공감"
+                rightLabel="자기중심"
+                value={(egocentric / (empathy + egocentric)) * 100}
+                leftColor="#D1FAE5"
+                rightColor="#FCE7F3"
+              />
+            </SectionCard>
+
             <SectionCard>
               <SectionTitle icon={Target}>내 공감·도덕성 스타일 분석</SectionTitle>
               <p className="text-foreground leading-relaxed whitespace-pre-line" data-testid="text-analysis">

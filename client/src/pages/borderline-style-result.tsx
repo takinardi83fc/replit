@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { getBorderlineStyleProfile } from '@/data/borderline-style-profiles';
 import { Home, RotateCcw, AlertCircle, Lightbulb, Zap, Layers } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { SpectrumBar } from '@/components/SpectrumBar';
 
 function SectionTitle({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string }>, children: React.ReactNode }) {
   return (
@@ -90,6 +91,18 @@ export default function BorderlineStyleResultPage() {
           </CardHeader>
 
           <CardContent className="p-8 md:p-12 space-y-10">
+            {/* 스펙트럼 바 */}
+            <SectionCard>
+              <SpectrumBar
+                title={language === 'ko' ? '당신의 처리 스타일 스펙트럼' : 'Your Processing Style'}
+                leftLabel={language === 'ko' ? '직관,속도 중심' : 'Intuitive, Speed'}
+                rightLabel={language === 'ko' ? '심층·경계선' : 'Deep, Borderline'}
+                value={(processingSpeed / 9) * 100}
+                leftColor="#FCD34D"
+                rightColor="#E9D5FF"
+              />
+            </SectionCard>
+
             {/* 기본 성향 */}
             <SectionCard>
               <SectionTitle icon={Zap}>
