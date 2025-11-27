@@ -52,9 +52,13 @@ export default function SajuTestPage() {
     }
   };
 
+  const getZodiacIndex = (year: number): number => {
+    return year % 12;
+  };
+
   const handleSubmit = () => {
     if (year && month && day && hour) {
-      const zodiacIndex = (parseInt(year) - 1900) % 12;
+      const zodiacIndex = getZodiacIndex(parseInt(year));
       setLocation(`/saju-result?year=${year}&zodiac=${zodiacIndex}&month=${month}`);
     }
   };

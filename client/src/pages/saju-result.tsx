@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Home, RotateCcw } from 'lucide-react';
 
-const zodiacs = ['쥐띠', '소띠', '호랑이띠', '토끼띠', '뱀띠', '말띠', '양띠', '원숭이띠', '닭띠', '개띠', '돼지띠'];
+const zodiacs = ['원숭이띠', '닭띠', '개띠', '돼지띠', '쥐띠', '소띠', '호랑이띠', '토끼띠', '용띠', '뱀띠', '말띠', '양띠'];
 const elements = ['금', '목', '수', '화', '토'];
 
 const zodiacDescriptions: Record<string, { characteristics: string; relationships: string; career: string }> = {
@@ -27,6 +27,11 @@ const zodiacDescriptions: Record<string, { characteristics: string; relationship
     characteristics: '온화하고 섬세합니다. 예술적 감성이 풍부하고 분위기를 잘 읽습니다.',
     relationships: '다정하고 배려심이 깊습니다. 조화로운 관계를 만드는 데 능합니다.',
     career: '창의적인 일에서 능력을 발휘합니다. 섬세함이 요구되는 분야에 적합합니다.'
+  },
+  '용띠': {
+    characteristics: '카리스마가 넘치고 야망이 있습니다. 에너지가 넘치고 자신감이 강합니다.',
+    relationships: '리더십이 뛰어나 주변을 이끕니다. 강한 존재감으로 신뢰를 얻습니다.',
+    career: '큰 목표를 향해 도전합니다. 성취욕이 강하며 대업을 이루는 능력이 있습니다.'
   },
   '뱀띠': {
     characteristics: '지혜롭고 신비로운 매력이 있습니다. 깊이 있는 사고를 합니다.',
