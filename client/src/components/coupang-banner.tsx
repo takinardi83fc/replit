@@ -64,7 +64,7 @@ export function CoupangBanner() {
         data-testid="coupang-banner-right"
       >
         <iframe 
-          src="https://ads-partners.coupang.com/widgets.html?id=930335&template=carousel&trackingCode=AF0734094&subId=&width=140&height=680&tsource=" 
+          src="https://ads-partners.coupang.com/widgets.html?id=945960&template=carousel&trackingCode=AF0734094&subId=&width=140&height=680&tsource=" 
           width="140" 
           height="680" 
           frameBorder="0" 
