@@ -21,23 +21,20 @@ export default function SociopathyTestPage() {
     const newAnswers = { ...answers, [currentQuestion.id]: points };
     setAnswers(newAnswers);
 
-    // Q[1,2,5,7,9,10,13,16]는 이기적/낮은 공감 성향 질문 → egocentricScore에 더함
+    // Q[1,2,5,7,9,10,13,16]는 이기적/낮은 공감 성향 질문 → empathyScore에 더함 (역채점)
     if ([1, 2, 5, 7, 9, 10, 13, 16].includes(currentQuestion.id)) {
-      setEgocentricScore(egocentricScore + points);
+      setEmpathyScore(empathyScore + (5 - points)); // 역점수
     } else {
       // 나머지는 공감/도덕 성향 질문 → empathyScore에 더함
       setEmpathyScore(empathyScore + points);
     }
 
     if (isLastQuestion) {
-      navigateToResults(
-        [1, 2, 5, 7, 9, 10, 13, 16].includes(currentQuestion.id)
-          ? empathyScore
-          : empathyScore + points,
-        [1, 2, 5, 7, 9, 10, 13, 16].includes(currentQuestion.id)
-          ? egocentricScore + points
-          : egocentricScore
-      );
+      const finalEmpathy = [1, 2, 5, 7, 9, 10, 13, 16].includes(currentQuestion.id)
+        ? empathyScore + (5 - points)
+        : empathyScore + points;
+      
+      navigateToResults(finalEmpathy, 80 - finalEmpathy);
     } else {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
@@ -54,7 +51,7 @@ export default function SociopathyTestPage() {
       
       if (prevAnswer) {
         if ([1, 2, 5, 7, 9, 10, 13, 16].includes(prevQuestion.id)) {
-          setEgocentricScore(egocentricScore - prevAnswer);
+          setEmpathyScore(empathyScore - (5 - prevAnswer));
         } else {
           setEmpathyScore(empathyScore - prevAnswer);
         }
