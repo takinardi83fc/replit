@@ -157,6 +157,14 @@ export default function HomePage() {
       href: '/competition-test',
       isComingSoon: false,
     },
+    {
+      emoji: '💕',
+      iconBgColor: '#FFD1DC',
+      title: '궁합 테스트',
+      description: '두 사람의 성향 정보를 입력하고 궁합 점수를 확인해보세요',
+      href: '/compatibility-test',
+      isComingSoon: false,
+    },
   ];
 
   return (

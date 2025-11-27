@@ -43,6 +43,8 @@ import OverloadTestPage from "@/pages/overload-test";
 import OverloadResultPage from "@/pages/overload-result";
 import CompetitionTestPage from "@/pages/competition-test";
 import CompetitionResultPage from "@/pages/competition-result";
+import CompatibilityTestPage from "@/pages/compatibility-test";
+import CompatibilityResultPage from "@/pages/compatibility-result";
 import ComingSoonPage from "@/pages/coming-soon";
 import NotFound from "@/pages/not-found";
 
@@ -88,6 +90,8 @@ function Router() {
       <Route path="/overload-result" component={OverloadResultPage} />
       <Route path="/competition-test" component={CompetitionTestPage} />
       <Route path="/competition-result" component={CompetitionResultPage} />
+      <Route path="/compatibility-test" component={CompatibilityTestPage} />
+      <Route path="/compatibility-result" component={CompatibilityResultPage} />
       <Route path="/coming-soon" component={ComingSoonPage} />
       <Route component={NotFound} />
     </Switch>
