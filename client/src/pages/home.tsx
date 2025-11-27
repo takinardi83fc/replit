@@ -133,6 +133,14 @@ export default function HomePage() {
       href: '/innerpersona-test',
       isComingSoon: false,
     },
+    {
+      emoji: '🌑',
+      iconBgColor: '#1F2937',
+      title: '섀도우 페르소나 테스트',
+      description: '당신이 숨긴 면을 마주해보세요. 가려진 전략가부터 말 없는 보호자까지 6가지 섀도우 타입',
+      href: '/shadowpersona-test',
+      isComingSoon: false,
+    },
   ];
 
   return (
