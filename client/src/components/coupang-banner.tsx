@@ -13,11 +13,44 @@ export function CoupangBanner() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // 모바일에서는 배너 렌더링 안 함
+  // 모바일: 하단 고정 배너
   if (isMobile) {
-    return null;
+    return (
+      <div 
+        style={{
+          position: 'fixed',
+          bottom: '0',
+          left: '0',
+          right: '0',
+          height: '100px',
+          backgroundColor: 'rgba(255, 255, 255, 0.95)',
+          borderTop: '1px solid #e0e0e0',
+          zIndex: 9999,
+          overflow: 'hidden',
+        }}
+        data-testid="coupang-banner-mobile"
+      >
+        <div style={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          height: '100%',
+          padding: '8px',
+        }}>
+          <iframe 
+            src="https://ads-partners.coupang.com/widgets.html?id=930335&template=carousel&trackingCode=AF0734094&subId=&width=100%&height=80&tsource=" 
+            width="100%" 
+            height="80" 
+            frameBorder="0" 
+            scrolling="no"
+            style={{ border: 'none' }}
+          />
+        </div>
+      </div>
+    );
   }
 
+  // PC: 좌우 배너
   return (
     <>
       {/* 왼쪽 배너 */}
