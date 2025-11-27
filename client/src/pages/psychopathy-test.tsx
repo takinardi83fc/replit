@@ -21,7 +21,7 @@ export default function PsychopathyTestPage() {
     const newAnswers = { ...answers, [currentQuestion.id]: points };
     setAnswers(newAnswers);
 
-    if ([1, 5, 9, 11, 13, 15].includes(currentQuestion.id)) {
+    if ([1, 3, 5, 7, 9, 11, 13, 15].includes(currentQuestion.id)) {
       setImpulsivityScore(impulsivityScore + points);
     } else {
       setRiskSeekingScore(riskSeekingScore + points);
@@ -29,10 +29,10 @@ export default function PsychopathyTestPage() {
 
     if (isLastQuestion) {
       navigateToResults(
-        [1, 5, 9, 11, 13, 15].includes(currentQuestion.id)
+        [1, 3, 5, 7, 9, 11, 13, 15].includes(currentQuestion.id)
           ? impulsivityScore + points
           : impulsivityScore,
-        [1, 5, 9, 11, 13, 15].includes(currentQuestion.id)
+        [1, 3, 5, 7, 9, 11, 13, 15].includes(currentQuestion.id)
           ? riskSeekingScore
           : riskSeekingScore + points
       );
@@ -51,7 +51,7 @@ export default function PsychopathyTestPage() {
       const prevAnswer = answers[prevQuestion.id];
       
       if (prevAnswer) {
-        if ([1, 5, 9, 11, 13, 15].includes(prevQuestion.id)) {
+        if ([1, 3, 5, 7, 9, 11, 13, 15].includes(prevQuestion.id)) {
           setImpulsivityScore(impulsivityScore - prevAnswer);
         } else {
           setRiskSeekingScore(riskSeekingScore - prevAnswer);
