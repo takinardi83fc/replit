@@ -51,6 +51,7 @@ export default function JobTestPage() {
           variant="ghost"
           onClick={handleBack}
           className="mb-6"
+          data-testid="button-back-home"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           홈으로
@@ -58,7 +59,7 @@ export default function JobTestPage() {
 
         <Card className="shadow-xl mb-6" style={{ borderRadius: '18px' }}>
           <CardContent className="p-8">
-            <h1 className="text-3xl font-bold text-foreground mb-2 text-center">
+            <h1 className="text-3xl font-bold text-foreground mb-2 text-center" data-testid="text-page-title">
               직업 적합도 테스트
             </h1>
             <p className="text-center text-muted-foreground">
@@ -71,7 +72,7 @@ export default function JobTestPage() {
           <CardContent className="p-8 md:p-12">
             <div className="mb-8">
               <div className="flex justify-between items-center mb-3">
-                <h2 className="text-xl font-semibold text-foreground">
+                <h2 className="text-xl font-semibold text-foreground" data-testid="text-question-count">
                   질문 {currentQuestionIndex + 1} / {jobAptitudeQuestions.length}
                 </h2>
                 <span className="text-sm text-muted-foreground">{Math.round(progress)}%</span>
@@ -96,6 +97,7 @@ export default function JobTestPage() {
                   onClick={() => handleScore(option.value)}
                   className="w-full h-auto py-4 px-6 text-base hover-elevate"
                   variant="outline"
+                  data-testid={`button-score-${option.value}`}
                 >
                   {option.label}
                 </Button>
@@ -107,6 +109,7 @@ export default function JobTestPage() {
                 <Button
                   variant="ghost"
                   onClick={handlePrevious}
+                  data-testid="button-previous"
                 >
                   이전 질문
                 </Button>
