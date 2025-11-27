@@ -11,40 +11,40 @@ export default function ADHDTestPage() {
   const [, setLocation] = useLocation();
   const { language } = useLanguage();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [scores, setScores] = useState<Record<string, number>>({
-    focus: 0,
-    distraction: 0,
-    impulsivity: 0
-  });
+  const [totalScore, setTotalScore] = useState(0);
+  const [answers, setAnswers] = useState<Record<number, number>>({});
 
   const currentQuestion = adhdQuestions[currentQuestionIndex];
   const progress = ((currentQuestionIndex + 1) / adhdQuestions.length) * 100;
   const isLastQuestion = currentQuestionIndex === adhdQuestions.length - 1;
 
   const handleScore = (points: number) => {
-    const newScores = { 
-      ...scores, 
-      [currentQuestion.category]: scores[currentQuestion.category] + points 
-    };
-    setScores(newScores);
+    const newAnswers = { ...answers, [currentQuestion.id]: points };
+    setAnswers(newAnswers);
+
+    const newTotalScore = totalScore + points;
+    setTotalScore(newTotalScore);
 
     if (isLastQuestion) {
-      navigateToResults(newScores);
+      navigateToResults(newTotalScore);
     } else {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
   };
 
-  const navigateToResults = (finalScores: Record<string, number>) => {
-    const focusScore = finalScores.focus;
-    const distractionScore = finalScores.distraction;
-    const impulsivityScore = finalScores.impulsivity;
-    
-    setLocation(`/adhd-result?focus=${focusScore}&distraction=${distractionScore}&impulsivity=${impulsivityScore}`);
+  const navigateToResults = (finalTotal: number) => {
+    setLocation(`/adhd-result?score=${finalTotal}`);
   };
 
   const handlePrevious = () => {
     if (currentQuestionIndex > 0) {
+      const prevQuestion = adhdQuestions[currentQuestionIndex - 1];
+      const prevAnswer = answers[prevQuestion.id];
+      
+      if (prevAnswer) {
+        setTotalScore(totalScore - prevAnswer);
+      }
+      
       setCurrentQuestionIndex(currentQuestionIndex - 1);
     }
   };

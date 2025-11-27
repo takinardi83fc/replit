@@ -163,26 +163,22 @@ export const psychopathyProfiles: Record<string, PsychopathyProfile> = {
   }
 };
 
-export function getPsychopathyProfile(impulsivityScore: number, riskSeekingScore: number): PsychopathyProfile | null {
-  const impulsivityMax = 30;
-  const riskSeekingMax = 50;
-  const impulsivityPercent = (impulsivityScore / impulsivityMax) * 100;
-  const riskSeekingPercent = (riskSeekingScore / riskSeekingMax) * 100;
-
-  // Dark 4 types
-  if (impulsivityPercent >= 70 && riskSeekingPercent >= 70) {
+export function getPsychopathyProfile(score: number): PsychopathyProfile | null {
+  // Score range: 16-80 (16점: 모두 '전혀 아니다', 80점: 모두 '매우 그렇다')
+  // 절제된 포식자(16-28) < 차분한 관찰자(29-40) < 안정적 현실주의자(41-48) < 
+  // 균형형 스릴러(49-63) < 충동 폭발 실행자(64-72) < 아드레날린 중독 탐험가(73-80)
+  
+  if (score >= 73) {
     return psychopathyProfiles['adrenaline-chaser'];
-  } else if (impulsivityPercent >= 60 && riskSeekingPercent >= 55) {
+  } else if (score >= 64) {
     return psychopathyProfiles['impulse-breaker'];
-  } else if (impulsivityPercent >= 45 && impulsivityPercent < 70 && riskSeekingPercent >= 45 && riskSeekingPercent < 70) {
+  } else if (score >= 49) {
     return psychopathyProfiles['equilibrium-seeker'];
-  } else if (impulsivityPercent >= 50 && riskSeekingPercent >= 60 && impulsivityPercent <= 65) {
-    return psychopathyProfiles['controlled-predator'];
-  }
-  // Safe 2 types
-  else if (impulsivityPercent <= 40 && riskSeekingPercent <= 40) {
+  } else if (score >= 41) {
     return psychopathyProfiles['stable-realist'];
-  } else {
+  } else if (score >= 29) {
     return psychopathyProfiles['calm-watcher'];
+  } else {
+    return psychopathyProfiles['controlled-predator'];
   }
 }

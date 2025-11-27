@@ -10,41 +10,18 @@ export interface ADHDProfile {
   tips: string;
 }
 
-export function getADHDProfile(focusScore: number, distractionScore: number, impulsivityScore: number): ADHDProfile {
-  // 정규화: 각 카테고리별로 평균값으로 변환 (질문 개수 차이 보정)
-  const focusAvg = focusScore / 6;      // 6개 질문
-  const distractionAvg = distractionScore / 6;  // 6개 질문
-  const impulsivityAvg = impulsivityScore / 4;  // 4개 질문
+export function getADHDProfile(score: number): ADHDProfile {
+  // Score range: 16-80 (16점: 모두 '전혀 아니다', 80점: 모두 '매우 그렇다')
+  // 집중형(16-32) < 안정형(33-48) < 산만·충동형(49-64) < ADHD성향(65-80)
   
-  const total = focusAvg + distractionAvg + impulsivityAvg;
-  const focusRatio = focusAvg / total;
-  const distractionRatio = distractionAvg / total;
-  const impulsivityRatio = impulsivityAvg / total;
-
-  // 결정 로직: 정규화된 평균 점수로 비교
-  const scores = [
-    { type: 'stable', value: focusAvg, ratio: focusRatio },
-    { type: 'distractible', value: distractionAvg, ratio: distractionRatio },
-    { type: 'impulsive', value: impulsivityAvg, ratio: impulsivityRatio }
-  ];
-
-  // Hyperfocus & Swing은 focus와 distraction이 모두 높고 균형잡힐 때
-  if (focusAvg > distractionAvg * 0.8 && distractionAvg > focusAvg * 0.8 && 
-      focusAvg >= 3.0 && distractionAvg >= 3.0) {
+  if (score >= 65) {
+    return profiles.impulsive;
+  } else if (score >= 49) {
     return profiles.hyperfocus;
-  }
-
-  const topScore = scores.sort((a, b) => b.value - a.value)[0];
-  
-  switch (topScore.type) {
-    case 'stable':
-      return profiles.stable;
-    case 'distractible':
-      return profiles.distractible;
-    case 'impulsive':
-      return profiles.impulsive;
-    default:
-      return profiles.stable;
+  } else if (score >= 33) {
+    return profiles.stable;
+  } else {
+    return profiles.distractible;
   }
 }
 

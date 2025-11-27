@@ -29,11 +29,10 @@ export default function ADHDResultPage() {
   const { language } = useLanguage();
   
   const params = new URLSearchParams(window.location.search);
-  const focusScore = parseInt(params.get('focus') || '0');
-  const distractionScore = parseInt(params.get('distraction') || '0');
-  const impulsivityScore = parseInt(params.get('impulsivity') || '0');
+  const score = parseInt(params.get('score') || '48');
+  const spectrumValue = ((score - 16) / 64) * 100;
   
-  const profile = getADHDProfile(focusScore, distractionScore, impulsivityScore);
+  const profile = getADHDProfile(score);
 
   if (!profile) {
     return (
@@ -94,7 +93,7 @@ export default function ADHDResultPage() {
                 title={language === 'ko' ? '당신의 성향 스펙트럼' : 'Your Trait Spectrum'}
                 leftLabel={language === 'ko' ? '집중' : 'Focus'}
                 rightLabel={language === 'ko' ? 'ADHD 성향' : 'ADHD Tendency'}
-                value={(distractionScore + impulsivityScore) / (focusScore + distractionScore + impulsivityScore) * 100}
+                value={spectrumValue}
                 leftColor="#E9D5FF"
                 rightColor="#FCD34D"
               />
