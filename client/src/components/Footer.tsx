@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="bg-secondary/60 py-8 mt-16">
+    <footer className="bg-secondary/60 py-12 md:py-16 mt-16">
       <div className="container mx-auto px-6 text-center">
         <p className="text-base font-medium text-foreground mb-2" data-testid="text-footer-title">
           LET ME KNOW ME · 나를 알아보는 실험실

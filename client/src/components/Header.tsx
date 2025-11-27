@@ -1,6 +1,6 @@
 export default function Header() {
   return (
-    <header className="bg-gradient-to-b from-secondary/40 to-background py-12 md:py-16">
+    <header className="bg-gradient-to-b from-secondary/40 to-background py-16 md:py-20">
       <div className="container mx-auto px-6 text-center">
         <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3" data-testid="text-logo">
           LET ME KNOW ME

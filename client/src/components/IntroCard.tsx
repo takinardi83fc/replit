@@ -5,7 +5,7 @@ export default function IntroCard() {
     <Card className="shadow-lg" style={{ borderRadius: '18px' }}>
       <CardContent className="p-8 md:p-12">
         <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-6 text-center" data-testid="text-intro-heading">
-          오늘, 나는 어떤 사람일까?
+          나는 어떤 사람일까?
         </h2>
         <div className="space-y-4 text-center max-w-2xl mx-auto">
           <p className="text-base md:text-lg text-foreground leading-relaxed" data-testid="text-intro-paragraph-1">
