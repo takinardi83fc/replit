@@ -105,9 +105,17 @@ export default function HomePage() {
       emoji: '🧪',
       iconBgColor: '#E8F5E9',
       title: '도파민 성향 테스트',
-      description: '동기 부여 스타일과 보상 추구 패턴을 알아보세요',
-      href: '/dopamine-type-test',
-      isComingSoon: true,
+      description: '자극 추구와 보상 패턴으로 보는 당신의 도파민 성향 유형',
+      href: '/dopamine-test',
+      isComingSoon: false,
+    },
+    {
+      emoji: '💕',
+      iconBgColor: '#FFE5F0',
+      title: '연애 애착유형 테스트',
+      description: '불안과 회피로 보는 당신의 연애 애착 유형과 관계 패턴',
+      href: '/attachment-test',
+      isComingSoon: false,
     },
   ];
 

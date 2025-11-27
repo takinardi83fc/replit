@@ -29,6 +29,10 @@ import IntrovertExtrovertTestPage from "@/pages/introvert-extrovert-test";
 import IntrovertExtrovertResultPage from "@/pages/introvert-extrovert-result";
 import EQTestPage from "@/pages/eq-test";
 import EQResultPage from "@/pages/eq-result";
+import DopamineTestPage from "@/pages/dopamine-test";
+import DopamineResultPage from "@/pages/dopamine-result";
+import AttachmentTestPage from "@/pages/attachment-test";
+import AttachmentResultPage from "@/pages/attachment-result";
 import ComingSoonPage from "@/pages/coming-soon";
 import NotFound from "@/pages/not-found";
 
@@ -60,6 +64,10 @@ function Router() {
       <Route path="/introvert-extrovert-result" component={IntrovertExtrovertResultPage} />
       <Route path="/eq-test" component={EQTestPage} />
       <Route path="/eq-result" component={EQResultPage} />
+      <Route path="/dopamine-test" component={DopamineTestPage} />
+      <Route path="/dopamine-result" component={DopamineResultPage} />
+      <Route path="/attachment-test" component={AttachmentTestPage} />
+      <Route path="/attachment-result" component={AttachmentResultPage} />
       <Route path="/coming-soon" component={ComingSoonPage} />
       <Route component={NotFound} />
     </Switch>
