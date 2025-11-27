@@ -26,11 +26,9 @@ export default function CompetitionResultPage() {
   const [, setLocation] = useLocation();
   
   const params = new URLSearchParams(window.location.search);
-  const fire = parseInt(params.get('fire') || '0');
-  const strategic = parseInt(params.get('strategic') || '0');
-  const balanced = parseInt(params.get('balanced') || '0');
-  const harmonizer = parseInt(params.get('harmonizer') || '0');
-  const profile = getCompetitionProfile(fire, strategic, balanced, harmonizer);
+  const score = parseInt(params.get('score') || '48');
+  const spectrumValue = ((score - 16) / 64) * 100;
+  const profile = getCompetitionProfile(score);
 
   if (!profile) {
     return (
@@ -85,7 +83,7 @@ export default function CompetitionResultPage() {
                 title="당신의 경쟁 성향 스펙트럼"
                 leftLabel="낮은 경쟁"
                 rightLabel="높은 경쟁"
-                value={((fire + strategic) / (fire + strategic + balanced + harmonizer)) * 100}
+                value={spectrumValue}
                 leftColor="#D1FAE5"
                 rightColor="#FCD34D"
               />

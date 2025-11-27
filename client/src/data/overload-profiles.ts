@@ -117,29 +117,15 @@ export const overloadProfiles: Record<string, OverloadProfile> = {
   }
 };
 
-export function getOverloadProfile(sensitivityScore: number, absorberScore: number, balancedScore: number, blockerScore: number): OverloadProfile | null {
-  const scores = {
-    sensitivity: sensitivityScore,
-    absorber: absorberScore,
-    balanced: balancedScore,
-    blocker: blockerScore
-  };
-
-  let maxType = 'sensitivity';
-  let maxScore = sensitivityScore;
-
-  if (absorberScore > maxScore) {
-    maxType = 'absorber';
-    maxScore = absorberScore;
+export function getOverloadProfile(score: number): OverloadProfile | null {
+  // Score range: 16-80 (차단형 -> 흡수형)
+  if (score >= 65) {
+    return overloadProfiles['absorber'];
+  } else if (score >= 49) {
+    return overloadProfiles['sensitivity'];
+  } else if (score >= 33) {
+    return overloadProfiles['balanced'];
+  } else {
+    return overloadProfiles['blocker'];
   }
-  if (balancedScore > maxScore) {
-    maxType = 'balanced';
-    maxScore = balancedScore;
-  }
-  if (blockerScore > maxScore) {
-    maxType = 'blocker';
-    maxScore = blockerScore;
-  }
-
-  return overloadProfiles[maxType] || null;
 }

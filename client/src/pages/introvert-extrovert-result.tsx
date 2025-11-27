@@ -26,9 +26,9 @@ export default function IntrovertExtrovertResultPage() {
   const [, setLocation] = useLocation();
   
   const params = new URLSearchParams(window.location.search);
-  const intro = parseInt(params.get('intro') || '0');
-  const extra = parseInt(params.get('extra') || '0');
-  const profile = getIntrovertExtrovertProfile(intro, extra);
+  const score = parseInt(params.get('score') || '48');
+  const spectrumValue = ((score - 16) / 64) * 100;
+  const profile = getIntrovertExtrovertProfile(score);
 
   if (!profile) {
     return (
@@ -83,7 +83,7 @@ export default function IntrovertExtrovertResultPage() {
                 title="당신의 에너지 성향"
                 leftLabel="내향"
                 rightLabel="외향"
-                value={(extra / (intro + extra)) * 100}
+                value={spectrumValue}
                 leftColor="#E9D5FF"
                 rightColor="#FCD34D"
               />

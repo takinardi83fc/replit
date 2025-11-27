@@ -113,22 +113,15 @@ export const introvertExtrovertProfiles: Record<string, IntrovertExtrovertProfil
   }
 };
 
-export function getIntrovertExtrovertProfile(introScore: number, extraScore: number): IntrovertExtrovertProfile | null {
-  const difference = Math.abs(introScore - extraScore);
-  
-  if (introScore > extraScore) {
-    if (difference >= 8) {
-      return introvertExtrovertProfiles['deep-intro'];
-    } else {
-      return introvertExtrovertProfiles['ambivert'];
-    }
-  } else if (extraScore > introScore) {
-    if (difference >= 8) {
-      return introvertExtrovertProfiles['energetic-extra'];
-    } else {
-      return introvertExtrovertProfiles['ambivert'];
-    }
-  } else {
+export function getIntrovertExtrovertProfile(score: number): IntrovertExtrovertProfile | null {
+  // Score range: 16-80 (내향 -> 외향)
+  if (score >= 65) {
+    return introvertExtrovertProfiles['energetic-extra'];
+  } else if (score >= 49) {
+    return introvertExtrovertProfiles['social-extra'];
+  } else if (score >= 33) {
     return introvertExtrovertProfiles['ambivert'];
+  } else {
+    return introvertExtrovertProfiles['deep-intro'];
   }
 }

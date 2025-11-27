@@ -118,29 +118,15 @@ export const competitionProfiles: Record<string, CompetitionProfile> = {
   }
 };
 
-export function getCompetitionProfile(fireScore: number, strategicScore: number, balancedScore: number, harmonizerScore: number): CompetitionProfile | null {
-  const scores = {
-    fire: fireScore,
-    strategic: strategicScore,
-    balanced: balancedScore,
-    harmonizer: harmonizerScore
-  };
-
-  let maxDrive = 'fire';
-  let maxScore = fireScore;
-
-  if (strategicScore > maxScore) {
-    maxDrive = 'strategic';
-    maxScore = strategicScore;
+export function getCompetitionProfile(score: number): CompetitionProfile | null {
+  // Score range: 16-80 (낮은경쟁 -> 높은경쟁)
+  if (score >= 65) {
+    return competitionProfiles['fire'];
+  } else if (score >= 49) {
+    return competitionProfiles['strategic'];
+  } else if (score >= 29) {
+    return competitionProfiles['balanced'];
+  } else {
+    return competitionProfiles['harmonizer'];
   }
-  if (balancedScore > maxScore) {
-    maxDrive = 'balanced';
-    maxScore = balancedScore;
-  }
-  if (harmonizerScore > maxScore) {
-    maxDrive = 'harmonizer';
-    maxScore = harmonizerScore;
-  }
-
-  return competitionProfiles[maxDrive] || null;
 }

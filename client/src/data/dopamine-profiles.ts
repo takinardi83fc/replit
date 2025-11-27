@@ -113,29 +113,15 @@ export const dopamineProfiles: Record<string, DopamineProfile> = {
   }
 };
 
-export function getDopamineProfile(rewardScore: number, stimulationScore: number, boredomScore: number, instantScore: number): DopamineProfile | null {
-  const scores = {
-    reward: rewardScore,
-    stimulation: stimulationScore,
-    boredom: boredomScore,
-    instant: instantScore
-  };
-
-  // Type logic based on highest scores
-  const sorted = Object.entries(scores).sort(([,a], [,b]) => b - a);
-  const highest = sorted[0][0];
-  const secondHighest = sorted[1][0];
-
-  if (highest === 'reward' && (secondHighest === 'stimulation' || stimulationScore > instantScore)) {
+export function getDopamineProfile(score: number): DopamineProfile | null {
+  // Score range: 16-80 (낮은자극 -> 높은자극)
+  if (score >= 65) {
     return dopamineProfiles['high-seeker'];
-  } else if ((highest === 'reward' || highest === 'stimulation') && secondHighest === 'boredom') {
-    return dopamineProfiles['balanced'];
-  } else if (highest === 'boredom' || (boredomScore > rewardScore && boredomScore > stimulationScore)) {
-    return dopamineProfiles['low-stimulation'];
-  } else if (highest === 'instant') {
+  } else if (score >= 49) {
     return dopamineProfiles['instant-reward'];
+  } else if (score >= 33) {
+    return dopamineProfiles['balanced'];
+  } else {
+    return dopamineProfiles['low-stimulation'];
   }
-
-  // Default fallback
-  return dopamineProfiles['balanced'];
 }

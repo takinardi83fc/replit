@@ -26,11 +26,9 @@ export default function OverloadResultPage() {
   const [, setLocation] = useLocation();
   
   const params = new URLSearchParams(window.location.search);
-  const sensitivity = parseInt(params.get('sensitivity') || '0');
-  const absorber = parseInt(params.get('absorber') || '0');
-  const balanced = parseInt(params.get('balanced') || '0');
-  const blocker = parseInt(params.get('blocker') || '0');
-  const profile = getOverloadProfile(sensitivity, absorber, balanced, blocker);
+  const score = parseInt(params.get('score') || '48');
+  const spectrumValue = ((score - 16) / 64) * 100;
+  const profile = getOverloadProfile(score);
 
   if (!profile) {
     return (
@@ -85,7 +83,7 @@ export default function OverloadResultPage() {
                 title="당신의 감정 처리 스타일"
                 leftLabel="차단형"
                 rightLabel="흡수형"
-                value={((sensitivity + absorber) / (sensitivity + absorber + balanced + blocker)) * 100}
+                value={spectrumValue}
                 leftColor="#DBEAFE"
                 rightColor="#D1FAE5"
               />

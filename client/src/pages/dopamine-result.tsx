@@ -26,11 +26,9 @@ export default function DopamineResultPage() {
   const [, setLocation] = useLocation();
   
   const params = new URLSearchParams(window.location.search);
-  const reward = parseInt(params.get('reward') || '0');
-  const stimulation = parseInt(params.get('stimulation') || '0');
-  const boredom = parseInt(params.get('boredom') || '0');
-  const instant = parseInt(params.get('instant') || '0');
-  const profile = getDopamineProfile(reward, stimulation, boredom, instant);
+  const score = parseInt(params.get('score') || '48');
+  const spectrumValue = ((score - 16) / 64) * 100;
+  const profile = getDopamineProfile(score);
 
   if (!profile) {
     return (
@@ -85,7 +83,7 @@ export default function DopamineResultPage() {
                 title="당신의 자극 추구 성향"
                 leftLabel="낮은 자극"
                 rightLabel="높은 자극"
-                value={((stimulation + instant + reward) / (reward + stimulation + boredom + instant)) * 100}
+                value={spectrumValue}
                 leftColor="#DBEAFE"
                 rightColor="#FCD34D"
               />
