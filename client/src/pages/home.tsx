@@ -125,6 +125,14 @@ export default function HomePage() {
       href: '/lovestyle-test',
       isComingSoon: false,
     },
+    {
+      emoji: '✨',
+      iconBgColor: '#E9D5FF',
+      title: '마음속 또 다른 나 테스트',
+      description: '숨은 전략가·조용한 보호자·감정의 바다·내면의 불꽃 중 당신의 내면 페르소나를 발견해보세요',
+      href: '/innerpersona-test',
+      isComingSoon: false,
+    },
   ];
 
   return (

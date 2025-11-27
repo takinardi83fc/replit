@@ -35,6 +35,8 @@ import AttachmentTestPage from "@/pages/attachment-test";
 import AttachmentResultPage from "@/pages/attachment-result";
 import LoveStyleTestPage from "@/pages/lovestyle-test";
 import LoveStyleResultPage from "@/pages/lovestyle-result";
+import InnerPersonaTestPage from "@/pages/innerpersona-test";
+import InnerPersonaResultPage from "@/pages/innerpersona-result";
 import ComingSoonPage from "@/pages/coming-soon";
 import NotFound from "@/pages/not-found";
 
@@ -72,6 +74,8 @@ function Router() {
       <Route path="/attachment-result" component={AttachmentResultPage} />
       <Route path="/lovestyle-test" component={LoveStyleTestPage} />
       <Route path="/lovestyle-result" component={LoveStyleResultPage} />
+      <Route path="/innerpersona-test" component={InnerPersonaTestPage} />
+      <Route path="/innerpersona-result" component={InnerPersonaResultPage} />
       <Route path="/coming-soon" component={ComingSoonPage} />
       <Route component={NotFound} />
     </Switch>
