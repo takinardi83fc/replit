@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import Header from '@/components/Header';
 import IntroCard from '@/components/IntroCard';
 import TestCard from '@/components/TestCard';
@@ -50,12 +49,6 @@ export default function HomePage() {
       isComingSoon: true,
     },
   ];
-
-  useEffect(() => {
-    if (typeof window !== 'undefined' && (window as any).initCoupangBanners) {
-      (window as any).initCoupangBanners();
-    }
-  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
