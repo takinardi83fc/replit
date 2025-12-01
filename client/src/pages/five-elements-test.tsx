@@ -103,7 +103,7 @@ export default function FiveElementsTestPage() {
             <div className="mb-8">
               <div className="flex justify-between items-center mb-3">
                 <h2 className="text-xl font-semibold text-foreground" data-testid="text-question-count">
-                  {t('tests.fiveElements.questionLabel')(currentQuestionIndex + 1, fiveElementsQuestions.length)}
+                  {language === 'ko' ? `질문 ${currentQuestionIndex + 1} / ${fiveElementsQuestions.length}` : `Question ${currentQuestionIndex + 1} / ${fiveElementsQuestions.length}`}
                 </h2>
                 <span className="text-sm text-muted-foreground">{Math.round(progress)}%</span>
               </div>
