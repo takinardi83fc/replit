@@ -2,55 +2,30 @@ import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { enneagramQuestions } from '@/data/enneagram-questions';
+import { enneagramQuestions } from '@/data/enneagram-questions-new';
 import { useLocation } from 'wouter';
 import { ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { enneagramQuestionsKo, enneagramQuestionsEn, enneagramOptionsKo, enneagramOptionsEn } from '@/lib/translations';
 
 export default function EnneagramTestPage() {
   const [, setLocation] = useLocation();
   const { language } = useLanguage();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [totalScore, setTotalScore] = useState(0);
 
   const currentQuestion = enneagramQuestions[currentQuestionIndex];
-  const questionText = language === 'ko' ? enneagramQuestionsKo[currentQuestionIndex + 1] : enneagramQuestionsEn[currentQuestionIndex + 1];
-  const optionsText = language === 'ko' ? enneagramOptionsKo[Math.min(currentQuestionIndex, 1)] : enneagramOptionsEn[Math.min(currentQuestionIndex, 1)];
   const progress = ((currentQuestionIndex + 1) / enneagramQuestions.length) * 100;
   const isLastQuestion = currentQuestionIndex === enneagramQuestions.length - 1;
 
-  const handleAnswer = (type: number) => {
-    const newAnswers = { ...answers, [currentQuestion.id]: type };
-    setAnswers(newAnswers);
+  const handleScore = (points: number) => {
+    const newScore = totalScore + points;
+    setTotalScore(newScore);
 
     if (isLastQuestion) {
-      calculateAndNavigateToResults(newAnswers);
+      setLocation(`/enneagram-result?score=${newScore}`);
     } else {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
-  };
-
-  const calculateAndNavigateToResults = (finalAnswers: Record<number, number>) => {
-    const scores: Record<number, number> = {
-      1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0
-    };
-
-    Object.values(finalAnswers).forEach((type) => {
-      scores[type]++;
-    });
-
-    let maxScore = 0;
-    let enneagramType = 1;
-
-    Object.entries(scores).forEach(([type, score]) => {
-      if (score > maxScore) {
-        maxScore = score;
-        enneagramType = parseInt(type);
-      }
-    });
-
-    setLocation(`/enneagram-result?type=${enneagramType}`);
   };
 
   const handlePrevious = () => {
@@ -65,7 +40,7 @@ export default function EnneagramTestPage() {
 
   return (
     <div className="min-h-screen bg-background py-12 px-6">
-      <div className="container mx-auto max-w-4xl">
+      <div className="container mx-auto max-w-3xl">
         <Button
           variant="ghost"
           onClick={handleBack}
@@ -76,6 +51,17 @@ export default function EnneagramTestPage() {
           {language === 'ko' ? '홈으로' : 'Back Home'}
         </Button>
 
+        <Card className="shadow-xl mb-6" style={{ borderRadius: '18px' }}>
+          <CardContent className="p-8">
+            <h1 className="text-3xl font-bold text-foreground mb-2 text-center" data-testid="text-page-title">
+              {language === 'ko' ? '에니어그램 기본 성향 테스트' : 'Enneagram Basic Personality Test'}
+            </h1>
+            <p className="text-center text-muted-foreground">
+              {language === 'ko' ? '9가지 성격 유형을 통해 자신의 성향을 탐색하세요' : 'Explore your personality through 9 types'}
+            </p>
+          </CardContent>
+        </Card>
+
         <Card className="shadow-xl" style={{ borderRadius: '18px' }}>
           <CardContent className="p-8 md:p-12">
             <div className="mb-8">
@@ -83,27 +69,30 @@ export default function EnneagramTestPage() {
                 <h2 className="text-xl font-semibold text-foreground" data-testid="text-question-count">
                   {language === 'ko' ? `질문 ${currentQuestionIndex + 1} / ${enneagramQuestions.length}` : `Question ${currentQuestionIndex + 1} / ${enneagramQuestions.length}`}
                 </h2>
-                <span className="text-sm text-muted-foreground" data-testid="text-progress-percentage">
-                  {Math.round(progress)}%
-                </span>
+                <span className="text-sm text-muted-foreground">{Math.round(progress)}%</span>
               </div>
-              <Progress value={progress} className="h-2" data-testid="progress-test" />
+              <Progress value={progress} className="h-2" />
             </div>
 
-            <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-8 text-center leading-relaxed" data-testid="text-question">
-              {questionText}
+            <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-10 text-center leading-relaxed">
+              {language === 'ko' ? currentQuestion.questionKo : currentQuestion.questionEn}
             </h3>
 
             <div className="grid gap-3">
-              {optionsText.map((optionText, index) => (
+              {[
+                { label: language === 'ko' ? '전혀 아니다' : 'Strongly Disagree', value: 1 },
+                { label: language === 'ko' ? '아니다' : 'Disagree', value: 2 },
+                { label: language === 'ko' ? '그렇다' : 'Agree', value: 3 },
+                { label: language === 'ko' ? '매우 그렇다' : 'Strongly Agree', value: 4 }
+              ].map((option) => (
                 <Button
-                  key={index}
-                  onClick={() => handleAnswer(index + 1)}
-                  className="w-full h-auto py-4 px-6 text-sm md:text-base hover-elevate transition-all text-left justify-start"
+                  key={option.value}
+                  onClick={() => handleScore(option.value)}
+                  className="w-full h-auto py-4 px-6 text-base hover-elevate"
                   variant="outline"
-                  data-testid={`button-answer-${index}`}
+                  data-testid={`button-score-${option.value}`}
                 >
-                  <span className="flex-1">{optionText}</span>
+                  {option.label}
                 </Button>
               ))}
             </div>

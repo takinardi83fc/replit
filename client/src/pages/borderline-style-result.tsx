@@ -3,18 +3,8 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { getBIFProfile } from '@/data/bif-profiles';
-import { Home, RotateCcw, AlertCircle, Lightbulb, CheckCircle, AlertTriangle } from 'lucide-react';
+import { Home, RotateCcw, AlertTriangle, Lightbulb, CheckCircle, BookOpen, Target, Users } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-
-function SectionTitle({ icon: Icon, children, isWarning = false }: { icon: React.ComponentType<{ className?: string }>, children: React.ReactNode, isWarning?: boolean }) {
-  const color = isWarning ? 'text-amber-600' : 'text-primary';
-  return (
-    <h3 className={`text-xl font-bold text-foreground mb-4 flex items-center gap-2`}>
-      <Icon className={`w-5 h-5 ${color}`} />
-      {children}
-    </h3>
-  );
-}
 
 export default function BorderlineStyleResultPage() {
   const [, setLocation] = useLocation();
@@ -48,154 +38,137 @@ export default function BorderlineStyleResultPage() {
   };
 
   const typeColors: Record<string, string> = {
-    A: '#E8F5E9',
-    B: '#E3F2FD',
-    C: '#FFF3E0',
-    D: '#FFEBEE'
+    high: '#D1FAE5',
+    average: '#DBEAFE',
+    structured: '#FEF3C7',
+    borderline: '#FEE2E2'
   };
-
-  const typeBadgeColors: Record<string, string> = {
-    A: '#4CAF50',
-    B: '#2196F3',
-    C: '#FF9800',
-    D: '#F44336'
-  };
-
-  const scoreRanges: Record<string, { min: number, max: number }> = {
-    A: { min: 20, max: 39 },
-    B: { min: 40, max: 54 },
-    C: { min: 55, max: 67 },
-    D: { min: 68, max: 80 }
-  };
-
-  // 점수 범위 바 계산
-  const getScorePercentage = () => {
-    return ((score - 20) / 60) * 100;
-  };
-
-  const typeKey = profile.type === '높은 처리 능력형' ? 'A' : 
-                  profile.type === '평균적 안정형' ? 'B' : 
-                  profile.type === '구조화 필요형' ? 'C' : 'D';
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-primary/5 to-background py-12 px-6">
       <div className="container mx-auto max-w-4xl">
-        {/* 헤더 카드 */}
         <Card className="shadow-2xl mb-8" style={{ borderRadius: '18px' }}>
-          <CardHeader className="text-center py-12" style={{ backgroundColor: typeColors[typeKey], borderRadius: '18px 18px 0 0' }}>
+          <CardHeader className="text-center py-12" style={{ backgroundColor: typeColors[profile.type], borderRadius: '18px 18px 0 0' }}>
+            <div className="text-6xl mb-4">{profile.emoji}</div>
             <div className="mb-4">
-              <div className="text-lg font-semibold text-muted-foreground mb-2" data-testid="text-score-range">
-                {language === 'ko' ? `점수: ${score}점` : `Score: ${score} points`}
+              <div className="text-lg font-semibold text-foreground/70 mb-2">
+                {language === 'ko' ? `점수: ${score}점 (${profile.scoreRange})` : `Score: ${score} points (${profile.scoreRange})`}
               </div>
-              <Badge
-                className="text-2xl font-bold px-8 py-3"
-                data-testid="badge-type"
-                style={{ backgroundColor: typeBadgeColors[typeKey], color: 'white' }}
-              >
-                {language === 'ko' ? `🅰️ ${profile.type}` : `🅰️ ${profile.typeEng}`}
+              <Badge className="text-2xl font-bold px-6 py-2 bg-white/80 text-foreground" data-testid="badge-type">
+                {language === 'ko' ? profile.nameKo : profile.nameEn}
               </Badge>
             </div>
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-4" data-testid="text-result-title">
+            <h1 className="text-xl md:text-2xl font-bold text-foreground mt-4" data-testid="text-summary">
               {language === 'ko' ? profile.summaryKo : profile.summaryEn}
             </h1>
           </CardHeader>
 
-          <CardContent className="p-8 md:p-12">
-            {/* 점수 바 */}
-            <div className="mb-8">
-              <div className="flex justify-between text-xs text-muted-foreground mb-2">
-                <span>20</span>
-                <span>39</span>
-                <span>54</span>
-                <span>67</span>
-                <span>80</span>
-              </div>
-              <div className="h-3 bg-gradient-to-r from-green-500 via-blue-500 to-red-500 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-black/30 rounded-full transition-all duration-300"
-                  style={{ width: `${getScorePercentage()}%` }}
-                />
-              </div>
-              <div className="flex justify-between text-xs text-muted-foreground mt-2">
-                <span>{language === 'ko' ? '높은 능력' : 'High Ability'}</span>
-                <span>{language === 'ko' ? '평균 안정' : 'Average'}</span>
-                <span>{language === 'ko' ? '지원 필요' : 'Support Needed'}</span>
-              </div>
-            </div>
-
-            {/* 상세 설명 */}
-            <div className="bg-card/50 rounded-xl p-6 border border-border/50 mb-8">
-              <p className="text-foreground leading-relaxed whitespace-pre-line" data-testid="text-description">
+          <CardContent className="p-8 md:p-12 space-y-8">
+            <div className="bg-muted/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
+                <Target className="w-5 h-5 text-primary" />
+                {language === 'ko' ? '상세 설명' : 'Detailed Description'}
+              </h3>
+              <p className="text-foreground leading-relaxed whitespace-pre-line">
                 {language === 'ko' ? profile.descriptionKo : profile.descriptionEn}
               </p>
             </div>
 
-            {/* 특징 섹션 */}
-            <div className="mb-8">
-              <SectionTitle icon={CheckCircle}>
+            <div>
+              <h3 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+                <Target className="w-5 h-5 text-primary" />
                 {language === 'ko' ? '주요 특징' : 'Key Characteristics'}
-              </SectionTitle>
-              <ul className="space-y-3">
+              </h3>
+              <ul className="space-y-2">
                 {(language === 'ko' ? profile.characteristicsKo : profile.characteristicsEn).map((char, idx) => (
                   <li key={idx} className="flex items-start gap-3 text-foreground">
-                    <span className="text-primary mt-1">✓</span>
+                    <span className="text-primary mt-1">•</span>
                     <span>{char}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* 추천사항 */}
-            <div className="mb-8">
-              <SectionTitle icon={Lightbulb} isWarning={typeKey === 'D'}>
-                {language === 'ko' ? '학습 추천사항' : 'Learning Recommendations'}
-              </SectionTitle>
-              <div className="space-y-3">
-                {(language === 'ko' ? profile.recommendationsKo : profile.recommendationsEn).map((rec, idx) => (
-                  <div key={idx} className="bg-card/50 rounded-lg p-4 border border-border/50">
-                    <p className="text-foreground">{rec}</p>
-                  </div>
+            <div className="bg-green-50 dark:bg-green-950/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-green-700 dark:text-green-400 mb-3 flex items-center gap-2">
+                <CheckCircle className="w-5 h-5" />
+                {language === 'ko' ? '강점' : 'Strengths'}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {(language === 'ko' ? profile.strengthsKo : profile.strengthsEn).map((str, idx) => (
+                  <Badge key={idx} variant="outline" className="bg-green-100 dark:bg-green-900/50 border-green-300">
+                    {str}
+                  </Badge>
                 ))}
               </div>
             </div>
 
-            {/* 주의 사항 (D 유형만) */}
-            {typeKey === 'D' && (
-              <div className="mb-8 bg-amber-50 dark:bg-amber-950/20 rounded-xl p-6 border border-amber-200 dark:border-amber-800">
-                <div className="flex items-start gap-3">
-                  <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-1" />
-                  <div>
-                    <p className="font-semibold text-amber-900 dark:text-amber-100 mb-2">
-                      {language === 'ko' ? '중요한 안내' : 'Important Notice'}
-                    </p>
-                    <p className="text-amber-800 dark:text-amber-200 text-sm leading-relaxed">
-                      {language === 'ko' 
-                        ? '이 테스트는 자기이해를 위한 참고용이며, 정식 진단이 아닙니다. 필요한 경우 교육심리 전문가나 의료 전문가와 상담하시기 바랍니다.'
-                        : 'This test is for self-reference only and is not a formal diagnosis. Please consult with an educational psychologist or healthcare professional if needed.'}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
+            <div className="bg-amber-50 dark:bg-amber-950/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-amber-700 dark:text-amber-400 mb-3 flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5" />
+                {language === 'ko' ? '도전 과제' : 'Challenges'}
+              </h3>
+              <ul className="space-y-2">
+                {(language === 'ko' ? profile.challengesKo : profile.challengesEn).map((challenge, idx) => (
+                  <li key={idx} className="text-foreground">• {challenge}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-purple-50 dark:bg-purple-950/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-purple-700 dark:text-purple-400 mb-3 flex items-center gap-2">
+                <BookOpen className="w-5 h-5" />
+                {language === 'ko' ? '학습 전략' : 'Learning Strategies'}
+              </h3>
+              <ul className="space-y-2">
+                {(language === 'ko' ? profile.learningStrategiesKo : profile.learningStrategiesEn).map((strategy, idx) => (
+                  <li key={idx} className="text-foreground">• {strategy}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-indigo-700 dark:text-indigo-400 mb-3 flex items-center gap-2">
+                <Target className="w-5 h-5" />
+                {language === 'ko' ? '일상 생활 팁' : 'Daily Life Tips'}
+              </h3>
+              <ul className="space-y-2">
+                {(language === 'ko' ? profile.dailyLifeTipsKo : profile.dailyLifeTipsEn).map((tip, idx) => (
+                  <li key={idx} className="text-foreground">• {tip}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-cyan-50 dark:bg-cyan-950/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-cyan-700 dark:text-cyan-400 mb-3 flex items-center gap-2">
+                <Users className="w-5 h-5" />
+                {language === 'ko' ? '지원 리소스' : 'Support Resources'}
+              </h3>
+              <ul className="space-y-2">
+                {(language === 'ko' ? profile.supportResourcesKo : profile.supportResourcesEn).map((resource, idx) => (
+                  <li key={idx} className="text-foreground">• {resource}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-blue-50 dark:bg-blue-950/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-blue-700 dark:text-blue-400 mb-3 flex items-center gap-2">
+                <Lightbulb className="w-5 h-5" />
+                {language === 'ko' ? '성장을 위한 조언' : 'Advice for Growth'}
+              </h3>
+              <p className="text-foreground leading-relaxed">
+                {language === 'ko' ? profile.adviceKo : profile.adviceEn}
+              </p>
+            </div>
           </CardContent>
         </Card>
 
-        {/* 액션 버튼 */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button
-            onClick={handleRetakeTest}
-            variant="outline"
-            className="flex items-center gap-2"
-            data-testid="button-retake-test"
-          >
+          <Button onClick={handleRetakeTest} variant="outline" className="flex items-center gap-2" data-testid="button-retake">
             <RotateCcw className="w-4 h-4" />
             {language === 'ko' ? '다시 하기' : 'Retake Test'}
           </Button>
-          <Button
-            onClick={handleGoHome}
-            className="flex items-center gap-2"
-            data-testid="button-go-home"
-          >
+          <Button onClick={handleGoHome} className="flex items-center gap-2" data-testid="button-home">
             <Home className="w-4 h-4" />
             {language === 'ko' ? '홈으로' : 'Back Home'}
           </Button>

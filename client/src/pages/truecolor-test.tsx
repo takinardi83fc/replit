@@ -2,74 +2,34 @@ import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { truecolorQuestions } from '@/data/truecolor-questions';
+import { trueColorQuestions, TrueColorType } from '@/data/truecolor-questions-new';
 import { useLocation } from 'wouter';
 import { ArrowLeft } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export default function TrueColorTestPage() {
   const [, setLocation] = useLocation();
+  const { language } = useLanguage();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [orangeScore, setOrangeScore] = useState(0);
-  const [greenScore, setGreenScore] = useState(0);
-  const [blueScore, setBlueScore] = useState(0);
-  const [goldScore, setGoldScore] = useState(0);
-  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [scores, setScores] = useState<Record<TrueColorType, number>>({ blue: 0, gold: 0, green: 0, orange: 0 });
 
-  const currentQuestion = truecolorQuestions[currentQuestionIndex];
-  const progress = ((currentQuestionIndex + 1) / truecolorQuestions.length) * 100;
-  const isLastQuestion = currentQuestionIndex === truecolorQuestions.length - 1;
+  const currentQuestion = trueColorQuestions[currentQuestionIndex];
+  const progress = ((currentQuestionIndex + 1) / trueColorQuestions.length) * 100;
+  const isLastQuestion = currentQuestionIndex === trueColorQuestions.length - 1;
 
   const handleScore = (points: number) => {
-    const newAnswers = { ...answers, [currentQuestion.id]: points };
-    setAnswers(newAnswers);
-
-    let newOrange = orangeScore;
-    let newGreen = greenScore;
-    let newBlue = blueScore;
-    let newGold = goldScore;
-
-    if (currentQuestion.color === 'orange') {
-      newOrange += points;
-    } else if (currentQuestion.color === 'green') {
-      newGreen += points;
-    } else if (currentQuestion.color === 'blue') {
-      newBlue += points;
-    } else if (currentQuestion.color === 'gold') {
-      newGold += points;
-    }
+    const newScores = { ...scores, [currentQuestion.type]: scores[currentQuestion.type] + points };
+    setScores(newScores);
 
     if (isLastQuestion) {
-      navigateToResults(newOrange, newGreen, newBlue, newGold);
+      setLocation(`/truecolor-result?blue=${newScores.blue}&gold=${newScores.gold}&green=${newScores.green}&orange=${newScores.orange}`);
     } else {
-      setOrangeScore(newOrange);
-      setGreenScore(newGreen);
-      setBlueScore(newBlue);
-      setGoldScore(newGold);
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
   };
 
-  const navigateToResults = (orange: number, green: number, blue: number, gold: number) => {
-    setLocation(`/truecolor-result?orange=${orange}&green=${green}&blue=${blue}&gold=${gold}`);
-  };
-
   const handlePrevious = () => {
     if (currentQuestionIndex > 0) {
-      const prevQuestion = truecolorQuestions[currentQuestionIndex - 1];
-      const prevAnswer = answers[prevQuestion.id];
-      
-      if (prevAnswer) {
-        if (prevQuestion.color === 'orange') {
-          setOrangeScore(orangeScore - prevAnswer);
-        } else if (prevQuestion.color === 'green') {
-          setGreenScore(greenScore - prevAnswer);
-        } else if (prevQuestion.color === 'blue') {
-          setBlueScore(blueScore - prevAnswer);
-        } else if (prevQuestion.color === 'gold') {
-          setGoldScore(goldScore - prevAnswer);
-        }
-      }
-      
       setCurrentQuestionIndex(currentQuestionIndex - 1);
     }
   };
@@ -83,20 +43,17 @@ export default function TrueColorTestPage() {
       <div className="container mx-auto max-w-3xl">
         <Button variant="ghost" onClick={handleBack} className="mb-6" data-testid="button-back-home">
           <ArrowLeft className="w-4 h-4 mr-2" />
-          홈으로
+          {language === 'ko' ? '홈으로' : 'Back Home'}
         </Button>
 
         <Card className="shadow-xl mb-6" style={{ borderRadius: '18px' }}>
           <CardContent className="p-8">
             <h1 className="text-3xl font-bold text-foreground mb-2 text-center" data-testid="text-page-title">
-              True Colors 성격 테스트
+              {language === 'ko' ? '트루 컬러 성격 테스트' : 'True Color Personality Test'}
             </h1>
             <p className="text-center text-muted-foreground mb-4">
-              당신의 성격 유형을 4가지 컬러로 알아보세요
+              {language === 'ko' ? '나의 성격 색깔을 찾아보세요' : 'Find your personality color'}
             </p>
-            <div className="bg-amber-50 dark:bg-amber-950/30 rounded-lg p-4 text-sm text-muted-foreground border border-amber-200 dark:border-amber-900/50">
-              ※ 이 테스트는 자기 성향을 탐색하기 위한 엔터테인먼트용이며, 심리적 진단이 아닙니다.
-            </div>
           </CardContent>
         </Card>
 
@@ -105,24 +62,23 @@ export default function TrueColorTestPage() {
             <div className="mb-8">
               <div className="flex justify-between items-center mb-3">
                 <h2 className="text-xl font-semibold text-foreground" data-testid="text-question-count">
-                  질문 {currentQuestionIndex + 1} / {truecolorQuestions.length}
+                  {language === 'ko' ? `질문 ${currentQuestionIndex + 1} / ${trueColorQuestions.length}` : `Question ${currentQuestionIndex + 1} / ${trueColorQuestions.length}`}
                 </h2>
                 <span className="text-sm text-muted-foreground">{Math.round(progress)}%</span>
               </div>
               <Progress value={progress} className="h-2" />
             </div>
 
-            <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-10 text-center">
-              {currentQuestion.question}
+            <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-10 text-center leading-relaxed">
+              {language === 'ko' ? currentQuestion.questionKo : currentQuestion.questionEn}
             </h3>
 
             <div className="grid gap-3">
               {[
-                { label: '전혀 그렇지 않다', value: 1 },
-                { label: '그렇지 않은 편이다', value: 2 },
-                { label: '보통이다', value: 3 },
-                { label: '그런 편이다', value: 4 },
-                { label: '매우 그렇다', value: 5 }
+                { label: language === 'ko' ? '전혀 아니다' : 'Strongly Disagree', value: 1 },
+                { label: language === 'ko' ? '아니다' : 'Disagree', value: 2 },
+                { label: language === 'ko' ? '그렇다' : 'Agree', value: 3 },
+                { label: language === 'ko' ? '매우 그렇다' : 'Strongly Agree', value: 4 }
               ].map((option) => (
                 <Button
                   key={option.value}
@@ -139,7 +95,7 @@ export default function TrueColorTestPage() {
             {currentQuestionIndex > 0 && (
               <div className="mt-8 flex justify-center">
                 <Button variant="ghost" onClick={handlePrevious} data-testid="button-previous">
-                  이전 질문
+                  {language === 'ko' ? '이전 질문' : 'Previous Question'}
                 </Button>
               </div>
             )}

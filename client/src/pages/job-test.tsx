@@ -2,36 +2,30 @@ import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { jobAptitudeQuestions } from '@/data/job-aptitude-questions';
+import { jobQuestions } from '@/data/job-aptitude-questions-new';
 import { useLocation } from 'wouter';
 import { ArrowLeft } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export default function JobTestPage() {
   const [, setLocation] = useLocation();
+  const { language } = useLanguage();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [scores, setScores] = useState<Record<string, number>>({
-    analytical: 0, people: 0, creative: 0, stability: 0
-  });
+  const [totalScore, setTotalScore] = useState(0);
 
-  const currentQuestion = jobAptitudeQuestions[currentQuestionIndex];
-  const progress = ((currentQuestionIndex + 1) / jobAptitudeQuestions.length) * 100;
-  const isLastQuestion = currentQuestionIndex === jobAptitudeQuestions.length - 1;
+  const currentQuestion = jobQuestions[currentQuestionIndex];
+  const progress = ((currentQuestionIndex + 1) / jobQuestions.length) * 100;
+  const isLastQuestion = currentQuestionIndex === jobQuestions.length - 1;
 
   const handleScore = (points: number) => {
-    const newScores = { ...scores, [currentQuestion.type]: scores[currentQuestion.type] + points };
-    setScores(newScores);
+    const newScore = totalScore + points;
+    setTotalScore(newScore);
 
     if (isLastQuestion) {
-      navigateToResults(newScores);
+      setLocation(`/job-result?score=${newScore}`);
     } else {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
-  };
-
-  const navigateToResults = (finalScores: Record<string, number>) => {
-    const entries = Object.entries(finalScores);
-    const sorted = entries.sort((a, b) => b[1] - a[1]);
-    setLocation(`/job-result?primary=${sorted[0][0]}&secondary=${sorted[1][0]}`);
   };
 
   const handlePrevious = () => {
@@ -54,16 +48,16 @@ export default function JobTestPage() {
           data-testid="button-back-home"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
-          홈으로
+          {language === 'ko' ? '홈으로' : 'Back Home'}
         </Button>
 
         <Card className="shadow-xl mb-6" style={{ borderRadius: '18px' }}>
           <CardContent className="p-8">
             <h1 className="text-3xl font-bold text-foreground mb-2 text-center" data-testid="text-page-title">
-              직업 적합도 테스트
+              {language === 'ko' ? '직업 적합도 테스트' : 'Career Aptitude Test'}
             </h1>
             <p className="text-center text-muted-foreground">
-              내 성향에 맞는 일 스타일을 알아보고, 어울리는 직업군을 추천받아보세요.
+              {language === 'ko' ? '내 성향에 맞는 일 스타일을 알아보고, 어울리는 직업군을 추천받아보세요' : 'Discover your work style and get career recommendations'}
             </p>
           </CardContent>
         </Card>
@@ -73,24 +67,23 @@ export default function JobTestPage() {
             <div className="mb-8">
               <div className="flex justify-between items-center mb-3">
                 <h2 className="text-xl font-semibold text-foreground" data-testid="text-question-count">
-                  질문 {currentQuestionIndex + 1} / {jobAptitudeQuestions.length}
+                  {language === 'ko' ? `질문 ${currentQuestionIndex + 1} / ${jobQuestions.length}` : `Question ${currentQuestionIndex + 1} / ${jobQuestions.length}`}
                 </h2>
                 <span className="text-sm text-muted-foreground">{Math.round(progress)}%</span>
               </div>
               <Progress value={progress} className="h-2" />
             </div>
 
-            <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-10 text-center">
-              {currentQuestion.question}
+            <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-10 text-center leading-relaxed">
+              {language === 'ko' ? currentQuestion.questionKo : currentQuestion.questionEn}
             </h3>
 
             <div className="grid gap-3">
               {[
-                { label: '전혀 아니다', value: 1 },
-                { label: '그렇지 않은 편이다', value: 2 },
-                { label: '보통이다', value: 3 },
-                { label: '그런 편이다', value: 4 },
-                { label: '매우 그렇다', value: 5 }
+                { label: language === 'ko' ? '전혀 아니다' : 'Strongly Disagree', value: 1 },
+                { label: language === 'ko' ? '아니다' : 'Disagree', value: 2 },
+                { label: language === 'ko' ? '그렇다' : 'Agree', value: 3 },
+                { label: language === 'ko' ? '매우 그렇다' : 'Strongly Agree', value: 4 }
               ].map((option) => (
                 <Button
                   key={option.value}
@@ -111,7 +104,7 @@ export default function JobTestPage() {
                   onClick={handlePrevious}
                   data-testid="button-previous"
                 >
-                  이전 질문
+                  {language === 'ko' ? '이전 질문' : 'Previous Question'}
                 </Button>
               </div>
             )}
