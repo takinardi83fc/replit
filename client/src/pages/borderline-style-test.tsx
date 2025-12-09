@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { borderlineStyleQuestions } from '@/data/borderline-style-questions';
+import { bifQuestions } from '@/data/bif-questions';
 import { useLocation } from 'wouter';
 import { ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -11,45 +11,25 @@ export default function BorderlineStyleTestPage() {
   const [, setLocation] = useLocation();
   const { language } = useLanguage();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [scores, setScores] = useState<Record<string, number>>({
-    processingSpeed: 0,
-    infoStyle: 0,
-    planningStyle: 0,
-    taskStyle: 0
-  });
+  const [totalScore, setTotalScore] = useState(0);
 
-  const currentQuestion = borderlineStyleQuestions[currentQuestionIndex];
-  const progress = ((currentQuestionIndex + 1) / borderlineStyleQuestions.length) * 100;
-  const isLastQuestion = currentQuestionIndex === borderlineStyleQuestions.length - 1;
+  const currentQuestion = bifQuestions[currentQuestionIndex];
+  const progress = ((currentQuestionIndex + 1) / bifQuestions.length) * 100;
+  const isLastQuestion = currentQuestionIndex === bifQuestions.length - 1;
 
   const handleScore = (points: number) => {
-    let axisScore = points;
-    // reverse 방향은 역점수로 (5점 -> 1점, 1점 -> 5점)
-    if (currentQuestion.direction === 'reverse') {
-      axisScore = 6 - points;
-    }
-
-    const newScores = {
-      ...scores,
-      [currentQuestion.axis]: scores[currentQuestion.axis] + axisScore
-    };
-    setScores(newScores);
+    const newScore = totalScore + points;
+    setTotalScore(newScore);
 
     if (isLastQuestion) {
-      navigateToResults(newScores);
+      navigateToResults(newScore);
     } else {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
   };
 
-  const navigateToResults = (finalScores: Record<string, number>) => {
-    const params = new URLSearchParams({
-      processingSpeed: finalScores.processingSpeed.toString(),
-      infoStyle: finalScores.infoStyle.toString(),
-      planningStyle: finalScores.planningStyle.toString(),
-      taskStyle: finalScores.taskStyle.toString()
-    });
-    setLocation(`/borderline-style-result?${params.toString()}`);
+  const navigateToResults = (finalScore: number) => {
+    setLocation(`/borderline-style-result?score=${finalScore}`);
   };
 
   const handlePrevious = () => {
@@ -94,8 +74,8 @@ export default function BorderlineStyleTestPage() {
               <div className="flex justify-between items-center mb-3">
                 <h2 className="text-xl font-semibold text-foreground" data-testid="text-question-count">
                   {language === 'ko'
-                    ? `질문 ${currentQuestionIndex + 1} / ${borderlineStyleQuestions.length}`
-                    : `Question ${currentQuestionIndex + 1} / ${borderlineStyleQuestions.length}`}
+                    ? `질문 ${currentQuestionIndex + 1} / ${bifQuestions.length}`
+                    : `Question ${currentQuestionIndex + 1} / ${bifQuestions.length}`}
                 </h2>
                 <span className="text-sm text-muted-foreground">{Math.round(progress)}%</span>
               </div>
@@ -103,16 +83,15 @@ export default function BorderlineStyleTestPage() {
             </div>
 
             <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-10 text-center leading-relaxed">
-              {currentQuestion.question}
+              {language === 'ko' ? currentQuestion.questionKo : currentQuestion.questionEn}
             </h3>
 
             <div className="grid gap-3">
               {[
                 { label: language === 'ko' ? '전혀 아니다' : 'Strongly Disagree', value: 1 },
-                { label: language === 'ko' ? '별로 아니다' : 'Disagree', value: 2 },
-                { label: language === 'ko' ? '보통이다' : 'Neutral', value: 3 },
-                { label: language === 'ko' ? '어느 정도 그렇다' : 'Agree', value: 4 },
-                { label: language === 'ko' ? '매우 그렇다' : 'Strongly Agree', value: 5 }
+                { label: language === 'ko' ? '아니다' : 'Disagree', value: 2 },
+                { label: language === 'ko' ? '그렇다' : 'Agree', value: 3 },
+                { label: language === 'ko' ? '매우 그렇다' : 'Strongly Agree', value: 4 }
               ].map((option) => (
                 <Button
                   key={option.value}

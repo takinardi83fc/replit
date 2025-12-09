@@ -126,7 +126,12 @@ export const ko = {
     },
     borderlineStyle: {
       title: '경계성 지능성향 체크',
-      description: '나는 어떤 방식으로 생각하고 배우는 사람인지 가볍게 확인해보세요\n(자기이해용)',
+      description: '나는 어떤 방식으로 생각하고 배우는 사람인지 가볍게 확인해보세요',
+      pageTitle: '경계성 지능성향 체크',
+      pageDescription: '20개 문항을 통해 당신의 인지 처리 능력과 학습 스타일을 파악해보세요',
+      questionLabel: (current: number, total: number) => `질문 ${current} / ${total}`,
+      backHome: '홈으로',
+      previousQuestion: '이전 질문',
     },
   },
   footer: {
@@ -262,7 +267,12 @@ export const en = {
     },
     borderlineStyle: {
       title: 'Borderline Intelligence Style Check',
-      description: 'Lightly check how you think and learn\n(For self-understanding)',
+      description: 'Lightly check how you think and learn',
+      pageTitle: 'Borderline Intelligence Style Check',
+      pageDescription: 'Understand your cognitive processing ability and learning style through 20 questions',
+      questionLabel: (current: number, total: number) => `Question ${current} / ${total}`,
+      backHome: 'Back Home',
+      previousQuestion: 'Previous Question',
     },
   },
   footer: {
