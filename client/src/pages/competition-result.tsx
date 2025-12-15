@@ -2,7 +2,7 @@ import { useLocation } from 'wouter';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { getCompetitionProfile } from '@/data/competition-profiles';
-import { Home, RotateCcw, Heart, AlertTriangle, Lightbulb, Target, Zap } from 'lucide-react';
+import { Home, RotateCcw, Heart, AlertTriangle, Lightbulb, Target, Zap, Briefcase } from 'lucide-react';
 import { SpectrumBar } from '@/components/SpectrumBar';
 
 function SectionTitle({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string }>, children: React.ReactNode }) {
@@ -120,6 +120,34 @@ export default function CompetitionResultPage() {
                   </li>
                 ))}
               </ul>
+            </SectionCard>
+
+            <SectionCard className="bg-pink-50/50 dark:bg-pink-950/20 border-pink-200/50 dark:border-pink-900/30">
+              <SectionTitle icon={Heart}>관계 스타일</SectionTitle>
+              <p className="text-foreground leading-relaxed" data-testid="text-relationship-style">
+                {profile.relationshipStyleKo}
+              </p>
+            </SectionCard>
+
+            <SectionCard className="bg-slate-50/50 dark:bg-slate-900/20 border-slate-200/50 dark:border-slate-800/30">
+              <SectionTitle icon={Briefcase}>업무 스타일</SectionTitle>
+              <p className="text-foreground leading-relaxed" data-testid="text-work-style">
+                {profile.workStyleKo}
+              </p>
+            </SectionCard>
+
+            <SectionCard className="bg-orange-50/50 dark:bg-orange-950/20 border-orange-200/50 dark:border-orange-900/30">
+              <SectionTitle icon={AlertTriangle}>스트레스 대응</SectionTitle>
+              <p className="text-foreground leading-relaxed" data-testid="text-stress-response">
+                {profile.stressResponseKo}
+              </p>
+            </SectionCard>
+
+            <SectionCard className="bg-purple-50/50 dark:bg-purple-950/20 border-purple-200/50 dark:border-purple-900/30">
+              <SectionTitle icon={Target}>성장 영역</SectionTitle>
+              <p className="text-foreground leading-relaxed" data-testid="text-development-areas">
+                {profile.developmentAreasKo}
+              </p>
             </SectionCard>
 
             <SectionCard>

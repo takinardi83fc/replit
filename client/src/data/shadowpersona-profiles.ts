@@ -9,6 +9,14 @@ export interface ShadowPersonaProfile {
   strengths: string[];
   shadows: string[];
   developmentTips: string;
+  relationshipStyleKo: string;
+  relationshipStyleEn: string;
+  workStyleKo: string;
+  workStyleEn: string;
+  stressResponseKo: string;
+  stressResponseEn: string;
+  developmentAreasKo: string;
+  developmentAreasEn: string;
 }
 
 export const shadowpersonaProfiles: Record<string, ShadowPersonaProfile> = {
@@ -36,7 +44,15 @@ export const shadowpersonaProfiles: Record<string, ShadowPersonaProfile> = {
       '상대의 감정에 둔감해질 수 있음',
       '자신도 모르는 감정의 축적'
     ],
-    developmentTips: `당신의 마스크를 조금씩 벗어보세요. 완전히 벗을 필요는 없지만, 신뢰하는 사람들에게는 당신의 감정도 보여줄 수 있습니다. 당신의 냉정함은 보호 수단이었지만, 이제는 그것이 당신을 고립시킬 수 있습니다. 감정을 표현하는 것이 약함이 아니라는 것을 배워보세요. 당신이 진정으로 원하는 것은 무엇인가요? 그것을 마음속 깊이 들어보세요.`
+    developmentTips: `당신의 마스크를 조금씩 벗어보세요. 완전히 벗을 필요는 없지만, 신뢰하는 사람들에게는 당신의 감정도 보여줄 수 있습니다. 당신의 냉정함은 보호 수단이었지만, 이제는 그것이 당신을 고립시킬 수 있습니다. 감정을 표현하는 것이 약함이 아니라는 것을 배워보세요. 당신이 진정으로 원하는 것은 무엇인가요? 그것을 마음속 깊이 들어보세요.`,
+    relationshipStyleKo: '감정을 숨기고 냉정함으로 관계를 유지합니다. 신뢰할 수 있지만 진정한 연결을 만들기 어려울 수 있습니다.',
+    relationshipStyleEn: 'Maintains relationships by hiding emotions and staying cool. Reliable but may find it hard to create authentic connections.',
+    workStyleKo: '침착하고 전략적인 업무 스타일입니다. 감정적 상황에서도 판단력을 유지하지만 팀원들과의 거리감이 생길 수 있습니다.',
+    workStyleEn: 'Calm and strategic work style. Maintains judgment in emotional situations but may create distance with team members.',
+    stressResponseKo: '스트레스 상황에서 더욱 냉정해집니다. 억압된 감정이 축적되지 않도록 건강한 표출 방법을 찾으세요.',
+    stressResponseEn: 'Becomes more detached under stress. Find healthy ways to express emotions to avoid accumulation.',
+    developmentAreasKo: '신뢰하는 사람들에게 조금씩 감정을 표현해보세요. 마스크를 완전히 벗을 필요는 없지만 조금씩 열어가세요.',
+    developmentAreasEn: 'Practice expressing emotions to trusted people. You don\'t need to remove the mask completely, just open up gradually.'
   },
   'quiet-storm': {
     shadow: 'quiet-storm',
@@ -62,7 +78,15 @@ export const shadowpersonaProfiles: Record<string, ShadowPersonaProfile> = {
       '혼자만 다른 세계에 살고 있는 듯한 느낌',
       '감정의 소통 불가능'
     ],
-    developmentTips: `당신의 폭풍을 꼭 억눌러야 하는 건 아닙니다. 안전한 곳에서 당신의 감정을 작은 것부터 표현해보세요. 일기를 쓰거나, 예술을 통해, 또는 신뢰하는 사람과의 대화를 통해 당신의 내면을 조금씩 꺼내보세요. 당신의 감정은 폭풍이지만, 그것도 당신의 일부이고 그것을 받아들일 필요가 있습니다.`
+    developmentTips: `당신의 폭풍을 꼭 억눌러야 하는 건 아닙니다. 안전한 곳에서 당신의 감정을 작은 것부터 표현해보세요. 일기를 쓰거나, 예술을 통해, 또는 신뢰하는 사람과의 대화를 통해 당신의 내면을 조금씩 꺼내보세요. 당신의 감정은 폭풍이지만, 그것도 당신의 일부이고 그것을 받아들일 필요가 있습니다.`,
+    relationshipStyleKo: '겉은 잔잔하지만 내면은 깊은 감정으로 가득합니다. 억눌린 감정이 갑자기 터지면 상대가 놀랄 수 있습니다.',
+    relationshipStyleEn: 'Calm on the surface but full of deep emotions inside. Partner may be surprised when suppressed emotions suddenly burst.',
+    workStyleKo: '조용하지만 내면의 감정이 업무에 영향을 미칩니다. 감정을 정기적으로 표현하면 더 안정적입니다.',
+    workStyleEn: 'Quiet but inner emotions affect work. Regular emotional expression brings more stability.',
+    stressResponseKo: '스트레스가 내면의 폭풍을 키웁니다. 정기적으로 감정을 표현하여 축적을 방지하세요.',
+    stressResponseEn: 'Stress grows the inner storm. Regularly express emotions to prevent accumulation.',
+    developmentAreasKo: '안전한 곳에서 작은 감정부터 표현하는 연습을 하세요. 폭풍을 조금씩 내보내면 더 안정됩니다.',
+    developmentAreasEn: 'Practice expressing small emotions in safe spaces. Releasing the storm gradually brings stability.'
   },
   'buried-flame': {
     shadow: 'buried-flame',
@@ -88,7 +112,15 @@ export const shadowpersonaProfiles: Record<string, ShadowPersonaProfile> = {
       '혼자만의 세계에 갇힐 위험',
       '관계에서의 깊이 형성 어려움'
     ],
-    developmentTips: `당신의 불을 완전히 드러낼 필요는 없습니다. 하지만 그것을 누군가와 나눌 용기를 가져보세요. 당신의 진정한 에너지는 당신을 고립시키기 위한 것이 아니라, 누군가와 진정한 연결을 만들기 위한 것일 수 있습니다. 당신의 불을 나누는 것을 두려워하지 마세요.`
+    developmentTips: `당신의 불을 완전히 드러낼 필요는 없습니다. 하지만 그것을 누군가와 나눌 용기를 가져보세요. 당신의 진정한 에너지는 당신을 고립시키기 위한 것이 아니라, 누군가와 진정한 연결을 만들기 위한 것일 수 있습니다. 당신의 불을 나누는 것을 두려워하지 마세요.`,
+    relationshipStyleKo: '내면에 강한 에너지가 있지만 혼자만 간직합니다. 진정한 자신을 나누면 더 깊은 관계가 가능합니다.',
+    relationshipStyleEn: 'Has strong inner energy but keeps it alone. Sharing your true self enables deeper relationships.',
+    workStyleKo: '혼자 일할 때 진짜 에너지가 나옵니다. 팀과 함께할 때도 내면의 불을 조금씩 나누세요.',
+    workStyleEn: 'True energy comes out when working alone. Share your inner flame with the team as well.',
+    stressResponseKo: '스트레스 상황에서 더욱 내면으로 침잠합니다. 고립되지 않도록 연결을 유지하세요.',
+    stressResponseEn: 'Retreats further inward under stress. Maintain connections to avoid isolation.',
+    developmentAreasKo: '내면의 불을 신뢰하는 사람들과 나누세요. 혼자만 빛나는 것보다 함께 빛나는 것도 아름답습니다.',
+    developmentAreasEn: 'Share your inner flame with trusted people. Shining together is as beautiful as shining alone.'
   },
   'detached-visionary': {
     shadow: 'detached-visionary',
@@ -114,7 +146,15 @@ export const shadowpersonaProfiles: Record<string, ShadowPersonaProfile> = {
       '관찰자의 위치에만 머물기',
       '진정한 연결의 부재'
     ],
-    developmentTips: `당신의 거리감이 필요할 때도 있지만, 때로는 그 거리를 좁혀보세요. 관찰자에서 참여자가 되는 경험을 해보세요. 당신의 객관성이 없어지지는 않을 것입니다. 오히려 당신은 더 깊은 이해를 얻을 수 있습니다. 당신의 지혜는 혼자만의 것이 아닐 수도 있습니다.`
+    developmentTips: `당신의 거리감이 필요할 때도 있지만, 때로는 그 거리를 좁혀보세요. 관찰자에서 참여자가 되는 경험을 해보세요. 당신의 객관성이 없어지지는 않을 것입니다. 오히려 당신은 더 깊은 이해를 얻을 수 있습니다. 당신의 지혜는 혼자만의 것이 아닐 수도 있습니다.`,
+    relationshipStyleKo: '관계에서 한 발 떨어져 관찰합니다. 깊은 통찰력이 있지만 가까워지기 어려울 수 있습니다.',
+    relationshipStyleEn: 'Observes from a step back in relationships. Has deep insight but may be hard to get close to.',
+    workStyleKo: '객관적인 시각으로 상황을 파악합니다. 참여보다 관찰을 선호하여 팀워크에서 거리감이 느껴질 수 있습니다.',
+    workStyleEn: 'Understands situations with objective perspective. Prefers observation over participation, which may create distance in teamwork.',
+    stressResponseKo: '스트레스 상황에서 더욱 거리를 둡니다. 과도한 고립을 피하고 연결을 유지하세요.',
+    stressResponseEn: 'Creates more distance under stress. Avoid excessive isolation and maintain connections.',
+    developmentAreasKo: '관찰자에서 참여자가 되는 경험을 해보세요. 객관성을 잃지 않으면서도 더 깊은 연결이 가능합니다.',
+    developmentAreasEn: 'Try becoming a participant instead of just an observer. Deeper connections are possible without losing objectivity.'
   },
   'hidden-rebel': {
     shadow: 'hidden-rebel',
@@ -140,7 +180,15 @@ export const shadowpersonaProfiles: Record<string, ShadowPersonaProfile> = {
       '타인에 대한 무책임함',
       '자기 파괴적 선택'
     ],
-    developmentTips: `당신의 반항심을 무시하지 마세요. 하지만 그것을 파괴적이지 않은 방식으로 표현해보세요. 당신이 정말 원하는 자유가 무엇인지 깊이 생각해보세요. 갑작스럽게 모든 것을 내려놓기 전에, 천천히 변화를 만들어보세요. 당신의 저항은 정당하지만, 책임감 있는 선택도 가능합니다.`
+    developmentTips: `당신의 반항심을 무시하지 마세요. 하지만 그것을 파괴적이지 않은 방식으로 표현해보세요. 당신이 정말 원하는 자유가 무엇인지 깊이 생각해보세요. 갑작스럽게 모든 것을 내려놓기 전에, 천천히 변화를 만들어보세요. 당신의 저항은 정당하지만, 책임감 있는 선택도 가능합니다.`,
+    relationshipStyleKo: '순응하는 척하지만 내면에는 반항심이 있습니다. 갑작스러운 변화로 상대를 당황하게 할 수 있습니다.',
+    relationshipStyleEn: 'Appears compliant but has inner rebellion. May surprise partner with sudden changes.',
+    workStyleKo: '규범을 따르는 듯하지만 내면에서는 저항합니다. 갑작스러운 결정으로 팀에 혼란을 줄 수 있습니다.',
+    workStyleEn: 'Seems to follow norms but resists internally. Sudden decisions may cause team confusion.',
+    stressResponseKo: '스트레스가 쌓이면 갑자기 모든 것을 내려놓고 싶어집니다. 작은 반항을 통해 압력을 해소하세요.',
+    stressResponseEn: 'Accumulated stress may trigger the urge to abandon everything. Release pressure through small rebellions.',
+    developmentAreasKo: '반항심을 파괴적이지 않은 방식으로 표현하세요. 천천히 변화를 만들어가는 것이 더 효과적입니다.',
+    developmentAreasEn: 'Express rebellion in non-destructive ways. Gradual change is more effective.'
   },
   'silent-protector': {
     shadow: 'silent-protector',
@@ -166,7 +214,15 @@ export const shadowpersonaProfiles: Record<string, ShadowPersonaProfile> = {
       '감정 표현의 부족으로 인한 거리감',
       '자신도 돌봄받아야 함을 잊기'
     ],
-    developmentTips: `당신의 보호 욕구는 아름답습니다. 하지만 때로는 말로도 표현해보세요. 당신이 느끼는 것을 상대에게 알리세요. 당신의 헌신이 진정한 감정이 되려면, 상대가 그것을 이해해야 합니다. 당신도 보호받을 수 있다는 것을 기억하세요. 당신은 혼자가 아닙니다.`
+    developmentTips: `당신의 보호 욕구는 아름답습니다. 하지만 때로는 말로도 표현해보세요. 당신이 느끼는 것을 상대에게 알리세요. 당신의 헌신이 진정한 감정이 되려면, 상대가 그것을 이해해야 합니다. 당신도 보호받을 수 있다는 것을 기억하세요. 당신은 혼자가 아닙니다.`,
+    relationshipStyleKo: '말없이 행동으로 상대를 보호합니다. 헌신적이지만 자신의 감정을 표현하지 않아 오해를 받을 수 있습니다.',
+    relationshipStyleEn: 'Protects partner through actions without words. Devoted but may be misunderstood by not expressing own emotions.',
+    workStyleKo: '묵묵히 팀을 지원하고 보호합니다. 헌신이 인정받지 못할 때 상처를 받을 수 있습니다.',
+    workStyleEn: 'Silently supports and protects the team. May be hurt when devotion is not recognized.',
+    stressResponseKo: '스트레스 상황에서도 다른 사람을 먼저 챙깁니다. 자신의 감정도 돌보는 것이 중요합니다.',
+    stressResponseEn: 'Takes care of others first even under stress. It\'s important to also care for your own emotions.',
+    developmentAreasKo: '자신의 감정과 필요를 말로 표현하세요. 보호받을 자격도 있다는 것을 기억하세요.',
+    developmentAreasEn: 'Express your emotions and needs in words. Remember you also deserve to be protected.'
   }
 };
 

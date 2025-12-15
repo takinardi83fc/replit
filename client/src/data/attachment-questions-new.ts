@@ -37,6 +37,14 @@ export interface AttachmentProfile {
   weaknessesEn: string[];
   adviceKo: string;
   adviceEn: string;
+  relationshipStyleKo: string;
+  relationshipStyleEn: string;
+  workStyleKo: string;
+  workStyleEn: string;
+  stressResponseKo: string;
+  stressResponseEn: string;
+  developmentAreasKo: string;
+  developmentAreasEn: string;
 }
 
 export const attachmentProfiles: Record<AttachmentType, AttachmentProfile> = {
@@ -54,7 +62,15 @@ export const attachmentProfiles: Record<AttachmentType, AttachmentProfile> = {
     weaknessesKo: ['과도한 의존', '불안', '질투', '자존감 문제'],
     weaknessesEn: ['Excessive dependence', 'Anxiety', 'Jealousy', 'Self-esteem issues'],
     adviceKo: '자기 자신에 대한 사랑과 자존감을 키우는 것이 건강한 관계의 기초입니다.',
-    adviceEn: 'Building self-love and self-esteem is the foundation of healthy relationships.'
+    adviceEn: 'Building self-love and self-esteem is the foundation of healthy relationships.',
+    relationshipStyleKo: '상대에게 많은 관심과 확인을 원합니다. 사랑받고 있다는 확신이 필요합니다.',
+    relationshipStyleEn: 'Wants a lot of attention and reassurance from partner. Needs confirmation of being loved.',
+    workStyleKo: '팀원들의 인정과 피드백을 중요하게 여깁니다. 비판에 민감할 수 있습니다.',
+    workStyleEn: 'Values recognition and feedback from team members. May be sensitive to criticism.',
+    stressResponseKo: '불안이 커지면 상대에게 과도하게 의지하거나 확인받으려 합니다.',
+    stressResponseEn: 'When anxiety increases, tends to rely excessively on partner or seek reassurance.',
+    developmentAreasKo: '자기 자신만을 위한 시간을 가지세요. 독립적인 취미나 활동이 자존감 향상에 도움이 됩니다.',
+    developmentAreasEn: 'Have time just for yourself. Independent hobbies or activities help improve self-esteem.'
   },
   avoidant: {
     type: 'avoidant',
@@ -70,7 +86,15 @@ export const attachmentProfiles: Record<AttachmentType, AttachmentProfile> = {
     weaknessesKo: ['친밀감 어려움', '감정 차단', '관계 유지 어려움'],
     weaknessesEn: ['Difficulty with intimacy', 'Emotional shutdown', 'Difficulty maintaining relationships'],
     adviceKo: '친밀함은 약점이 아닙니다. 조금씩 마음을 열어보세요.',
-    adviceEn: 'Intimacy is not a weakness. Try opening your heart little by little.'
+    adviceEn: 'Intimacy is not a weakness. Try opening your heart little by little.',
+    relationshipStyleKo: '개인 공간과 독립성을 중시합니다. 과도한 친밀감 요구에 불편함을 느낍니다.',
+    relationshipStyleEn: 'Values personal space and independence. Feels uncomfortable with excessive intimacy demands.',
+    workStyleKo: '독립적인 업무에서 뛰어난 성과를 냅니다. 팀 협업보다 개인 작업을 선호합니다.',
+    workStyleEn: 'Excels in independent work. Prefers individual work over team collaboration.',
+    stressResponseKo: '스트레스 상황에서 감정을 차단하고 혼자 해결하려 합니다.',
+    stressResponseEn: 'In stressful situations, tends to shut down emotions and try to solve things alone.',
+    developmentAreasKo: '하루에 한 번은 감정을 표현해보세요. 작은 감정 공유부터 시작하면 됩니다.',
+    developmentAreasEn: 'Try expressing emotions once a day. Start with sharing small feelings.'
   },
   secure: {
     type: 'secure',
@@ -86,7 +110,15 @@ export const attachmentProfiles: Record<AttachmentType, AttachmentProfile> = {
     weaknessesKo: ['때로 지나친 수용', '경계 설정 어려움'],
     weaknessesEn: ['Sometimes excessive acceptance', 'Difficulty setting boundaries'],
     adviceKo: '안정적인 애착 유형은 큰 강점입니다. 현재의 균형을 유지하세요.',
-    adviceEn: 'A secure attachment type is a great strength. Maintain your current balance.'
+    adviceEn: 'A secure attachment type is a great strength. Maintain your current balance.',
+    relationshipStyleKo: '친밀감과 독립성 사이의 균형을 잘 유지합니다. 건강한 소통을 통해 갈등을 해결합니다.',
+    relationshipStyleEn: 'Maintains good balance between intimacy and independence. Resolves conflicts through healthy communication.',
+    workStyleKo: '팀워크와 독립 업무 모두에서 안정적인 성과를 냅니다. 신뢰받는 동료입니다.',
+    workStyleEn: 'Delivers stable results in both teamwork and independent work. A trusted colleague.',
+    stressResponseKo: '스트레스를 건강하게 인식하고 적절한 지원을 요청합니다.',
+    stressResponseEn: 'Recognizes stress healthily and asks for appropriate support.',
+    developmentAreasKo: '당신의 안정적인 애착 스타일을 활용해 주변 사람들을 도와주세요.',
+    developmentAreasEn: 'Use your secure attachment style to help those around you.'
   },
   fearful: {
     type: 'fearful',
@@ -102,7 +134,15 @@ export const attachmentProfiles: Record<AttachmentType, AttachmentProfile> = {
     weaknessesKo: ['관계 불안정', '혼란', '자존감 문제'],
     weaknessesEn: ['Relationship instability', 'Confusion', 'Self-esteem issues'],
     adviceKo: '전문 상담을 통해 과거 경험을 이해하고 건강한 관계 패턴을 배워보세요.',
-    adviceEn: 'Through professional counseling, understand past experiences and learn healthy relationship patterns.'
+    adviceEn: 'Through professional counseling, understand past experiences and learn healthy relationship patterns.',
+    relationshipStyleKo: '친밀감을 원하면서도 가까워지면 두려움을 느낍니다. 밀고 당기는 패턴이 나타날 수 있습니다.',
+    relationshipStyleEn: 'Wants intimacy but feels fear when getting close. Push-pull patterns may appear.',
+    workStyleKo: '관계 불안이 업무에도 영향을 미칠 수 있습니다. 안정적인 환경에서 더 잘 기능합니다.',
+    workStyleEn: 'Relationship anxiety may affect work too. Functions better in stable environments.',
+    stressResponseKo: '스트레스 상황에서 관계와 감정이 불안정해질 수 있습니다.',
+    stressResponseEn: 'Relationships and emotions may become unstable in stressful situations.',
+    developmentAreasKo: '전문 상담을 통해 과거 경험을 이해하고 치유하세요. 자기 자신에게 친절해지는 연습이 필요합니다.',
+    developmentAreasEn: 'Understand and heal past experiences through professional counseling. Practice being kind to yourself.'
   }
 };
 

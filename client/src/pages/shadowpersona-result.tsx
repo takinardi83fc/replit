@@ -2,7 +2,7 @@ import { useLocation } from 'wouter';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { getShadowPersonaProfile } from '@/data/shadowpersona-profiles';
-import { Home, RotateCcw, AlertTriangle, Eye, Lightbulb, Zap } from 'lucide-react';
+import { Home, RotateCcw, AlertTriangle, Eye, Lightbulb, Zap, Heart, Briefcase, Target } from 'lucide-react';
 
 function SectionTitle({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string }>, children: React.ReactNode }) {
   return (
@@ -115,6 +115,46 @@ export default function ShadowPersonaResultPage() {
                 ))}
               </ul>
             </SectionCard>
+
+            <div className="bg-pink-900/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-pink-300 mb-3 flex items-center gap-2">
+                <Heart className="w-5 h-5" />
+                관계 스타일
+              </h3>
+              <p className="text-slate-200 leading-relaxed">
+                {profile.relationshipStyleKo}
+              </p>
+            </div>
+
+            <div className="bg-slate-700/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-slate-300 mb-3 flex items-center gap-2">
+                <Briefcase className="w-5 h-5" />
+                업무 스타일
+              </h3>
+              <p className="text-slate-200 leading-relaxed">
+                {profile.workStyleKo}
+              </p>
+            </div>
+
+            <div className="bg-orange-900/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-orange-300 mb-3 flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5" />
+                스트레스 대응
+              </h3>
+              <p className="text-slate-200 leading-relaxed">
+                {profile.stressResponseKo}
+              </p>
+            </div>
+
+            <div className="bg-purple-900/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-purple-300 mb-3 flex items-center gap-2">
+                <Target className="w-5 h-5" />
+                성장 영역
+              </h3>
+              <p className="text-slate-200 leading-relaxed">
+                {profile.developmentAreasKo}
+              </p>
+            </div>
 
             <SectionCard className="border-red-900/30">
               <SectionTitle icon={AlertTriangle}>섀도우의 위험성</SectionTitle>

@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { getEQProfile } from '@/data/eq-questions-new';
-import { Home, RotateCcw, Star, Lightbulb, CheckCircle } from 'lucide-react';
+import { Home, RotateCcw, Star, Lightbulb, CheckCircle, Heart, Briefcase, AlertTriangle, Target } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 export default function EQResultPage() {
@@ -91,6 +91,46 @@ export default function EQResultPage() {
                   </Badge>
                 ))}
               </div>
+            </div>
+
+            <div className="bg-pink-50 dark:bg-pink-950/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-pink-700 dark:text-pink-400 mb-3 flex items-center gap-2">
+                <Heart className="w-5 h-5" />
+                {language === 'ko' ? '관계 스타일' : 'Relationship Style'}
+              </h3>
+              <p className="text-foreground leading-relaxed">
+                {language === 'ko' ? profile.relationshipStyleKo : profile.relationshipStyleEn}
+              </p>
+            </div>
+
+            <div className="bg-slate-50 dark:bg-slate-950/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-slate-700 dark:text-slate-400 mb-3 flex items-center gap-2">
+                <Briefcase className="w-5 h-5" />
+                {language === 'ko' ? '업무 스타일' : 'Work Style'}
+              </h3>
+              <p className="text-foreground leading-relaxed">
+                {language === 'ko' ? profile.workStyleKo : profile.workStyleEn}
+              </p>
+            </div>
+
+            <div className="bg-orange-50 dark:bg-orange-950/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-orange-700 dark:text-orange-400 mb-3 flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5" />
+                {language === 'ko' ? '스트레스 대응' : 'Stress Response'}
+              </h3>
+              <p className="text-foreground leading-relaxed">
+                {language === 'ko' ? profile.stressResponseKo : profile.stressResponseEn}
+              </p>
+            </div>
+
+            <div className="bg-purple-50 dark:bg-purple-950/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-purple-700 dark:text-purple-400 mb-3 flex items-center gap-2">
+                <Target className="w-5 h-5" />
+                {language === 'ko' ? '성장 영역' : 'Growth Areas'}
+              </h3>
+              <p className="text-foreground leading-relaxed">
+                {language === 'ko' ? profile.developmentAreasKo : profile.developmentAreasEn}
+              </p>
             </div>
 
             <div className="bg-blue-50 dark:bg-blue-950/30 rounded-xl p-6">

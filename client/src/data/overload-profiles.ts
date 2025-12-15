@@ -9,6 +9,14 @@ export interface OverloadProfile {
   strengths: string[];
   cautions: string[];
   developmentTips: string;
+  relationshipStyleKo: string;
+  relationshipStyleEn: string;
+  workStyleKo: string;
+  workStyleEn: string;
+  stressResponseKo: string;
+  stressResponseEn: string;
+  developmentAreasKo: string;
+  developmentAreasEn: string;
 }
 
 export const overloadProfiles: Record<string, OverloadProfile> = {
@@ -36,7 +44,15 @@ export const overloadProfiles: Record<string, OverloadProfile> = {
       '타인의 감정에 지나치게 영향받기',
       '과도한 감정 표현으로 오해받을 수 있음'
     ],
-    developmentTips: `당신의 민감함은 선물입니다. 하지만 그것을 관리하는 법을 배워야 합니다. 감정이 높아질 때 잠시 멈추고 숨을 고르는 연습을 해보세요. 모든 감정에 즉각 반응할 필요는 없습니다. 당신의 감정을 표현하되, 그것이 타인을 압도하지 않도록 조절하는 능력을 키워보세요. 마음이 감당할 수 없을 때는 혼자만의 시간을 가지세요. 당신의 민감함을 수용하면서 동시에 경계를 설정할 때, 당신은 더 건강해질 수 있습니다.`
+    developmentTips: `당신의 민감함은 선물입니다. 하지만 그것을 관리하는 법을 배워야 합니다. 감정이 높아질 때 잠시 멈추고 숨을 고르는 연습을 해보세요. 모든 감정에 즉각 반응할 필요는 없습니다. 당신의 감정을 표현하되, 그것이 타인을 압도하지 않도록 조절하는 능력을 키워보세요. 마음이 감당할 수 없을 때는 혼자만의 시간을 가지세요. 당신의 민감함을 수용하면서 동시에 경계를 설정할 때, 당신은 더 건강해질 수 있습니다.`,
+    relationshipStyleKo: '당신은 관계에서 깊은 감정적 연결을 추구합니다. 상대의 미세한 표정 변화도 놓치지 않고, 상대방의 감정에 민감하게 반응합니다. 사랑하는 사람과 감정을 나누는 것이 당신에게 매우 중요하며, 진정성 있는 대화를 갈망합니다. 하지만 작은 갈등에도 마음이 쉽게 상할 수 있어, 관계에서 안전함을 느끼는 것이 중요합니다.',
+    relationshipStyleEn: 'You seek deep emotional connections in relationships. You catch subtle changes in expressions and respond sensitively to your partner\'s emotions. Sharing feelings with loved ones is crucial to you, and you crave authentic conversations. However, small conflicts can easily hurt you, so feeling safe in relationships is important.',
+    workStyleKo: '당신은 창의적이고 직관적인 업무 스타일을 가지고 있습니다. 팀 분위기에 민감하여 긍정적인 환경에서 최고의 성과를 냅니다. 감정 노동이 많은 역할에서 빛나지만, 감정적 소모가 큰 환경에서는 빠르게 지칠 수 있습니다. 혼자 일할 시간과 협업하는 시간의 균형이 필요합니다.',
+    workStyleEn: 'You have a creative and intuitive work style. Sensitive to team atmosphere, you perform best in positive environments. You shine in roles requiring emotional labor but can quickly burn out in emotionally draining settings. You need balance between solo work time and collaboration.',
+    stressResponseKo: '스트레스 상황에서 당신의 감정은 빠르게 증폭됩니다. 작은 문제도 크게 느껴지고, 여러 스트레스가 겹치면 압도당하는 느낌을 받습니다. 감정적 표현이 강해지거나, 반대로 모든 것에서 물러서고 싶어질 수 있습니다. 스트레스를 느끼면 신뢰하는 사람과 대화하거나 자연 속에서 시간을 보내는 것이 도움이 됩니다.',
+    stressResponseEn: 'Under stress, your emotions amplify quickly. Small problems feel huge, and multiple stressors can overwhelm you. Emotional expression may intensify, or you might want to withdraw from everything. When stressed, talking to trusted people or spending time in nature helps.',
+    developmentAreasKo: '감정 조절 기술을 발전시키는 것이 당신의 성장 과제입니다. 감정을 느끼되 그것에 휘둘리지 않는 법을 배우세요. 마인드풀니스나 명상이 도움이 될 수 있습니다. 또한 모든 감정적 자극에 즉각 반응하지 않고, 잠시 멈추는 연습을 해보세요.',
+    developmentAreasEn: 'Developing emotional regulation skills is your growth area. Learn to feel emotions without being controlled by them. Mindfulness or meditation can help. Practice pausing instead of immediately reacting to every emotional stimulus.'
   },
   'absorber': {
     type: 'absorber',
@@ -62,7 +78,15 @@ export const overloadProfiles: Record<string, OverloadProfile> = {
       '감정적 침입에 취약',
       '과도한 책임감'
     ],
-    developmentTips: `당신의 공감 능력은 아름답지만, 당신 자신도 돌봐야 합니다. 타인의 감정을 받아들일 때 그것이 당신의 것이 아니라는 것을 기억하세요. 감정적 경계를 설정하는 것이 이기적이 아니라는 것을 배워보세요. 혼자만의 시간을 거리두기가 아니라 필요한 회복으로 생각하세요. 타인의 감정을 도와주되, 당신이 그들의 감정을 완전히 책임질 수 없다는 것을 인정하세요. 당신이 먼저 건강할 때 당신은 더 좋은 도움을 줄 수 있습니다.`
+    developmentTips: `당신의 공감 능력은 아름답지만, 당신 자신도 돌봐야 합니다. 타인의 감정을 받아들일 때 그것이 당신의 것이 아니라는 것을 기억하세요. 감정적 경계를 설정하는 것이 이기적이 아니라는 것을 배워보세요. 혼자만의 시간을 거리두기가 아니라 필요한 회복으로 생각하세요. 타인의 감정을 도와주되, 당신이 그들의 감정을 완전히 책임질 수 없다는 것을 인정하세요. 당신이 먼저 건강할 때 당신은 더 좋은 도움을 줄 수 있습니다.`,
+    relationshipStyleKo: '당신은 관계에서 깊이 있는 유대를 형성합니다. 상대방의 감정을 자연스럽게 흡수하여 그들의 기쁨과 슬픔을 함께 나눕니다. 당신은 진정한 공감자이며, 사람들은 당신 옆에서 이해받는다고 느낍니다. 하지만 상대의 감정에 너무 깊이 빠지면 자신을 잃을 수 있어, 건강한 경계가 필요합니다.',
+    relationshipStyleEn: 'You form deep bonds in relationships. You naturally absorb others\' emotions, sharing their joys and sorrows. You are a true empath, and people feel understood around you. However, you can lose yourself if you dive too deep into others\' emotions, so healthy boundaries are needed.',
+    workStyleKo: '당신은 팀의 정서적 온도를 읽고 조율하는 능력이 있습니다. 다른 사람들의 필요를 직감적으로 파악하고 지원합니다. 하지만 감정적으로 무거운 업무 환경에서는 빠르게 소진될 수 있습니다. 회복할 시간이 있는 업무 패턴과 감정적 경계를 설정하는 것이 중요합니다.',
+    workStyleEn: 'You can read and regulate the emotional temperature of a team. You intuitively sense others\' needs and provide support. However, you can quickly burn out in emotionally heavy work environments. Work patterns with recovery time and setting emotional boundaries are essential.',
+    stressResponseKo: '스트레스 상황에서 당신은 다른 사람들의 스트레스까지 함께 느낍니다. 감정적으로 고갈되면 모든 것에서 물러나고 싶어지고, 혼자만의 시간이 절실해집니다. 에너지가 바닥나면 평소보다 더 감정적이거나 반대로 무뎌질 수 있습니다. 규칙적인 혼자만의 회복 시간을 갖는 것이 필수입니다.',
+    stressResponseEn: 'Under stress, you feel others\' stress along with your own. When emotionally drained, you want to withdraw from everything and desperately need alone time. When energy is depleted, you may become more emotional or numb. Regular solitary recovery time is essential.',
+    developmentAreasKo: '감정적 경계를 설정하는 것이 당신의 성장 과제입니다. 타인의 감정에 공감하되, 그것이 당신의 것이 아니라는 것을 명확히 구분하세요. 도움을 주되 책임을 지지 마세요. 자기 돌봄의 시간을 우선순위에 두고, 그것이 이기적이 아니라 필수라는 것을 인식하세요.',
+    developmentAreasEn: 'Setting emotional boundaries is your growth area. Empathize with others\' emotions but clearly distinguish that they are not yours. Help but don\'t take responsibility. Prioritize self-care time and recognize it\'s not selfish but essential.'
   },
   'balanced': {
     type: 'balanced',
@@ -87,7 +111,15 @@ export const overloadProfiles: Record<string, OverloadProfile> = {
       '감정을 무시하는 것처럼 보일 수 있음',
       '문제 해결만 추구할 수 있음'
     ],
-    developmentTips: `당신의 균형감각은 소중합니다. 하지만 때로는 감정을 더 깊이 느껴보세요. 당신의 안정성이 감정적 무관심으로 변하지 않도록 주의하세요. 타인의 깊은 감정 경험을 이해하려고 노력해보세요. 당신의 균형을 유지하되, 그 과정에서 인간의 감정의 깊이도 인정하세요. 당신의 차분함은 강점이지만, 때로는 감정을 느끼는 용기도 필요합니다.`
+    developmentTips: `당신의 균형감각은 소중합니다. 하지만 때로는 감정을 더 깊이 느껴보세요. 당신의 안정성이 감정적 무관심으로 변하지 않도록 주의하세요. 타인의 깊은 감정 경험을 이해하려고 노력해보세요. 당신의 균형을 유지하되, 그 과정에서 인간의 감정의 깊이도 인정하세요. 당신의 차분함은 강점이지만, 때로는 감정을 느끼는 용기도 필요합니다.`,
+    relationshipStyleKo: '당신은 관계에서 안정적이고 신뢰할 수 있는 파트너입니다. 감정의 파도에 휩쓸리지 않아 상대에게 안정감을 줍니다. 갈등 상황에서도 차분하게 대응하며, 문제 해결을 지향합니다. 하지만 때로 상대가 당신에게서 더 깊은 감정적 반응을 원할 수 있으니, 의도적으로 감정을 표현하려는 노력이 필요할 수 있습니다.',
+    relationshipStyleEn: 'You are a stable and reliable partner in relationships. Not swept away by emotional waves, you provide stability. You respond calmly in conflicts and are solution-oriented. However, partners may sometimes want deeper emotional responses from you, so intentional emotional expression may be needed.',
+    workStyleKo: '당신은 업무에서 일관되고 안정적인 성과를 냅니다. 감정에 휘둘리지 않아 위기 상황에서도 냉철하게 판단합니다. 팀에서 중심을 잡아주는 역할을 할 수 있으며, 다양한 성격의 동료들과 잘 협력합니다. 감정 노동이 많은 역할보다 분석적이거나 체계적인 업무에서 더 빛날 수 있습니다.',
+    workStyleEn: 'You deliver consistent and stable performance at work. Not swayed by emotions, you judge clearly even in crises. You can be a stabilizing force in teams and collaborate well with diverse colleagues. You may shine more in analytical or systematic roles than emotionally demanding ones.',
+    stressResponseKo: '스트레스 상황에서 당신은 차분함을 유지합니다. 감정보다 문제 해결에 집중하며, 상황을 객관적으로 분석합니다. 하지만 스트레스가 축적되면 갑자기 터질 수 있으니, 작은 스트레스도 표현하고 해소하는 습관을 들이세요. 규칙적인 운동이나 취미 활동이 도움이 됩니다.',
+    stressResponseEn: 'Under stress, you maintain calmness. You focus on problem-solving rather than emotions and analyze situations objectively. However, accumulated stress can suddenly explode, so develop habits of expressing and releasing small stresses. Regular exercise or hobbies help.',
+    developmentAreasKo: '감정을 더 깊이 경험하고 표현하는 것이 당신의 성장 과제입니다. 당신의 균형은 강점이지만, 때로는 감정에 머무르는 것도 필요합니다. 감정적 상황에서 빠르게 해결하려 하기보다, 그 감정을 충분히 느껴보세요. 친밀한 관계에서 더 많은 감정 표현을 시도해보세요.',
+    developmentAreasEn: 'Experiencing and expressing emotions more deeply is your growth area. Your balance is a strength, but sometimes staying with emotions is needed. Rather than quickly resolving emotional situations, try fully feeling those emotions. Try more emotional expression in intimate relationships.'
   },
   'blocker': {
     type: 'blocker',
@@ -113,7 +145,15 @@ export const overloadProfiles: Record<string, OverloadProfile> = {
       '타인의 감정에 둔감할 수 있음',
       '감정적 공허감'
     ],
-    developmentTips: `당신의 강인함은 장점이지만, 당신의 감정도 소중합니다. 감정을 차단하기보다 그것을 인정하는 법을 배워보세요. 신뢰하는 사람들과 당신의 감정을 나누는 경험을 해보세요. 감정을 표현하는 것이 약함이 아니라는 것을 깨닫세요. 당신의 차단 메커니즘이 당신을 보호했을지 모르지만, 이제는 감정에 더 개방적이 될 때입니다. 당신이 감정을 느낄 때 당신은 더 완전해질 수 있습니다.`
+    developmentTips: `당신의 강인함은 장점이지만, 당신의 감정도 소중합니다. 감정을 차단하기보다 그것을 인정하는 법을 배워보세요. 신뢰하는 사람들과 당신의 감정을 나누는 경험을 해보세요. 감정을 표현하는 것이 약함이 아니라는 것을 깨닫세요. 당신의 차단 메커니즘이 당신을 보호했을지 모르지만, 이제는 감정에 더 개방적이 될 때입니다. 당신이 감정을 느낄 때 당신은 더 완전해질 수 있습니다.`,
+    relationshipStyleKo: '당신은 관계에서 독립적이고 자기 충족적입니다. 감정적으로 의존하기보다 각자의 공간을 중요시합니다. 갈등 상황에서 물러서는 경향이 있어, 상대가 거리감을 느낄 수 있습니다. 신뢰하는 사람에게조차 감정을 열기 어려울 수 있지만, 그 벽을 낮출 때 더 깊은 연결을 경험할 수 있습니다.',
+    relationshipStyleEn: 'You are independent and self-sufficient in relationships. Rather than emotional dependence, you value personal space. You tend to withdraw in conflicts, which may make partners feel distant. Opening up emotionally is hard even with trusted people, but lowering that wall can lead to deeper connections.',
+    workStyleKo: '당신은 업무에서 효율적이고 결과 지향적입니다. 감정에 휘둘리지 않아 위기 상황에서도 냉정하게 결정합니다. 개인 업무에서 높은 성과를 내지만, 팀 내 정서적 역할에는 어려움을 느낄 수 있습니다. 감정 노동이 적고 자율성이 높은 역할에서 가장 잘 맞습니다.',
+    workStyleEn: 'You are efficient and results-oriented at work. Not swayed by emotions, you make calm decisions even in crises. You excel in individual work but may struggle with emotional roles in teams. You fit best in roles with low emotional labor and high autonomy.',
+    stressResponseKo: '스트레스 상황에서 당신은 감정을 차단하고 행동에 집중합니다. 이것이 단기적으로는 효과적이지만, 억압된 감정이 축적될 수 있습니다. 스트레스가 쌓이면 갑자기 폭발하거나, 완전히 무뎌질 수 있습니다. 작은 감정들도 인식하고 표현하는 연습이 필요합니다.',
+    stressResponseEn: 'Under stress, you block emotions and focus on action. This works short-term but suppressed emotions can accumulate. Accumulated stress may suddenly explode or lead to complete numbness. Practice recognizing and expressing even small emotions.',
+    developmentAreasKo: '감정을 인정하고 표현하는 것이 당신의 성장 과제입니다. 감정을 차단하는 것이 보호 메커니즘이었을 수 있지만, 이제는 그것을 조금씩 열어도 됩니다. 신뢰하는 사람에게 작은 감정부터 나누어보세요. 감정을 표현하는 것이 약함이 아니라 용기라는 것을 배워가세요.',
+    developmentAreasEn: 'Acknowledging and expressing emotions is your growth area. Blocking emotions may have been a protective mechanism, but now you can gradually open up. Start sharing small emotions with trusted people. Learn that expressing emotions is not weakness but courage.'
   }
 };
 

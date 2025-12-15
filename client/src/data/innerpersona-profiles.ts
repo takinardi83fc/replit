@@ -9,6 +9,14 @@ export interface InnerPersonaProfile {
   strengths: string[];
   cautions: string[];
   developmentTips: string;
+  relationshipStyleKo: string;
+  relationshipStyleEn: string;
+  workStyleKo: string;
+  workStyleEn: string;
+  stressResponseKo: string;
+  stressResponseEn: string;
+  developmentAreasKo: string;
+  developmentAreasEn: string;
 }
 
 export const innerpersonaProfiles: Record<string, InnerPersonaProfile> = {
@@ -36,7 +44,15 @@ export const innerpersonaProfiles: Record<string, InnerPersonaProfile> = {
       '과도한 관찰로 피로해질 수 있음',
       '즉흥성을 잃을 수 있음'
     ],
-    developmentTips: `당신의 내면의 생각들을 때로는 바깥으로 내보내보세요. 당신의 관찰과 분석이 얼마나 정교한지 사람들에게 공유할 때, 더 깊은 연결이 만들어집니다. 지나친 계산에서 벗어나 때로는 감정적으로 반응하는 것도 좋습니다. 당신의 내면의 전략가는 훌륭하지만, 그것만으로 모든 것이 해결되지는 않습니다. 신뢰하는 사람들과 당신의 내면 세계를 더 많이 나누세요.`
+    developmentTips: `당신의 내면의 생각들을 때로는 바깥으로 내보내보세요. 당신의 관찰과 분석이 얼마나 정교한지 사람들에게 공유할 때, 더 깊은 연결이 만들어집니다. 지나친 계산에서 벗어나 때로는 감정적으로 반응하는 것도 좋습니다. 당신의 내면의 전략가는 훌륭하지만, 그것만으로 모든 것이 해결되지는 않습니다. 신뢰하는 사람들과 당신의 내면 세계를 더 많이 나누세요.`,
+    relationshipStyleKo: '관계에서 관찰자 역할을 선호합니다. 상대를 깊이 이해하지만 감정 표현이 적어 오해를 받을 수 있습니다.',
+    relationshipStyleEn: 'Prefers the observer role in relationships. Understands others deeply but may be misunderstood due to limited emotional expression.',
+    workStyleKo: '전략적이고 체계적인 업무 스타일입니다. 문제를 빠르게 분석하지만 팀원들과의 소통에서 거리감이 느껴질 수 있습니다.',
+    workStyleEn: 'Strategic and systematic work style. Quickly analyzes problems but may seem distant in team communication.',
+    stressResponseKo: '스트레스 상황에서 더욱 분석적이 됩니다. 감정을 무시하지 말고 느끼는 것도 중요합니다.',
+    stressResponseEn: 'Becomes more analytical under stress. It\'s important not to ignore emotions and to feel them.',
+    developmentAreasKo: '내면의 생각을 더 많이 공유해보세요. 분석과 감정의 균형을 찾으면 더 깊은 연결이 가능합니다.',
+    developmentAreasEn: 'Share your inner thoughts more. Finding balance between analysis and emotion enables deeper connections.'
   },
   'guardian': {
     persona: 'guardian',
@@ -62,7 +78,15 @@ export const innerpersonaProfiles: Record<string, InnerPersonaProfile> = {
       '말로 표현하지 않아 오해받을 수 있음',
       '감정 표현의 부족'
     ],
-    developmentTips: `당신의 배려와 헌신은 아름답습니다. 하지만 당신 자신도 돌봐야 한다는 것을 잊지 마세요. 당신이 힘들 때도 있으니, 그때는 도움을 청하는 것이 좋습니다. 당신의 감정도 표현해보세요. 상대방은 당신의 배려뿐 아니라 당신의 진정한 모습도 알고 싶어할 것입니다. 보호자로서의 역할도 중요하지만, 당신은 또한 보호받을 수 있다는 것을 기억하세요.`
+    developmentTips: `당신의 배려와 헌신은 아름답습니다. 하지만 당신 자신도 돌봐야 한다는 것을 잊지 마세요. 당신이 힘들 때도 있으니, 그때는 도움을 청하는 것이 좋습니다. 당신의 감정도 표현해보세요. 상대방은 당신의 배려뿐 아니라 당신의 진정한 모습도 알고 싶어할 것입니다. 보호자로서의 역할도 중요하지만, 당신은 또한 보호받을 수 있다는 것을 기억하세요.`,
+    relationshipStyleKo: '말없이 행동으로 상대를 지키고 돌봅니다. 깊은 신뢰를 형성하지만 자신의 감정을 표현하기 어려워합니다.',
+    relationshipStyleEn: 'Protects and cares for others through actions rather than words. Forms deep trust but finds it hard to express own emotions.',
+    workStyleKo: '팀원들을 조용히 지원하고 보호하는 역할을 합니다. 책임감이 강하지만 자신의 부담을 말하기 어려워합니다.',
+    workStyleEn: 'Quietly supports and protects team members. Strong sense of responsibility but finds it hard to share own burdens.',
+    stressResponseKo: '스트레스 상황에서도 다른 사람들을 먼저 챙깁니다. 자신의 스트레스를 인식하고 돌보는 것이 필요합니다.',
+    stressResponseEn: 'Takes care of others first even under stress. Needs to recognize and care for own stress.',
+    developmentAreasKo: '자신의 감정과 필요를 표현하는 연습이 필요합니다. 보호받을 자격도 있다는 것을 기억하세요.',
+    developmentAreasEn: 'Practice expressing your own emotions and needs. Remember you also deserve to be protected.'
   },
   'deep-feeler': {
     persona: 'deep-feeler',
@@ -88,7 +112,15 @@ export const innerpersonaProfiles: Record<string, InnerPersonaProfile> = {
       '객관적 판단이 어려울 수 있음',
       '감정적 피로 축적'
     ],
-    developmentTips: `당신의 감정의 깊이는 당신의 강점입니다. 하지만 때로는 감정에서 한 발 물러서는 연습도 필요합니다. 당신의 깊은 감정을 표현하되, 그것이 당신을 압도하지 않도록 주의하세요. 감정적 안정성을 위해 규칙적인 휴식과 명상을 시도해보세요. 당신의 감정성을 아름답게 받아들이면서도, 그것에만 의존하지 않는 균형을 찾는 것이 중요합니다.`
+    developmentTips: `당신의 감정의 깊이는 당신의 강점입니다. 하지만 때로는 감정에서 한 발 물러서는 연습도 필요합니다. 당신의 깊은 감정을 표현하되, 그것이 당신을 압도하지 않도록 주의하세요. 감정적 안정성을 위해 규칙적인 휴식과 명상을 시도해보세요. 당신의 감정성을 아름답게 받아들이면서도, 그것에만 의존하지 않는 균형을 찾는 것이 중요합니다.`,
+    relationshipStyleKo: '감정이 깊게 스며들어 진정한 연결을 추구합니다. 공감 능력이 뛰어나지만 상처받기 쉬울 수 있습니다.',
+    relationshipStyleEn: 'Seeks authentic connection with deeply absorbed emotions. High empathy but may be easily hurt.',
+    workStyleKo: '창의적이고 직관적인 업무 스타일입니다. 감정이 업무에 영향을 미칠 수 있어 균형 유지가 필요합니다.',
+    workStyleEn: 'Creative and intuitive work style. Emotions may affect work, requiring balance.',
+    stressResponseKo: '스트레스가 감정을 증폭시킬 수 있습니다. 감정에 압도되지 않도록 건강한 거리두기가 필요합니다.',
+    stressResponseEn: 'Stress may amplify emotions. Healthy distancing is needed to avoid being overwhelmed.',
+    developmentAreasKo: '감정과 객관성 사이의 균형을 찾으세요. 감정을 느끼되 그것에 지배받지 않는 연습이 필요합니다.',
+    developmentAreasEn: 'Find balance between emotion and objectivity. Practice feeling emotions without being controlled by them.'
   },
   'inner-flame': {
     persona: 'inner-flame',
@@ -114,7 +146,15 @@ export const innerpersonaProfiles: Record<string, InnerPersonaProfile> = {
       '과도한 에너지 소모',
       '감정적 반응으로 인한 갈등'
     ],
-    developmentTips: `당신의 내면 불꽃은 강력한 자산입니다. 하지만 그것을 항상 통제하고 이해하려고 노력해보세요. 순간의 열정도 중요하지만, 일관된 노력도 필요합니다. 당신의 직감을 믿되, 때로는 그것을 냉정하게 검토하는 것도 좋습니다. 당신의 에너지를 분산시키지 않고, 정말로 중요한 것에 집중하세요. 그럴 때 당신의 불꽃은 최고의 빛을 발할 것입니다.`
+    developmentTips: `당신의 내면 불꽃은 강력한 자산입니다. 하지만 그것을 항상 통제하고 이해하려고 노력해보세요. 순간의 열정도 중요하지만, 일관된 노력도 필요합니다. 당신의 직감을 믿되, 때로는 그것을 냉정하게 검토하는 것도 좋습니다. 당신의 에너지를 분산시키지 않고, 정말로 중요한 것에 집중하세요. 그럴 때 당신의 불꽃은 최고의 빛을 발할 것입니다.`,
+    relationshipStyleKo: '순간적으로 강렬한 에너지를 발휘하여 관계를 깊게 만듭니다. 일관성 유지가 관계 안정에 도움이 됩니다.',
+    relationshipStyleEn: 'Creates deep relationships with momentary intense energy. Consistency helps relationship stability.',
+    workStyleKo: '몰입할 때 뛰어난 결과를 만들어냅니다. 에너지의 기복을 관리하면 더 안정적인 성과를 낼 수 있습니다.',
+    workStyleEn: 'Creates excellent results when immersed. Managing energy fluctuations enables more stable performance.',
+    stressResponseKo: '스트레스가 내면의 불꽃을 더욱 타오르게 합니다. 에너지를 건강하게 방출하는 방법을 찾으세요.',
+    stressResponseEn: 'Stress makes the inner flame burn more. Find healthy ways to release energy.',
+    developmentAreasKo: '순간의 열정과 일관된 노력 사이의 균형을 찾으세요. 에너지를 분산시키지 않고 집중하는 것이 중요합니다.',
+    developmentAreasEn: 'Find balance between momentary passion and consistent effort. Focus without dispersing energy.'
   }
 };
 

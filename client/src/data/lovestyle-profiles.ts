@@ -9,6 +9,14 @@ export interface LoveStyleProfile {
   strengths: string[];
   cautions: string[];
   developmentTips: string;
+  relationshipStyleKo: string;
+  relationshipStyleEn: string;
+  workStyleKo: string;
+  workStyleEn: string;
+  stressResponseKo: string;
+  stressResponseEn: string;
+  developmentAreasKo: string;
+  developmentAreasEn: string;
 }
 
 export const lovestyleProfiles: Record<string, LoveStyleProfile> = {
@@ -36,7 +44,15 @@ export const lovestyleProfiles: Record<string, LoveStyleProfile> = {
       '자신을 희생하며 피로해질 수 있음',
       '상대의 자립을 방해할 수 있음'
     ],
-    developmentTips: `당신의 배려와 헌신은 아름답습니다. 하지만 때로는 당신 자신도 돌봐야 합니다. 상대가 당신의 필요도 챙기도록 요청하는 것을 배워보세요. 돌봄을 주는 것과 함께 받는 것도 관계의 중요한 부분입니다. 또한 상대의 자유와 선택을 존중하면서, 당신의 경계도 설정해보세요. 그럴 때 더욱 건강한 사랑이 만들어집니다.`
+    developmentTips: `당신의 배려와 헌신은 아름답습니다. 하지만 때로는 당신 자신도 돌봐야 합니다. 상대가 당신의 필요도 챙기도록 요청하는 것을 배워보세요. 돌봄을 주는 것과 함께 받는 것도 관계의 중요한 부분입니다. 또한 상대의 자유와 선택을 존중하면서, 당신의 경계도 설정해보세요. 그럴 때 더욱 건강한 사랑이 만들어집니다.`,
+    relationshipStyleKo: '상대의 작은 변화도 놓치지 않고 세심하게 챙기는 스타일입니다. 헌신적이고 신뢰할 수 있는 파트너이지만, 때로 자신의 감정을 뒤로 미룰 수 있어 균형이 필요합니다.',
+    relationshipStyleEn: 'A caring partner who notices and attends to small changes. Dedicated and reliable, but may sometimes put their own feelings aside, requiring balance.',
+    workStyleKo: '팀원들을 세심하게 살피고 지원하는 역할을 자연스럽게 맡습니다. 조직의 분위기를 부드럽게 만들지만, 자신의 업무 부담을 과소평가할 수 있습니다.',
+    workStyleEn: 'Naturally takes on roles that support and care for team members. Creates a warm atmosphere but may underestimate their own workload.',
+    stressResponseKo: '스트레스 상황에서도 상대를 먼저 챙기려 합니다. 자신의 스트레스를 무시하는 경향이 있어 정기적인 자기 돌봄이 필요합니다.',
+    stressResponseEn: 'Tends to care for others first even under stress. May ignore own stress, requiring regular self-care.',
+    developmentAreasKo: '자신의 필요와 감정을 표현하는 연습이 필요합니다. 돌봄을 받는 것도 관계의 중요한 부분임을 기억하세요.',
+    developmentAreasEn: 'Practice expressing your own needs and emotions. Remember that receiving care is also an important part of relationships.'
   },
   'passionate': {
     style: 'passionate',
@@ -62,7 +78,15 @@ export const lovestyleProfiles: Record<string, LoveStyleProfile> = {
       '상대의 독립성을 존중하기 어려울 수 있음',
       '관계의 깊이보다 감정의 강도를 추구할 수 있음'
     ],
-    developmentTips: `당신의 열정과 진정성은 큰 매력입니다. 하지만 그 강렬함 안에 안정성도 함께 담아보세요. 상대의 페이스를 존중하고, 감정의 기복 속에서도 일관성 있는 신뢰를 보여주세요. 감정으로만 움직이기보다, 때로는 지혜롭게 조절하는 연습을 해보세요. 그럴 때 당신의 열정은 더욱 아름답고 지속 가능해질 것입니다.`
+    developmentTips: `당신의 열정과 진정성은 큰 매력입니다. 하지만 그 강렬함 안에 안정성도 함께 담아보세요. 상대의 페이스를 존중하고, 감정의 기복 속에서도 일관성 있는 신뢰를 보여주세요. 감정으로만 움직이기보다, 때로는 지혜롭게 조절하는 연습을 해보세요. 그럴 때 당신의 열정은 더욱 아름답고 지속 가능해질 것입니다.`,
+    relationshipStyleKo: '사랑할 때 온 마음으로 직진하는 스타일입니다. 강렬하고 진정한 감정 표현이 매력적이지만, 상대를 압도하지 않도록 균형이 필요합니다.',
+    relationshipStyleEn: 'Goes all-in when in love. Intense and authentic emotional expression is attractive, but balance is needed to avoid overwhelming the partner.',
+    workStyleKo: '열정을 가진 프로젝트에는 강한 몰입을 보입니다. 하지만 흥미가 떨어지면 에너지가 급격히 감소할 수 있어 일관성 유지가 중요합니다.',
+    workStyleEn: 'Shows strong immersion in passionate projects. But energy may drop sharply when interest wanes, making consistency important.',
+    stressResponseKo: '스트레스 상황에서 감정이 증폭되어 표출될 수 있습니다. 감정을 다스리는 루틴을 만들면 도움이 됩니다.',
+    stressResponseEn: 'Emotions may be amplified and expressed under stress. Creating a routine to manage emotions helps.',
+    developmentAreasKo: '감정의 기복을 관찰하고 안정적으로 표현하는 연습이 필요합니다. 열정과 함께 일관성을 키워보세요.',
+    developmentAreasEn: 'Practice observing emotional fluctuations and expressing them stably. Cultivate consistency along with passion.'
   },
   'analytical': {
     style: 'analytical',
@@ -88,7 +112,15 @@ export const lovestyleProfiles: Record<string, LoveStyleProfile> = {
       '따뜻함과 선의가 부족해 보일 수 있음',
       '관계가 너무 합리적으로 느껴질 수 있음'
     ],
-    developmentTips: `당신의 이성과 신중함은 훌륭합니다. 하지만 때로는 감정을 그대로 느끼고 표현하는 것도 배워보세요. 사랑은 항상 논리적으로 설명될 수 없습니다. 상대의 감정을 이해하려는 노력도 중요하지만, 때로는 그냥 감정을 공유하는 경험도 필요합니다. 분석과 감정의 균형을 찾을 때, 당신의 연애는 더욱 풍요로워질 것입니다.`
+    developmentTips: `당신의 이성과 신중함은 훌륭합니다. 하지만 때로는 감정을 그대로 느끼고 표현하는 것도 배워보세요. 사랑은 항상 논리적으로 설명될 수 없습니다. 상대의 감정을 이해하려는 노력도 중요하지만, 때로는 그냥 감정을 공유하는 경험도 필요합니다. 분석과 감정의 균형을 찾을 때, 당신의 연애는 더욱 풍요로워질 것입니다.`,
+    relationshipStyleKo: '관계를 논리적으로 분석하고 장기적 안정성을 추구합니다. 신뢰할 수 있지만 때로 감정적 따뜻함이 부족해 보일 수 있습니다.',
+    relationshipStyleEn: 'Analyzes relationships logically and seeks long-term stability. Reliable but may sometimes appear lacking in emotional warmth.',
+    workStyleKo: '체계적이고 계획적인 업무 스타일입니다. 문제 해결에 뛰어나지만 팀원들의 감정적 필요를 간과할 수 있습니다.',
+    workStyleEn: 'Systematic and planned work style. Excellent at problem-solving but may overlook emotional needs of team members.',
+    stressResponseKo: '스트레스 상황에서 논리적 해결책을 먼저 찾습니다. 감정을 처리하지 않고 넘어가면 나중에 누적될 수 있습니다.',
+    stressResponseEn: 'Seeks logical solutions first under stress. Emotions may accumulate if not processed.',
+    developmentAreasKo: '감정을 느끼고 표현하는 연습이 필요합니다. 논리와 감정의 균형을 찾으면 더 풍요로운 관계가 됩니다.',
+    developmentAreasEn: 'Practice feeling and expressing emotions. Finding balance between logic and emotion enriches relationships.'
   },
   'independent': {
     style: 'independent',
@@ -114,7 +146,15 @@ export const lovestyleProfiles: Record<string, LoveStyleProfile> = {
       '과도한 독립으로 고립될 수 있음',
       '관계에 대한 헌신이 부족해 보일 수 있음'
     ],
-    developmentTips: `당신의 독립성과 균형감각은 소중합니다. 하지만 때로는 그 벽을 조금 내려놓고 상대와 가까워지는 경험을 해보세요. 개인의 자유도 중요하지만, 함께 무언가를 만들고 공유하는 경험도 깊은 사랑의 일부입니다. 당신의 안정성과 상대의 감정의 요구 사이의 균형을 찾을 때, 당신은 더욱 완성된 연인이 될 것입니다.`
+    developmentTips: `당신의 독립성과 균형감각은 소중합니다. 하지만 때로는 그 벽을 조금 내려놓고 상대와 가까워지는 경험을 해보세요. 개인의 자유도 중요하지만, 함께 무언가를 만들고 공유하는 경험도 깊은 사랑의 일부입니다. 당신의 안정성과 상대의 감정의 요구 사이의 균형을 찾을 때, 당신은 더욱 완성된 연인이 될 것입니다.`,
+    relationshipStyleKo: '건강한 거리감을 유지하며 독립적인 관계를 선호합니다. 상대의 자유도 존중하지만 때로 거리감이 느껴질 수 있습니다.',
+    relationshipStyleEn: 'Prefers independent relationships while maintaining healthy distance. Respects partner\'s freedom but may sometimes feel distant.',
+    workStyleKo: '독립적으로 업무를 수행하는 것을 선호합니다. 자율성이 보장되면 높은 성과를 내지만, 팀 협업에서 거리감을 느낄 수 있습니다.',
+    workStyleEn: 'Prefers working independently. Performs well with autonomy but may feel distant in team collaborations.',
+    stressResponseKo: '스트레스 상황에서 혼자만의 시간이 필요합니다. 고립되지 않도록 적절한 연결 유지가 중요합니다.',
+    stressResponseEn: 'Needs alone time under stress. Maintaining appropriate connections to avoid isolation is important.',
+    developmentAreasKo: '가까워지는 것에 대한 두려움을 탐색해보세요. 독립성을 유지하면서도 깊은 연결을 경험할 수 있습니다.',
+    developmentAreasEn: 'Explore fears about getting close. You can experience deep connections while maintaining independence.'
   }
 };
 
