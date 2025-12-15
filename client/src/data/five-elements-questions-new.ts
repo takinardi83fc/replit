@@ -237,6 +237,14 @@ export interface ElementScores {
   water: number;
 }
 
+export type ResultType = 'single' | 'partial_tie' | 'full_tie';
+
+export interface ElementResult {
+  type: ResultType;
+  dominantElements: FiveElementType[];
+  scores: ElementScores;
+}
+
 export function calculateElementScores(answers: Record<number, number>): ElementScores {
   const scores: ElementScores = { wood: 0, fire: 0, earth: 0, metal: 0, water: 0 };
   
@@ -248,14 +256,47 @@ export function calculateElementScores(answers: Record<number, number>): Element
   return scores;
 }
 
-export function getDominantElement(scores: ElementScores): FiveElementType {
+export function getElementResult(scores: ElementScores): ElementResult {
   const entries = Object.entries(scores) as [FiveElementType, number][];
   entries.sort((a, b) => b[1] - a[1]);
-  return entries[0][0];
+  
+  const maxScore = entries[0][1];
+  const allElementsEqual = entries.every(([, score]) => score === entries[0][1]);
+  const dominantElements = entries.filter(([, score]) => score === maxScore).map(([element]) => element);
+  
+  if (allElementsEqual) {
+    // 완전 동점: 모든 오행이 같은 점수
+    return {
+      type: 'full_tie',
+      dominantElements: (['wood', 'fire', 'earth', 'metal', 'water'] as FiveElementType[]),
+      scores
+    };
+  } else if (dominantElements.length > 1) {
+    // 부분 동점: 최고점 오행이 2개 이상
+    return {
+      type: 'partial_tie',
+      dominantElements,
+      scores
+    };
+  } else {
+    // 단일: 명확한 최고점 오행 1개
+    return {
+      type: 'single',
+      dominantElements,
+      scores
+    };
+  }
 }
 
-export function getFiveElementProfile(answers: Record<number, number>): FiveElementProfile & { scores: ElementScores } {
+export function getFiveElementProfile(answers: Record<number, number>): FiveElementProfile & { scores: ElementScores; resultType: ResultType; dominantElements: FiveElementType[] } {
   const scores = calculateElementScores(answers);
-  const dominant = getDominantElement(scores);
-  return { ...fiveElementProfiles[dominant], scores };
+  const result = getElementResult(scores);
+  const dominant = result.dominantElements[0];
+  
+  return {
+    ...fiveElementProfiles[dominant],
+    scores,
+    resultType: result.type,
+    dominantElements: result.dominantElements
+  };
 }
