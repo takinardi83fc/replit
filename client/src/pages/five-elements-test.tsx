@@ -11,18 +11,19 @@ export default function FiveElementsTestPage() {
   const [, setLocation] = useLocation();
   const { language } = useLanguage();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [totalScore, setTotalScore] = useState(0);
+  const [answers, setAnswers] = useState<Record<number, number>>({});
 
   const currentQuestion = fiveElementsQuestions[currentQuestionIndex];
   const progress = ((currentQuestionIndex + 1) / fiveElementsQuestions.length) * 100;
   const isLastQuestion = currentQuestionIndex === fiveElementsQuestions.length - 1;
 
   const handleScore = (points: number) => {
-    const newScore = totalScore + points;
-    setTotalScore(newScore);
+    const newAnswers = { ...answers, [currentQuestion.id]: points };
+    setAnswers(newAnswers);
 
     if (isLastQuestion) {
-      setLocation(`/five-elements-result?score=${newScore}`);
+      const answersParam = encodeURIComponent(JSON.stringify(newAnswers));
+      setLocation(`/five-elements-result?answers=${answersParam}`);
     } else {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
@@ -54,10 +55,10 @@ export default function FiveElementsTestPage() {
         <Card className="shadow-xl mb-6" style={{ borderRadius: '18px' }}>
           <CardContent className="p-8">
             <h1 className="text-3xl font-bold text-foreground mb-2 text-center" data-testid="text-page-title">
-              {language === 'ko' ? '음양오행 성향 테스트' : 'Five Elements Personality Test'}
+              {language === 'ko' ? '오행 체질 테스트' : 'Five Elements Personality Test'}
             </h1>
             <p className="text-center text-muted-foreground">
-              {language === 'ko' ? '나의 오행 에너지를 알아보고 성향을 체크해보세요' : 'Discover your elemental energy and personality traits'}
+              {language === 'ko' ? '목(木)·화(火)·토(土)·금(金)·수(水) 중 나의 오행 체질을 알아보세요' : 'Discover which of the five elements best represents your personality'}
             </p>
           </CardContent>
         </Card>
@@ -88,8 +89,10 @@ export default function FiveElementsTestPage() {
                 <Button
                   key={option.value}
                   onClick={() => handleScore(option.value)}
-                  className="w-full h-auto py-4 px-6 text-base hover-elevate"
-                  variant="outline"
+                  className={`w-full h-auto py-4 px-6 text-base hover-elevate ${
+                    answers[currentQuestion.id] === option.value ? 'bg-primary text-primary-foreground' : ''
+                  }`}
+                  variant={answers[currentQuestion.id] === option.value ? 'default' : 'outline'}
                   data-testid={`button-score-${option.value}`}
                 >
                   {option.label}
