@@ -7,6 +7,8 @@ import { CoupangBanner } from "@/components/coupang-banner";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import HomePage from "@/pages/home";
+import Fortune2026TestPage from "@/pages/fortune2026-test";
+import Fortune2026ResultPage from "@/pages/fortune2026-result";
 import MBTITestPage from "@/pages/mbti-test";
 import MBTIResultPage from "@/pages/mbti-result";
 import EnneagramTestPage from "@/pages/enneagram-test";
@@ -58,6 +60,8 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={HomePage} />
+      <Route path="/fortune2026-test" component={Fortune2026TestPage} />
+      <Route path="/fortune2026-result" component={Fortune2026ResultPage} />
       <Route path="/mbti-test" component={MBTITestPage} />
       <Route path="/mbti-result" component={MBTIResultPage} />
       <Route path="/enneagram-test" component={EnneagramTestPage} />

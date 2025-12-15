@@ -20,6 +20,10 @@ export const ko = {
     comingSoon: '준비중',
   },
   tests: {
+    fortune2026: {
+      title: '2026년 신년운세',
+      description: '올해의 재정·건강·사랑·직업 운을 가볍게 살펴보세요',
+    },
     mbti: {
       title: 'MBTI 테스트',
       description: '16가지 성격유형으로 나를 분석해보는 기본 심리테스트',
@@ -161,6 +165,10 @@ export const en = {
     comingSoon: 'Coming Soon',
   },
   tests: {
+    fortune2026: {
+      title: '2026 New Year Fortune',
+      description: 'Lightly explore your fortune for finances, health, love, and career',
+    },
     mbti: {
       title: 'MBTI Test',
       description: 'Analyze yourself with 16 personality types',
