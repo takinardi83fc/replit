@@ -39,6 +39,12 @@ export interface JobProfile {
   characteristicsEn: string[];
   strengthsKo: string[];
   strengthsEn: string[];
+  industryKo: string[];
+  industryEn: string[];
+  workEnvironmentKo: string[];
+  workEnvironmentEn: string[];
+  developmentAreasKo: string[];
+  developmentAreasEn: string[];
   adviceKo: string;
   adviceEn: string;
 }
@@ -70,6 +76,12 @@ export const jobProfiles: Record<JobType, JobProfile> = {
     ],
     strengthsKo: ['신뢰성', '정확성', '책임감', '꼼꼼함', '인내심'],
     strengthsEn: ['Reliability', 'Accuracy', 'Responsibility', 'Meticulousness', 'Patience'],
+    industryKo: ['공공기관', '금융', '보험', '회계', '행정', '교육'],
+    industryEn: ['Public Institution', 'Finance', 'Insurance', 'Accounting', 'Administration', 'Education'],
+    workEnvironmentKo: ['명확한 규칙과 절차가 있는 직장', '성과를 객관적으로 평가하는 환경', '계층적 구조가 명확한 조직', '안정적인 보수 시스템'],
+    workEnvironmentEn: ['Workplace with clear rules and procedures', 'Environment with objective performance evaluation', 'Organization with clear hierarchy', 'Stable compensation system'],
+    developmentAreasKo: ['새로운 기술과 도구 학습', '변화 관리 능력 개발', '창의적 문제 해결 방식 습득', '리더십 스킬 향상'],
+    developmentAreasEn: ['Learning new technologies and tools', 'Developing change management skills', 'Acquiring creative problem-solving methods', 'Improving leadership skills'],
     adviceKo: '안정성은 큰 강점이지만, 때로는 새로운 도전도 성장의 기회가 됩니다.',
     adviceEn: 'Stability is a great strength, but sometimes new challenges are opportunities for growth.'
   },
@@ -99,6 +111,12 @@ export const jobProfiles: Record<JobType, JobProfile> = {
     ],
     strengthsKo: ['분석력', '논리성', '객관성', '집중력', '문제해결'],
     strengthsEn: ['Analysis', 'Logic', 'Objectivity', 'Focus', 'Problem-solving'],
+    industryKo: ['IT/소프트웨어', '데이터 과학', '금융 분석', '리서치', '컨설팅', '경영 전략'],
+    industryEn: ['IT/Software', 'Data Science', 'Financial Analysis', 'Research', 'Consulting', 'Business Strategy'],
+    workEnvironmentKo: ['데이터 기반 의사결정이 중시되는 환경', '깊이 있는 분석이 가능한 업무', '충분한 시간을 들일 수 있는 작업', '합리적이고 논리적 커뮤니케이션'],
+    workEnvironmentEn: ['Environment where data-driven decisions are valued', 'Work that allows deep analysis', 'Tasks with sufficient time allocation', 'Rational and logical communication'],
+    developmentAreasKo: ['대인관계 및 커뮤니케이션 스킬', '감정 지능 개발', '빠른 의사결정 능력', '적응력과 유연성'],
+    developmentAreasEn: ['Interpersonal and communication skills', 'Emotional intelligence development', 'Quick decision-making ability', 'Adaptability and flexibility'],
     adviceKo: '분석도 중요하지만, 때로는 직관과 감정도 좋은 판단 기준이 됩니다.',
     adviceEn: 'Analysis is important, but sometimes intuition and emotions are also good judgment criteria.'
   },
@@ -128,6 +146,12 @@ export const jobProfiles: Record<JobType, JobProfile> = {
     ],
     strengthsKo: ['창의성', '독창성', '적응력', '표현력', '혁신'],
     strengthsEn: ['Creativity', 'Originality', 'Adaptability', 'Expression', 'Innovation'],
+    industryKo: ['광고/마케팅', '미디어/엔터테인먼트', '디자인', '출판/저널리즘', '예술', '브랜딩'],
+    industryEn: ['Advertising/Marketing', 'Media/Entertainment', 'Design', 'Publishing/Journalism', 'Arts', 'Branding'],
+    workEnvironmentKo: ['자유로운 표현이 장려되는 문화', '창의적 아이디어가 존중받는 환경', '변화와 도전이 있는 프로젝트', '수평적 조직 구조'],
+    workEnvironmentEn: ['Culture that encourages free expression', 'Environment where creative ideas are respected', 'Projects with change and challenges', 'Flat organizational structure'],
+    developmentAreasKo: ['실행력과 추진력', '마감 시간 관리', '현실적인 예산 고려', '팀 협력 능력'],
+    developmentAreasEn: ['Execution and drive', 'Deadline management', 'Realistic budget consideration', 'Team collaboration skills'],
     adviceKo: '창의성을 발휘하되, 실행력과 끈기도 함께 기르면 더 큰 성과를 낼 수 있습니다.',
     adviceEn: 'Express your creativity, but developing execution and persistence can lead to greater results.'
   },
@@ -157,6 +181,12 @@ export const jobProfiles: Record<JobType, JobProfile> = {
     ],
     strengthsKo: ['리더십', '사교성', '설득력', '영향력', '추진력'],
     strengthsEn: ['Leadership', 'Sociability', 'Persuasion', 'Influence', 'Drive'],
+    industryKo: ['영업', '경영/관리', '인사 개발', '고객 관계 관리', '이벤트 기획', '컨설팅'],
+    industryEn: ['Sales', 'Business/Management', 'Human Resources Development', 'Customer Relations', 'Event Planning', 'Consulting'],
+    workEnvironmentKo: ['많은 대인 관계가 필요한 업무', '팀 리더십을 발휘할 수 있는 역할', '변화와 다양성이 많은 환경', '결과와 성과를 인정받는 문화'],
+    workEnvironmentEn: ['Work requiring extensive interpersonal relationships', 'Roles where team leadership can be exercised', 'Environment with change and diversity', 'Culture that recognizes results and achievements'],
+    developmentAreasKo: ['깊이 있는 분석 능력', '세부 사항에 대한 주의력', '혼자 집중하는 능력', '감정 조절 및 공감 능력'],
+    developmentAreasEn: ['Deep analytical skills', 'Attention to details', 'Ability to focus alone', 'Emotional regulation and empathy'],
     adviceKo: '사람들과의 교류도 좋지만, 가끔은 혼자만의 시간도 필요합니다.',
     adviceEn: 'Interaction with people is great, but sometimes you need time alone.'
   }

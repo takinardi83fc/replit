@@ -43,6 +43,12 @@ export interface EnneagramProfile {
   strengthsEn: string[];
   weaknessesKo: string[];
   weaknessesEn: string[];
+  relationshipStyleKo: string;
+  relationshipStyleEn: string;
+  workStyleKo: string;
+  workStyleEn: string;
+  stressResponseKo: string;
+  stressResponseEn: string;
   adviceKo: string;
   adviceEn: string;
 }
@@ -76,6 +82,12 @@ export const enneagramProfiles: Record<EnneagramGroupType, EnneagramProfile> = {
     strengthsEn: ['Peacekeeping', 'Reliability', 'Responsibility', 'Patience', 'Cooperation'],
     weaknessesKo: ['자기 주장 부족', '우유부단함', '변화 두려움'],
     weaknessesEn: ['Lack of self-assertion', 'Indecisiveness', 'Fear of change'],
+    relationshipStyleKo: '깊이 있고 오래 지속되는 관계를 선호합니다. 신뢰할 수 있는 사람들과의 안정적인 유대를 중시하며, 타인의 기대에 맞추려고 노력합니다.',
+    relationshipStyleEn: 'You prefer deep and long-lasting relationships. You value stable bonds with reliable people and try to meet others\' expectations.',
+    workStyleKo: '일관되고 예측 가능한 업무 환경에서 최고의 능력을 발휘합니다. 팀 내에서 신뢰감 있는 동료로 역할하며, 조직의 안정성을 중시합니다.',
+    workStyleEn: 'You perform best in consistent and predictable work environments. You serve as a reliable colleague in teams and value organizational stability.',
+    stressResponseKo: '스트레스 받을 때는 자신의 의견을 더욱 표현하지 않으려는 경향이 있습니다. 불안감을 느낄 때 더욱 신중해지고, 결정을 미루는 경향이 있을 수 있습니다.',
+    stressResponseEn: 'Under stress, you tend to withdraw your opinions further. When anxious, you become more cautious and may delay decisions.',
     adviceKo: '때로는 자신의 의견을 명확히 표현하는 것도 관계에 도움이 됩니다.',
     adviceEn: 'Sometimes clearly expressing your opinion also helps relationships.'
   },
@@ -107,6 +119,12 @@ export const enneagramProfiles: Record<EnneagramGroupType, EnneagramProfile> = {
     strengthsEn: ['Drive', 'Leadership', 'Goal consciousness', 'Confidence', 'Efficiency'],
     weaknessesKo: ['과도한 경쟁심', '타인 감정 무시', '워커홀릭 경향'],
     weaknessesEn: ['Excessive competitiveness', 'Ignoring others\' feelings', 'Workaholic tendency'],
+    relationshipStyleKo: '성공과 성장을 함께할 수 있는 파트너를 찾습니다. 효율적이고 실질적인 관계를 선호하며, 상대의 성취도를 존경합니다.',
+    relationshipStyleEn: 'You seek partners who can succeed and grow with you. You prefer efficient and practical relationships, respecting your partner\'s achievements.',
+    workStyleKo: '높은 목표를 설정하고 이를 달성하기 위해 열정적으로 일합니다. 결과를 중시하며, 리더십 역할에서 최고의 능력을 보입니다.',
+    workStyleEn: 'You set high goals and work passionately to achieve them. You prioritize results and perform best in leadership roles.',
+    stressResponseKo: '스트레스 받을 때는 더욱 일에만 몰두하는 경향이 있습니다. 실패를 인정하기 어려워하며, 다른 사람의 감정을 간과할 수 있습니다.',
+    stressResponseEn: 'Under stress, you tend to focus more on work. You find it difficult to accept failure and may overlook others\' emotions.',
     adviceKo: '성공도 중요하지만, 과정에서 만나는 사람들과의 관계도 소중히 여기세요.',
     adviceEn: 'Success is important, but also cherish relationships with people you meet along the way.'
   },
@@ -138,6 +156,12 @@ export const enneagramProfiles: Record<EnneagramGroupType, EnneagramProfile> = {
     strengthsEn: ['Empathy', 'Creativity', 'Intuition', 'Sensitivity', 'Depth'],
     weaknessesKo: ['감정 기복', '우울 경향', '과도한 자기몰입'],
     weaknessesEn: ['Emotional fluctuations', 'Depressive tendency', 'Excessive self-absorption'],
+    relationshipStyleKo: '깊이 있고 의미 있는 관계를 추구합니다. 상대의 감정과 내면을 이해하려 노력하며, 감정적 친밀감을 매우 중요하게 여깁니다.',
+    relationshipStyleEn: 'You seek deep and meaningful relationships. You make efforts to understand your partner\'s emotions and inner world, valuing emotional intimacy greatly.',
+    workStyleKo: '창의력과 공감 능력을 활용하는 업무에서 뛰어납니다. 자기 표현이 가능한 환경을 원하며, 의미 있는 일을 추구합니다.',
+    workStyleEn: 'You excel in work that utilizes creativity and empathy. You want an environment where you can express yourself and pursue meaningful work.',
+    stressResponseKo: '스트레스 받을 때는 감정의 기복이 심해질 수 있습니다. 과도하게 자신의 내면 세계에 빠져들 수 있으며, 현실과의 단절을 느낄 수 있습니다.',
+    stressResponseEn: 'Under stress, your emotions may fluctuate significantly. You may become excessively absorbed in your inner world and feel disconnected from reality.',
     adviceKo: '내면 탐구도 좋지만, 현실 세계와의 균형도 중요합니다.',
     adviceEn: 'Inner exploration is good, but balance with the real world is also important.'
   },
@@ -169,6 +193,12 @@ export const enneagramProfiles: Record<EnneagramGroupType, EnneagramProfile> = {
     strengthsEn: ['Adaptability', 'Optimism', 'Creativity', 'Action', 'Passion'],
     weaknessesKo: ['산만함', '지속력 부족', '책임 회피'],
     weaknessesEn: ['Distractibility', 'Lack of persistence', 'Responsibility avoidance'],
+    relationshipStyleKo: '자유롭고 역동적인 관계를 선호합니다. 함께 새로운 경험을 나누는 것을 즐기며, 지루함을 피하고 변화와 흥미를 추구합니다.',
+    relationshipStyleEn: 'You prefer free and dynamic relationships. You enjoy sharing new experiences with your partner, avoiding boredom and pursuing change and excitement.',
+    workStyleKo: '변화와 다양성이 많은 업무 환경에서 활력을 느낍니다. 새로운 프로젝트와 도전을 좋아하며, 빠른 속도로 여러 과제를 처리할 수 있습니다.',
+    workStyleEn: 'You feel energized in work environments with change and diversity. You enjoy new projects and challenges, capable of handling multiple tasks quickly.',
+    stressResponseKo: '스트레스 받을 때는 더욱 많은 활동과 자극을 찾으려는 경향이 있습니다. 고통스러운 감정에서 벗어나려 다른 것들로 주의를 돌릴 수 있습니다.',
+    stressResponseEn: 'Under stress, you tend to seek more activities and stimulation. You may distract yourself from painful emotions by focusing on other things.',
     adviceKo: '새로움도 좋지만, 한 가지에 깊이 집중하는 경험도 가치 있습니다.',
     adviceEn: 'Novelty is good, but the experience of deeply focusing on one thing is also valuable.'
   }

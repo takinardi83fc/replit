@@ -79,6 +79,20 @@ export default function JobResultPage() {
               </div>
             </div>
 
+            {/* 추천 산업 */}
+            <div>
+              <h3 className="text-xl font-bold text-foreground mb-4">
+                {language === 'ko' ? '추천 산업' : 'Recommended Industries'}
+              </h3>
+              <div className="grid md:grid-cols-2 gap-3">
+                {(language === 'ko' ? profile.industryKo : profile.industryEn).map((industry, idx) => (
+                  <div key={idx} className="bg-secondary/50 rounded-lg p-3 border border-border">
+                    <p className="text-foreground text-sm">{industry}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             {/* 특징 */}
             <div>
               <h3 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
@@ -105,6 +119,35 @@ export default function JobResultPage() {
                 {(language === 'ko' ? profile.strengthsKo : profile.strengthsEn).map((str, idx) => (
                   <Badge key={idx} variant="outline" className="bg-green-100 dark:bg-green-900/50 border-green-300">
                     {str}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+
+            {/* 최적 근무 환경 */}
+            <div className="border border-border rounded-xl p-6">
+              <h3 className="text-lg font-bold text-foreground mb-4">
+                {language === 'ko' ? '최적 근무 환경' : 'Ideal Work Environment'}
+              </h3>
+              <ul className="space-y-2">
+                {(language === 'ko' ? profile.workEnvironmentKo : profile.workEnvironmentEn).map((env, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-foreground">
+                    <span className="text-primary mt-1">✓</span>
+                    <span>{env}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* 개발 영역 */}
+            <div className="bg-amber-50 dark:bg-amber-950/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-amber-700 dark:text-amber-400 mb-4">
+                {language === 'ko' ? '개발 영역' : 'Areas for Development'}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {(language === 'ko' ? profile.developmentAreasKo : profile.developmentAreasEn).map((area, idx) => (
+                  <Badge key={idx} variant="outline" className="bg-amber-100 dark:bg-amber-900/50 border-amber-300">
+                    {area}
                   </Badge>
                 ))}
               </div>

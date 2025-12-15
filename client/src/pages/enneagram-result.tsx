@@ -125,6 +125,36 @@ export default function EnneagramResultPage() {
               </div>
             </div>
 
+            {/* 관계 스타일 */}
+            <div className="border border-border rounded-xl p-6">
+              <h3 className="text-lg font-bold text-foreground mb-3">
+                {language === 'ko' ? '관계 스타일' : 'Relationship Style'}
+              </h3>
+              <p className="text-foreground leading-relaxed">
+                {language === 'ko' ? profile.relationshipStyleKo : profile.relationshipStyleEn}
+              </p>
+            </div>
+
+            {/* 업무 스타일 */}
+            <div className="border border-border rounded-xl p-6">
+              <h3 className="text-lg font-bold text-foreground mb-3">
+                {language === 'ko' ? '업무 스타일' : 'Work Style'}
+              </h3>
+              <p className="text-foreground leading-relaxed">
+                {language === 'ko' ? profile.workStyleKo : profile.workStyleEn}
+              </p>
+            </div>
+
+            {/* 스트레스 대응 */}
+            <div className="bg-red-50 dark:bg-red-950/30 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-red-700 dark:text-red-400 mb-3">
+                {language === 'ko' ? '스트레스 대응' : 'Stress Response'}
+              </h3>
+              <p className="text-foreground leading-relaxed">
+                {language === 'ko' ? profile.stressResponseKo : profile.stressResponseEn}
+              </p>
+            </div>
+
             {/* 조언 */}
             <div className="bg-blue-50 dark:bg-blue-950/30 rounded-xl p-6">
               <h3 className="text-lg font-bold text-blue-700 dark:text-blue-400 mb-3 flex items-center gap-2">
