@@ -10,52 +10,52 @@ export interface AstrologyQuestion {
 export const astrologyQuestions: AstrologyQuestion[] = [
   {
     id: 1,
-    text: "새로운 일을 시작할 때 당신의 태도는 어떤가요?",
+    text: "당신의 태어난 달은 언제인가요? (별자리의 기본 원소를 확인합니다)",
     options: [
-      { text: "열정적으로 바로 뛰어든다", element: "fire" },
-      { text: "철저히 계획하고 준비한다", element: "earth" },
-      { text: "여러 정보를 수집하고 분석한다", element: "air" },
-      { text: "내 직관과 느낌을 따른다", element: "water" }
+      { text: "3, 7, 11월 (양, 사자, 사수자리 - 열정의 시기)", element: "fire" },
+      { text: "4, 8, 12월 (황소, 처녀, 염소자리 - 결실의 시기)", element: "earth" },
+      { text: "5, 9, 1월 (쌍둥이, 천칭, 물병자리 - 소통의 시기)", element: "air" },
+      { text: "6, 10, 2월 (게, 전갈, 물고기자리 - 감성의 시기)", element: "water" }
     ]
   },
   {
     id: 2,
-    text: "당신이 가장 선호하는 대화 주제는 무엇인가요?",
+    text: "당신의 삶에서 가장 중요하게 작용하는 '내면의 행성' 에너지는 무엇인가요?",
     options: [
-      { text: "꿈과 도전, 미래의 가능성", element: "fire" },
-      { text: "실제적인 경험과 노하우", element: "earth" },
-      { text: "새로운 아이디어와 사회 현상", element: "air" },
-      { text: "사람들의 감정과 깊은 내면 이야기", element: "water" }
+      { text: "태양과 화성: 목표를 향해 전진하는 강력한 추진력", element: "fire" },
+      { text: "토성과 금성: 안정적인 기반 위에서 누리는 평화와 물질적 풍요", element: "earth" },
+      { text: "수성과 천왕성: 새로운 지식을 습득하고 사람들과 연결되는 지적 즐거움", element: "air" },
+      { text: "달과 해왕성: 타인의 마음을 읽고 깊은 정서적 교감을 나누는 공감력", element: "water" }
     ]
   },
   {
     id: 3,
-    text: "스트레스를 받을 때 당신은 주로 어떻게 반응하나요?",
+    text: "당신의 '하우스(House)' 에너지가 주로 머무는 영역은 어디인가요?",
     options: [
-      { text: "운동이나 활동으로 에너지를 발산한다", element: "fire" },
-      { text: "조용히 정리 정돈을 하거나 맛있는 것을 먹는다", element: "earth" },
-      { text: "친구와 대화하거나 책을 읽으며 생각을 정리한다", element: "air" },
-      { text: "혼자만의 시간을 가지며 감정을 추스른다", element: "water" }
+      { text: "제1, 5, 9하우스: 자기표현, 창의성, 넓은 세계로의 확장", element: "fire" },
+      { text: "제2, 6, 10하우스: 가치 창출, 일상적 관리, 사회적 지위와 성취", element: "earth" },
+      { text: "제3, 7, 11하우스: 커뮤니케이션, 파트너십, 공동체와의 소통", element: "air" },
+      { text: "제4, 8, 12하우스: 내면의 평화, 깊은 유대, 무의식과 영적 탐구", element: "water" }
     ]
   },
   {
     id: 4,
-    text: "당신이 친구를 선택할 때 가장 중요하게 생각하는 것은?",
+    text: "행성들이 만나는 '각도(Aspect)' 중 당신에게 가장 익숙한 조화의 방식은?",
     options: [
-      { text: "함께 즐겁게 도전할 수 있는 열정", element: "fire" },
-      { text: "변치 않는 신뢰와 성실함", element: "earth" },
-      { text: "대화가 잘 통하고 말이 잘 통하는 것", element: "air" },
-      { text: "깊은 감정적 공감과 따뜻함", element: "water" }
+      { text: "컨junction(합): 두 에너지가 합쳐져 폭발적인 시너지를 내는 것", element: "fire" },
+      { text: "Trine(삼분위): 물 흐르듯 자연스럽게 재능이 발휘되는 안정감", element: "earth" },
+      { text: "Sextile(육분위): 기회를 포착하여 지적으로 연결하고 소통하는 능력", element: "air" },
+      { text: "Square(사분위) 혹은 Opposition(대립): 갈등을 통해 깊은 성찰과 정서적 변화를 이끄는 힘", element: "water" }
     ]
   },
   {
     id: 5,
-    text: "문제에 직면했을 때 당신의 해결 방식은?",
+    text: "당신이 세상에 기여하는 '천부적인 재능'의 형태는 무엇인가요?",
     options: [
-      { text: "정면 돌파하여 빠르게 해결한다", element: "fire" },
-      { text: "현실적인 대안을 찾아 차근차근 해결한다", element: "earth" },
-      { text: "논리적으로 분석하여 최선의 방법을 찾는다", element: "air" },
-      { text: "주변의 감정을 살피며 유연하게 대처한다", element: "water" }
+      { text: "개척자: 무에서 유를 창조하고 사람들에게 희망을 주는 실행력", element: "fire" },
+      { text: "수호자: 가치 있는 것을 보존하고 실질적인 성과를 만들어내는 성실함", element: "earth" },
+      { text: "메신저: 복잡한 세상을 연결하고 지혜를 전파하는 소통의 재능", element: "air" },
+      { text: "치유자: 보이지 않는 아픔을 어루만지고 영혼의 깊이를 더하는 공감력", element: "water" }
     ]
   }
 ];

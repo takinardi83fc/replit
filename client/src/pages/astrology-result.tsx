@@ -3,7 +3,7 @@ import { useLocation } from 'wouter';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { astrologyProfiles, AstrologyProfile } from '@/data/astrology-profiles';
-import { Home, RotateCcw, Heart, Briefcase, AlertTriangle, Target, Lightbulb, Zap } from 'lucide-react';
+import { Home, RotateCcw, Heart, Briefcase, AlertTriangle, Target, Lightbulb, Zap, Star } from 'lucide-react';
 
 export default function AstrologyResult() {
   const [, setLocation] = useLocation();
@@ -87,6 +87,14 @@ export default function AstrologyResult() {
               성장 영역
             </h2>
             <p className="leading-relaxed">{profile.developmentAreasKo}</p>
+          </section>
+
+          <section className="bg-yellow-50/50 dark:bg-yellow-950/20 rounded-3xl p-6 shadow-sm border border-yellow-100">
+            <h2 className="text-lg font-bold flex items-center gap-2 mb-4 text-yellow-700 dark:text-yellow-300">
+              <Star className="w-5 h-5" />
+              천부적 재능
+            </h2>
+            <p className="leading-relaxed font-medium">{profile.talentKo}</p>
           </section>
         </div>
 

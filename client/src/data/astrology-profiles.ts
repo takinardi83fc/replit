@@ -14,6 +14,8 @@ export interface AstrologyProfile {
   stressResponseEn: string;
   developmentAreasKo: string;
   developmentAreasEn: string;
+  talentKo: string;
+  talentEn: string;
 }
 
 export const astrologyProfiles: Record<string, AstrologyProfile> = {
@@ -32,7 +34,9 @@ export const astrologyProfiles: Record<string, AstrologyProfile> = {
     stressResponseKo: '스트레스를 받으면 화를 내거나 폭발할 수 있지만, 금방 풀리는 편입니다. 신체 활동이 도움이 됩니다.',
     stressResponseEn: 'May get angry or explode under stress, but cools down quickly. Physical activity helps.',
     developmentAreasKo: '세밀한 계획을 세우는 법과 타인의 의견을 경청하는 인내심을 기르는 것이 좋습니다.',
-    developmentAreasEn: 'Beneficial to learn detailed planning and develop patience to listen to others.'
+    developmentAreasEn: 'Beneficial to learn detailed planning and develop patience to listen to others.',
+    talentKo: '당신의 천부적인 재능은 "직관적 실행력과 영감"입니다. 아무도 시도하지 않은 길을 먼저 개척하는 용기가 있으며, 주변 사람들에게 열정을 전파하는 강력한 에너지를 가지고 있습니다. 창업, 기획, 리더십 발휘 현장에서 빛을 발합니다.',
+    talentEn: 'Your natural talent is "Intuitive Execution and Inspiration." You have the courage to pioneer paths no one has tried and possess powerful energy that spreads passion to those around you. You shine in startups, planning, and leadership roles.'
   },
   'earth': {
     type: 'earth',
@@ -49,7 +53,9 @@ export const astrologyProfiles: Record<string, AstrologyProfile> = {
     stressResponseKo: '스트레스를 받으면 과묵해지거나 물질적인 것에 집착할 수 있습니다. 자연 속에서의 휴식이 도움이 됩니다.',
     stressResponseEn: 'May become silent or obsess over material things under stress. Rest in nature helps.',
     developmentAreasKo: '때로는 유연한 태도를 갖고 감정적인 교류에 더 마음을 여는 것이 좋습니다.',
-    developmentAreasEn: 'Beneficial to have a flexible attitude and open up more to emotional exchange.'
+    developmentAreasEn: 'Beneficial to have a flexible attitude and open up more to emotional exchange.',
+    talentKo: '당신의 천부적인 재능은 "실용적 구축과 안정"입니다. 혼란스러운 상황에서도 질서를 세우고 가시적인 성과를 만들어내는 능력이 탁월합니다. 꼼꼼한 관리, 금융, 엔지니어링, 현실적인 문제 해결 분야에서 최고의 성과를 냅니다.',
+    talentEn: 'Your natural talent is "Practical Construction and Stability." You excel at establishing order and creating visible results even in chaotic situations. You deliver best performance in meticulous management, finance, engineering, and practical problem-solving.'
   },
   'air': {
     type: 'air',
@@ -66,7 +72,9 @@ export const astrologyProfiles: Record<string, AstrologyProfile> = {
     stressResponseKo: '스트레스를 받으면 생각이 너무 많아져 불안해질 수 있습니다. 명상이나 일기 쓰기가 도움이 됩니다.',
     stressResponseEn: 'May become anxious due to overthinking under stress. Meditation or journaling helps.',
     developmentAreasKo: '생각을 실제 행동으로 옮기는 실천력과 감정을 깊게 느끼는 연습이 필요합니다.',
-    developmentAreasEn: 'Needs practice in taking action and feeling emotions deeply.'
+    developmentAreasEn: 'Needs practice in taking action and feeling emotions deeply.',
+    talentKo: '당신의 천부적인 재능은 "지적 연결과 소통"입니다. 복잡한 정보를 쉽게 풀어내고 사람과 사람 사이를 잇는 능력이 탁월합니다. 홍보, 교육, 저술, 분석가로서 세상의 정보를 구조화하고 전달하는 데 강점이 있습니다.',
+    talentEn: 'Your natural talent is "Intellectual Connection and Communication." You excel at simplifying complex information and connecting people. You have strengths in structuring and conveying world information as a PR specialist, educator, writer, or analyst.'
   },
   'water': {
     type: 'water',
@@ -83,7 +91,9 @@ export const astrologyProfiles: Record<string, AstrologyProfile> = {
     stressResponseKo: '스트레스를 받으면 감정적으로 압도되거나 숨어버릴 수 있습니다. 물 근처에서의 휴식이 도움이 됩니다.',
     stressResponseEn: 'May be emotionally overwhelmed or withdraw under stress. Rest near water helps.',
     developmentAreasKo: '자신의 감정을 객관화하는 연습과 거절하는 용기를 기르는 것이 중요합니다.',
-    developmentAreasEn: 'Important to practice objectifying emotions and develop the courage to say no.'
+    developmentAreasEn: 'Important to practice objectifying emotions and develop the courage to say no.',
+    talentKo: '당신의 천부적인 재능은 "정서적 치유와 통찰"입니다. 타인의 말 뒤에 숨겨진 진심을 읽어내는 능력이 탁월하며, 예술적 상상력을 현실에 녹여내는 데 강점이 있습니다. 상담, 예술, 심리 분석 분야에서 독보적인 능력을 발휘할 수 있습니다.',
+    talentEn: 'Your natural talent is "Emotional Healing and Insight." You excel at reading the truth behind words and have a strength in blending artistic imagination with reality. You can demonstrate unique abilities in counseling, art, and psychological analysis.'
   }
 };
 
