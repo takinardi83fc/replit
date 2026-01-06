@@ -129,8 +129,8 @@ export const ko = {
       description: '집중·산만·충동 성향을 가볍게 점검해보세요',
     },
     astrology: {
-      title: '점성술 원소 테스트',
-      description: '나의 영혼을 구성하는 4대 원소(불, 흙, 공기, 물)는 무엇일까요?',
+      title: '나의 별자리원소 테스트',
+      description: '나의 영혼을 구성하는 4대 원소(불, 흙, 공기, 물)와 천부적 재능은 무엇일까요?',
     },
     borderlineStyle: {
       title: '경계성 지능성향 체크',
@@ -278,8 +278,8 @@ export const en = {
       description: 'Lightly assess your focus, attention, and impulsivity traits',
     },
     astrology: {
-      title: 'Astrology Element Test',
-      description: 'What are the four elements (Fire, Earth, Air, Water) that make up your soul?',
+      title: 'My Astrology Element Test',
+      description: 'What are the four elements (Fire, Earth, Air, Water) and natural talents that make up your soul?',
     },
     borderlineStyle: {
       title: 'Borderline Intelligence Style Check',
