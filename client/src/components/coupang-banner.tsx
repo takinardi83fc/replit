@@ -23,13 +23,13 @@ export function CoupangBanner() {
           left: '0',
           right: '0',
           height: '110px',
-          backgroundColor: 'rgba(255, 255, 255, 0.98)',
+          backgroundColor: 'rgba(255, 255, 255, 1)',
           borderTop: '1px solid #e0e0e0',
-          zIndex: 9999,
-          overflow: 'hidden',
+          zIndex: 99999,
+          overflow: 'visible',
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '0 -2px 10px rgba(0,0,0,0.05)',
+          boxShadow: '0 -2px 10px rgba(0,0,0,0.1)',
           pointerEvents: 'none',
         }}
         data-testid="coupang-banner-mobile"
@@ -41,6 +41,7 @@ export function CoupangBanner() {
           alignItems: 'center',
           padding: '8px 8px 0 8px',
           pointerEvents: 'auto',
+          minHeight: '80px',
         }}>
           <iframe 
             src="https://ads-partners.coupang.com/widgets.html?id=930335&template=carousel&trackingCode=AF0734094&subId=&width=320&height=80&tsource=" 
@@ -48,7 +49,13 @@ export function CoupangBanner() {
             height="80" 
             frameBorder="0" 
             scrolling="no"
-            style={{ border: 'none', pointerEvents: 'auto', display: 'block' }}
+            style={{ 
+              border: 'none', 
+              pointerEvents: 'auto', 
+              display: 'block',
+              visibility: 'visible',
+              opacity: 1
+            }}
           />
         </div>
         <p style={{
