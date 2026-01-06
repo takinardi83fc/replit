@@ -41,12 +41,12 @@ export function CoupangBanner() {
           padding: '8px 8px 0 8px',
         }}>
           <iframe 
-            src="https://ads-partners.coupang.com/widgets.html?id=930335&template=carousel&trackingCode=AF0734094&subId=&width=100%&height=80&tsource=" 
-            width="100%" 
+            src="https://ads-partners.coupang.com/widgets.html?id=930335&template=carousel&trackingCode=AF0734094&subId=&width=320&height=80&tsource=" 
+            width="320" 
             height="80" 
             frameBorder="0" 
             scrolling="no"
-            style={{ border: 'none', pointerEvents: 'auto' }}
+            style={{ border: 'none', pointerEvents: 'auto', display: 'block' }}
           />
         </div>
         <p style={{
