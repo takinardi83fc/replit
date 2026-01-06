@@ -30,6 +30,7 @@ export function CoupangBanner() {
           display: 'flex',
           flexDirection: 'column',
           boxShadow: '0 -2px 10px rgba(0,0,0,0.05)',
+          pointerEvents: 'none',
         }}
         data-testid="coupang-banner-mobile"
       >
@@ -39,6 +40,7 @@ export function CoupangBanner() {
           justifyContent: 'center',
           alignItems: 'center',
           padding: '8px 8px 0 8px',
+          pointerEvents: 'auto',
         }}>
           <iframe 
             src="https://ads-partners.coupang.com/widgets.html?id=930335&template=carousel&trackingCode=AF0734094&subId=&width=320&height=80&tsource=" 
@@ -56,6 +58,7 @@ export function CoupangBanner() {
           padding: '4px 8px',
           lineHeight: 1.2,
           wordBreak: 'keep-all',
+          pointerEvents: 'none',
         }}>
           이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
         </p>
