@@ -10,12 +10,12 @@ export interface AstrologyQuestion {
 export const astrologyQuestions: AstrologyQuestion[] = [
   {
     id: 1,
-    text: "당신의 태어난 달은 언제인가요? 별자리의 기초 에너지를 확인합니다.",
+    text: "당신의 태어난 날짜는 언제인가요? (정확한 태양 별자리를 확인합니다)",
     options: [
-      { text: "3, 7, 11월 (양, 사자, 사수자리 - 불의 열정)", element: "fire" },
-      { text: "4, 8, 12월 (황소, 처녀, 염소자리 - 흙의 결실)", element: "earth" },
-      { text: "5, 9, 1월 (쌍둥이, 천칭, 물병자리 - 공기의 소통)", element: "air" },
-      { text: "6, 10, 2월 (게, 전갈, 물고기자리 - 물의 감성)", element: "water" }
+      { text: "3/21~4/19 (양), 7/23~8/22 (사자), 11/22~12/21 (사수)", element: "fire" },
+      { text: "4/20~5/20 (황소), 8/23~9/22 (처녀), 12/22~1/19 (염소)", element: "earth" },
+      { text: "5/21~6/20 (쌍둥이), 9/23~10/22 (천칭), 1/20~2/18 (물병)", element: "air" },
+      { text: "6/21~7/22 (게), 10/23~11/21 (전갈), 2/19~3/20 (물고기)", element: "water" }
     ]
   },
   {
