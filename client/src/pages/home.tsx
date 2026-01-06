@@ -14,6 +14,7 @@ export default function HomePage() {
   
   const tests = [
     { emoji: '🎆', iconBgColor: '#FEF08A', key: 'fortune2026', href: '/fortune2026-test', isComingSoon: false },
+    { emoji: '🔮', iconBgColor: '#E9D5FF', key: 'astrology', href: '/astrology-test', isComingSoon: false },
     { emoji: '🧠', iconBgColor: '#E9D5FF', key: 'mbti', href: '/mbti-test', isComingSoon: false },
     { emoji: '☯️', iconBgColor: '#DBEAFE', key: 'fiveElements', href: '/five-elements-test', isComingSoon: false },
     { emoji: '🌙', iconBgColor: '#FCE7F3', key: 'saju', href: '/saju-test', isComingSoon: false },

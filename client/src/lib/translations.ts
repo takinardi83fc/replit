@@ -128,6 +128,10 @@ export const ko = {
       title: 'ADHD 성향 체크',
       description: '집중·산만·충동 성향을 가볍게 점검해보세요',
     },
+    astrology: {
+      title: '점성술 원소 테스트',
+      description: '나의 영혼을 구성하는 4대 원소(불, 흙, 공기, 물)는 무엇일까요?',
+    },
     borderlineStyle: {
       title: '경계성 지능성향 체크',
       description: '나는 어떤 방식으로 생각하고 배우는 사람인지 가볍게 확인해보세요',
@@ -272,6 +276,10 @@ export const en = {
     adhd: {
       title: 'ADHD Trait Check',
       description: 'Lightly assess your focus, attention, and impulsivity traits',
+    },
+    astrology: {
+      title: 'Astrology Element Test',
+      description: 'What are the four elements (Fire, Earth, Air, Water) that make up your soul?',
     },
     borderlineStyle: {
       title: 'Borderline Intelligence Style Check',
