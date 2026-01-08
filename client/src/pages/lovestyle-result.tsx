@@ -1,6 +1,7 @@
 import { useLocation } from 'wouter';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import CopyLinkButton from '@/components/CopyLinkButton';
 import { getLoveStyleProfile } from '@/data/lovestyle-profiles';
 import { Home, RotateCcw, Heart, AlertTriangle, Lightbulb, Target, Flame, Briefcase } from 'lucide-react';
 
@@ -180,6 +181,7 @@ export default function LoveStyleResultPage() {
         </Card>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <CopyLinkButton />
           <Button
             onClick={handleRetakeTest}
             size="lg"

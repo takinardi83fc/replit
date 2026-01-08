@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { getSociopathyProfile } from '@/data/sociopathy-questions-new';
 import { Home, RotateCcw, Star, AlertTriangle, Lightbulb, Heart, Briefcase, Target } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import CopyLinkButton from '@/components/CopyLinkButton';
 
 export default function SociopathyResultPage() {
   const [, setLocation] = useLocation();
@@ -161,6 +162,7 @@ export default function SociopathyResultPage() {
 
         {/* 액션 버튼 */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <CopyLinkButton />
           <Button onClick={handleRetakeTest} variant="outline" className="flex items-center gap-2" data-testid="button-retake">
             <RotateCcw className="w-4 h-4" />
             {language === 'ko' ? '다시 하기' : 'Retake Test'}

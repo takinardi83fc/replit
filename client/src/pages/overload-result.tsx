@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { getOverloadProfile } from '@/data/overload-profiles';
 import { Home, RotateCcw, Heart, AlertTriangle, Lightbulb, Target, Zap, Briefcase } from 'lucide-react';
 import { SpectrumBar } from '@/components/SpectrumBar';
+import CopyLinkButton from '@/components/CopyLinkButton';
 
 function SectionTitle({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string }>, children: React.ReactNode }) {
   return (
@@ -178,6 +179,7 @@ export default function OverloadResultPage() {
         </Card>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <CopyLinkButton />
           <Button
             onClick={handleRetakeTest}
             size="lg"

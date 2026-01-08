@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { getBIFProfile } from '@/data/bif-profiles';
 import { Home, RotateCcw, AlertTriangle, Lightbulb, CheckCircle, BookOpen, Target, Users } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import CopyLinkButton from '@/components/CopyLinkButton';
 
 export default function BorderlineStyleResultPage() {
   const [, setLocation] = useLocation();
@@ -164,6 +165,7 @@ export default function BorderlineStyleResultPage() {
         </Card>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <CopyLinkButton />
           <Button onClick={handleRetakeTest} variant="outline" className="flex items-center gap-2" data-testid="button-retake">
             <RotateCcw className="w-4 h-4" />
             {language === 'ko' ? '다시 하기' : 'Retake Test'}

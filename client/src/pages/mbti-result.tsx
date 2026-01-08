@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { getMbtiProfile } from '@/data/mbtiProfiles';
 import { Home, RotateCcw, Heart, Briefcase, Users, Star, AlertTriangle, Sparkles, Brain, Lightbulb, Zap } from 'lucide-react';
+import CopyLinkButton from '@/components/CopyLinkButton';
 
 export default function MBTIResultPage() {
   const [, setLocation] = useLocation();
@@ -248,6 +249,7 @@ export default function MBTIResultPage() {
         </Card>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <CopyLinkButton />
           <Button
             onClick={handleRetakeTest}
             size="lg"

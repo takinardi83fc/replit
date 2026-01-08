@@ -12,6 +12,7 @@ import {
   type ZodiacData,
   type ElementData
 } from '@/data/saju-data';
+import CopyLinkButton from '@/components/CopyLinkButton';
 
 export default function SajuResultPage() {
   const [, setLocation] = useLocation();
@@ -285,6 +286,7 @@ export default function SajuResultPage() {
         </Card>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <CopyLinkButton />
           <Button
             onClick={handleRetakeTest}
             size="lg"

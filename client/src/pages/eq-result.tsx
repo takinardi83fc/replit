@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { getEQProfile } from '@/data/eq-questions-new';
 import { Home, RotateCcw, Star, Lightbulb, CheckCircle, Heart, Briefcase, AlertTriangle, Target } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import CopyLinkButton from '@/components/CopyLinkButton';
 
 export default function EQResultPage() {
   const [, setLocation] = useLocation();
@@ -146,6 +147,7 @@ export default function EQResultPage() {
         </Card>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <CopyLinkButton />
           <Button onClick={handleRetakeTest} variant="outline" className="flex items-center gap-2" data-testid="button-retake">
             <RotateCcw className="w-4 h-4" />
             {language === 'ko' ? '다시 하기' : 'Retake Test'}

@@ -4,6 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { astrologyProfiles, AstrologyProfile } from '@/data/astrology-profiles';
 import { Home, RotateCcw, Heart, Briefcase, AlertTriangle, Target, Lightbulb, Zap, Star } from 'lucide-react';
+import CopyLinkButton from '@/components/CopyLinkButton';
 
 export default function AstrologyResult() {
   const [, setLocation] = useLocation();
@@ -99,6 +100,7 @@ export default function AstrologyResult() {
         </div>
 
         <div className="mt-12 flex flex-col gap-4">
+          <CopyLinkButton />
           <Button 
             className="w-full h-14 text-lg font-bold rounded-2xl"
             onClick={() => setLocation('/')}

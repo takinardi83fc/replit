@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { getADHDProfile } from '@/data/adhd-profiles';
 import { Home, RotateCcw, AlertTriangle, Lightbulb, Zap, Heart, Target, Briefcase, CheckCircle } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import CopyLinkButton from '@/components/CopyLinkButton';
 
 export default function ADHDResultPage() {
   const [, setLocation] = useLocation();
@@ -169,6 +170,7 @@ export default function ADHDResultPage() {
         </Card>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <CopyLinkButton />
           <Button onClick={handleRetakeTest} variant="outline" className="flex items-center gap-2" data-testid="button-retake">
             <RotateCcw className="w-4 h-4" />
             {language === 'ko' ? '다시 하기' : 'Retake Test'}

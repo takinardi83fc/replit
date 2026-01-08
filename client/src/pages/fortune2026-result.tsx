@@ -6,6 +6,7 @@ import { Home, RotateCcw, Star, TrendingUp, Heart, Briefcase, Lightbulb, Sparkle
 import { zodiacs } from '@/data/saju-data';
 import { getFortune2026 } from '@/data/fortune2026-data';
 import { useLanguage } from '@/contexts/LanguageContext';
+import CopyLinkButton from '@/components/CopyLinkButton';
 
 export default function Fortune2026ResultPage() {
   const [, setLocation] = useLocation();
@@ -296,6 +297,7 @@ export default function Fortune2026ResultPage() {
 
         {/* 액션 버튼 */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <CopyLinkButton />
           <Button onClick={handleRetakeTest} variant="outline" className="flex items-center gap-2" data-testid="button-retake">
             <RotateCcw className="w-4 h-4" />
             {language === 'ko' ? '다시 보기' : 'Retake'}
