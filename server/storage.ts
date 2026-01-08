@@ -1,4 +1,5 @@
 import { type User, type InsertUser } from "@shared/schema";
+import { type CompatibilityResult } from "@shared/saju-compatibility";
 import { randomUUID } from "crypto";
 import * as fs from "fs";
 import * as path from "path";
@@ -12,17 +13,45 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
   getViewCount(): Promise<number>;
   incrementViewCount(): Promise<number>;
+  saveCompatibilityResult(result: CompatibilityResult): Promise<CompatibilityResult>;
+  getCompatibilityResult(id: string): Promise<CompatibilityResult | undefined>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
   private viewCount: number;
   private viewCountFile: string;
+  private compatibilityResults: Map<string, CompatibilityResult>;
+  private compatibilityFile: string;
 
   constructor() {
     this.users = new Map();
     this.viewCountFile = path.join(process.cwd(), '.viewcount');
     this.viewCount = this.loadViewCount();
+    this.compatibilityResults = new Map();
+    this.compatibilityFile = path.join(process.cwd(), '.compatibility_results.json');
+    this.loadCompatibilityResults();
+  }
+
+  private loadCompatibilityResults(): void {
+    try {
+      if (fs.existsSync(this.compatibilityFile)) {
+        const data = fs.readFileSync(this.compatibilityFile, 'utf-8');
+        const results = JSON.parse(data) as CompatibilityResult[];
+        results.forEach(result => this.compatibilityResults.set(result.id, result));
+      }
+    } catch (error) {
+      console.warn('Failed to load compatibility results:', error);
+    }
+  }
+
+  private saveCompatibilityResultsToFile(): void {
+    try {
+      const results = Array.from(this.compatibilityResults.values());
+      fs.writeFileSync(this.compatibilityFile, JSON.stringify(results), 'utf-8');
+    } catch (error) {
+      console.warn('Failed to save compatibility results:', error);
+    }
   }
 
   private loadViewCount(): number {
@@ -71,6 +100,16 @@ export class MemStorage implements IStorage {
     this.viewCount += 1;
     this.saveViewCount(this.viewCount);
     return this.viewCount;
+  }
+
+  async saveCompatibilityResult(result: CompatibilityResult): Promise<CompatibilityResult> {
+    this.compatibilityResults.set(result.id, result);
+    this.saveCompatibilityResultsToFile();
+    return result;
+  }
+
+  async getCompatibilityResult(id: string): Promise<CompatibilityResult | undefined> {
+    return this.compatibilityResults.get(id);
   }
 }
 
