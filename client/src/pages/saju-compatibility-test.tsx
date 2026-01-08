@@ -81,6 +81,12 @@ export default function SajuCompatibilityTestPage() {
   const handleSubmit = () => {
     if (!validateForm()) return;
 
+    const parseHour = (hour: string): number | undefined => {
+      if (!hour || hour === 'unknown') return undefined;
+      const parsed = parseInt(hour);
+      return isNaN(parsed) ? undefined : parsed;
+    };
+
     const data = {
       personA: {
         name: personA.name.trim(),
@@ -88,7 +94,7 @@ export default function SajuCompatibilityTestPage() {
         birthYear: parseInt(personA.birthYear),
         birthMonth: parseInt(personA.birthMonth),
         birthDay: parseInt(personA.birthDay),
-        birthHour: personA.birthHour ? parseInt(personA.birthHour) : undefined,
+        birthHour: parseHour(personA.birthHour),
         calendarType: personA.calendarType,
       },
       personB: {
@@ -97,7 +103,7 @@ export default function SajuCompatibilityTestPage() {
         birthYear: parseInt(personB.birthYear),
         birthMonth: parseInt(personB.birthMonth),
         birthDay: parseInt(personB.birthDay),
-        birthHour: personB.birthHour ? parseInt(personB.birthHour) : undefined,
+        birthHour: parseHour(personB.birthHour),
         calendarType: personB.calendarType,
       },
     };
@@ -210,7 +216,7 @@ export default function SajuCompatibilityTestPage() {
               <SelectValue placeholder="모르면 비워두세요" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">모름</SelectItem>
+              <SelectItem value="unknown">모름</SelectItem>
               {hours.map((hour) => (
                 <SelectItem key={hour} value={hour}>{hour}시</SelectItem>
               ))}
