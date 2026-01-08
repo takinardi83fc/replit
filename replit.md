@@ -6,11 +6,14 @@ LET ME KNOW ME is a Korean-language self-discovery platform that provides a cent
 
 The platform is built as a single-page application with a card-based navigation system. Users browse available tests from the homepage and navigate to individual test experiences. Each test provides a multi-question assessment followed by personalized, detailed results.
 
-**Current Status (November 2024)**: Two fully functional tests are live:
-- MBTI test (16 questions, 16 personality types)
-- Enneagram test (10 questions, 9 personality types)
+**Current Status (January 2026)**: Multiple fully functional tests are live including MBTI, Enneagram, Five Elements, Fortune 2026, Dark Empath, Sociopathy, Psychopathy, True Colors, DISC, Introvert/Extrovert, EQ, Dopamine, Attachment, Love Style, Inner Persona, Shadow Persona, Overload, Competition, Compatibility, ADHD, Borderline Style, Astrology, and Saju Compatibility tests.
 
-Additional test placeholders (음양오행, 사주, 직업적합도) are displayed on the homepage for future implementation.
+**Saju Compatibility Test (사주 궁합)**: 
+- MVP implementation using Five Elements (오행) based compatibility scoring
+- Two-person input form with birth year/month/day/hour and calendar type selection
+- Backend API with rate limiting, validation, and file-based result persistence
+- Result page displays compatibility score (0-100), grade, element distribution charts, and relationship tips
+- Note: Phase 2 will add authentic 사주 features (lunar calendar conversion, 절기-based month branches, 천간/십성/대운)
 
 ## User Preferences
 
