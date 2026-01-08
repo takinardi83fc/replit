@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
 import { Heart, Copy, Check, Home, RefreshCw, Sparkles, AlertTriangle, MessageCircle, BarChart3, User, Zap, Users, ShieldCheck, Briefcase } from 'lucide-react';
+import { GiBigDiamondRing } from 'react-icons/gi';
 import type { CompatibilityResult, ElementDistribution } from '@shared/saju-compatibility';
 import CopyLinkButton from '@/components/CopyLinkButton';
 
@@ -291,6 +292,57 @@ export default function SajuCompatibilityResultPage() {
               <p className="mt-4 text-sm text-muted-foreground">
                 두 분은 특히 <span className="font-bold text-foreground">{result.bestRelationshipType}</span>로서 함께할 때 시너지가 더욱 잘 발휘되는 경향이 있습니다.
               </p>
+            </CardContent>
+          </Card>
+
+          <Card className="mb-6 border-pink-200 dark:border-pink-900/50 overflow-hidden">
+            <div className="bg-pink-50 dark:bg-pink-900/20 p-4 border-b border-pink-100 dark:border-pink-900/30">
+              <CardTitle className="flex items-center gap-2 text-pink-600">
+                <GiBigDiamondRing className="w-5 h-5" />
+                결혼 궁합 및 생활
+              </CardTitle>
+            </div>
+            <CardContent className="p-6 space-y-6">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium">결혼 안정도</span>
+                <span className="text-lg font-bold text-pink-500">{result.marriageCompatibility.score}점</span>
+              </div>
+              <Progress value={result.marriageCompatibility.score} className="h-3 bg-pink-100 dark:bg-pink-900/30" />
+              
+              <p className="text-sm leading-relaxed p-4 bg-pink-50/50 dark:bg-pink-900/10 rounded-lg border border-pink-100/50 dark:border-pink-900/20">
+                {result.marriageCompatibility.analysis}
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-3">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-green-600 flex items-center gap-1">
+                    <Sparkles className="w-3 h-3" />
+                    함께하면 좋은 점
+                  </h4>
+                  <ul className="space-y-2">
+                    {result.marriageCompatibility.pros.map((pro, i) => (
+                      <li key={i} className="text-xs flex items-start gap-2">
+                        <Check className="w-3 h-3 text-green-500 mt-0.5" />
+                        <span>{pro}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="space-y-3">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-orange-600 flex items-center gap-1">
+                    <AlertTriangle className="w-3 h-3" />
+                    주의해야 할 점
+                  </h4>
+                  <ul className="space-y-2">
+                    {result.marriageCompatibility.cons.map((con, i) => (
+                      <li key={i} className="text-xs flex items-start gap-2">
+                        <AlertTriangle className="w-3 h-3 text-orange-500 mt-0.5" />
+                        <span>{con}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </CardContent>
           </Card>
 

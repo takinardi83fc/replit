@@ -51,6 +51,12 @@ export interface CompatibilityResult {
     decision: string;
     recovery: string;
   };
+  marriageCompatibility: {
+    score: number;
+    analysis: string;
+    pros: string[];
+    cons: string[];
+  };
   bestRelationshipType: '연인' | '부부' | '동업' | '친구';
   elementDistributionA: ElementDistribution;
   elementDistributionB: ElementDistribution;
@@ -351,6 +357,31 @@ function generateSituationExamples(score: number, dominantA: Element, dominantB:
   };
 }
 
+function generateMarriageCompatibility(score: number, dominantA: Element, dominantB: Element): { score: number; analysis: string; pros: string[]; cons: string[] } {
+  const marriageScore = Math.min(100, Math.max(0, score + (isGenerating(dominantA, dominantB) ? 10 : dominantA === dominantB ? 5 : -5)));
+  
+  const analysis = marriageScore >= 85 
+    ? "두 분은 결혼을 통해 서로의 부족한 기운을 완벽히 보완하며 안정적인 가정을 꾸릴 가능성이 매우 큽니다. 시간이 흐를수록 신뢰가 깊어지는 천생연분의 인연입니다."
+    : marriageScore >= 70
+    ? "현실적인 문제들을 현명하게 조율해 나간다면 결혼 생활에서 큰 안정을 찾을 수 있는 조합입니다. 서로의 꿈을 응원하는 든든한 동반자가 될 경향이 있습니다."
+    : marriageScore >= 50
+    ? "생활 방식의 차이를 인정하고 충분한 대화를 통해 맞춰가는 과정이 필요합니다. 서로의 다름을 존중할 때 비로소 화목한 가정이 만들어질 가능성이 큽니다."
+    : "결혼 생활에서 가치관의 차이로 인해 인내심이 필요할 수 있는 구조입니다. 각자의 독립적인 영역을 존중하며 천천히 신뢰를 쌓아가는 노력이 중요해 보입니다.";
+
+  return {
+    score: marriageScore,
+    analysis,
+    pros: [
+      isGenerating(dominantA, dominantB) ? "서로의 기운을 북돋아주는 상생의 결합" : "서로 다른 관점으로 균형 있는 가정 운영",
+      marriageScore >= 70 ? "어려움이 닥쳐도 함께 이겨내는 결속력" : "현실적인 문제를 함께 해결해 나가는 의지"
+    ],
+    cons: [
+      isControlling(dominantA, dominantB) ? "주도권 다툼으로 인한 감정 소모 주의" : "사소한 생활 습관 차이로 인한 갈등 가능성",
+      marriageScore < 70 ? "가족 관계 등 외부 요인에 의한 스트레스 관리 필요" : "익숙함에서 오는 무관심 경계"
+    ]
+  };
+}
+
 export function calculateCompatibility(input: CompatibilityInput): Omit<CompatibilityResult, 'id' | 'createdAt'> {
   const distA = calculateElementDistribution(input.personA);
   const distB = calculateElementDistribution(input.personB);
@@ -394,6 +425,7 @@ export function calculateCompatibility(input: CompatibilityInput): Omit<Compatib
     scoreBreakdown,
     elementRelationAnalysis: generateElementRelationAnalysis(distA, distB),
     situationExamples: generateSituationExamples(score, dominantA, dominantB),
+    marriageCompatibility: generateMarriageCompatibility(score, dominantA, dominantB),
     bestRelationshipType,
     elementDistributionA: distA,
     elementDistributionB: distB,
