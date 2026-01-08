@@ -9,6 +9,7 @@ import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
 import { Heart, Copy, Check, Home, RefreshCw, Sparkles, AlertTriangle, MessageCircle, BarChart3, User } from 'lucide-react';
 import type { CompatibilityResult, ElementDistribution } from '@shared/saju-compatibility';
+import CopyLinkButton from '@/components/CopyLinkButton';
 
 const ELEMENT_COLORS: Record<string, string> = {
   '목': 'bg-green-500',
@@ -289,15 +290,7 @@ export default function SajuCompatibilityResultPage() {
           </Card>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button
-              variant="outline"
-              onClick={handleCopyLink}
-              className="gap-2"
-              data-testid="button-copy-link"
-            >
-              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-              {copied ? '복사됨!' : 'URL 복사'}
-            </Button>
+            <CopyLinkButton />
             
             <Link href="/saju-compatibility-test">
               <Button variant="outline" className="gap-2 w-full sm:w-auto" data-testid="button-retry">
