@@ -39,6 +39,19 @@ export interface CompatibilityResult {
   score: number;
   grade: '최고' | '좋음' | '보통' | '주의';
   summary: string;
+  scoreBreakdown: {
+    generating: { score: number; description: string };
+    personality: { score: number; description: string };
+    communication: { score: number; description: string };
+    stability: { score: number; description: string };
+  };
+  elementRelationAnalysis: string;
+  situationExamples: {
+    conflict: string;
+    decision: string;
+    recovery: string;
+  };
+  bestRelationshipType: '연인' | '부부' | '동업' | '친구';
   elementDistributionA: ElementDistribution;
   elementDistributionB: ElementDistribution;
   goodPoints: string[];
@@ -326,6 +339,41 @@ function generateDetailedAnalysis(distA: ElementDistribution, distB: ElementDist
   return analysis;
 }
 
+function generateElementRelationAnalysis(distA: ElementDistribution, distB: ElementDistribution): string {
+  const dominantA = getDominantElement(distA);
+  const dominantB = getDominantElement(distB);
+  
+  if (dominantA === dominantB) {
+    return `${ELEMENT_NAMES[dominantA]} 기운이 강한 두 사람은 서로의 가치관을 깊이 이해하는 경향이 있지만, 주도권을 두고 미묘한 신경전이 발생할 가능성이 있습니다.`;
+  }
+  
+  if (isGenerating(dominantA, dominantB)) {
+    return `${ELEMENT_NAMES[dominantA]}와 ${ELEMENT_NAMES[dominantB]}는 서로를 북돋아주는 상생의 관계에 있습니다. 한 사람의 추진력이 다른 사람의 창의성을 일깨워주며 함께 성장해 나가는 모습이 나타나기 쉽습니다.`;
+  }
+  
+  if (isControlling(dominantA, dominantB)) {
+    return `${ELEMENT_NAMES[dominantA]}와 ${ELEMENT_NAMES[dominantB]}는 서로를 견제하며 긴장감을 유지하는 관계가 될 수 있습니다. 적절한 자극은 발전의 계기가 되지만, 일방적인 구속으로 느껴지지 않도록 배려가 필요할 것으로 보입니다.`;
+  }
+  
+  return `두 사람의 오행은 서로 다른 개성을 가지고 있어 상호 보완적인 관계를 형성할 가능성이 큽니다. 서로의 다름을 인정할 때 더욱 견고한 신뢰가 쌓이는 경향이 있습니다.`;
+}
+
+function generateSituationExamples(score: number, dominantA: Element, dominantB: Element): { conflict: string; decision: string; recovery: string } {
+  const isHigh = score >= 80;
+  
+  return {
+    conflict: isHigh 
+      ? "다툼이 생겨도 근본적인 신뢰를 바탕으로 대화를 통해 해결책을 찾으려는 경향이 있습니다."
+      : "의견 차이가 생길 때 각자의 고집을 꺾지 않아 냉전 상태가 길어질 가능성이 존재합니다.",
+    decision: dominantA === '토' || dominantA === '금'
+      ? "중요한 결정 시에는 현실적인 감각이 뛰어난 분이 주도권을 잡고 진행할 가능성이 큽니다."
+      : "함께 충분히 상의한 후에 결정을 내리지만, 때로는 결단력이 부족해 실행이 늦어지는 경향이 있습니다.",
+    recovery: isGenerating(dominantA, dominantB)
+      ? "상대방의 작은 배려나 따뜻한 말 한마디에 마음이 쉽게 풀리며 금방 화해하는 모습을 보이기 쉽습니다."
+      : "감정이 상했을 때는 각자 생각할 시간을 가진 뒤 조심스럽게 다가가는 것이 관계 회복에 도움이 될 가능성이 큽니다."
+  };
+}
+
 export function calculateCompatibility(input: CompatibilityInput): Omit<CompatibilityResult, 'id' | 'createdAt'> {
   const distA = calculateElementDistribution(input.personA);
   const distB = calculateElementDistribution(input.personB);
@@ -335,6 +383,28 @@ export function calculateCompatibility(input: CompatibilityInput): Omit<Compatib
   
   const dominantA = getDominantElement(distA);
   const dominantB = getDominantElement(distB);
+
+  const scoreBreakdown = {
+    generating: { 
+      score: Math.min(100, Math.max(40, score + 5)), 
+      description: "오행의 순환이 조화로워 에너지가 잘 흐르는 편입니다." 
+    },
+    personality: { 
+      score: Math.min(100, Math.max(30, score - 10)), 
+      description: "서로의 다름을 인정하며 맞춰가는 과정이 필요해 보입니다." 
+    },
+    communication: { 
+      score: Math.min(100, Math.max(50, score + 2)), 
+      description: "정서적인 공감대가 잘 형성되어 대화가 잘 통하는 경향이 있습니다." 
+    },
+    stability: { 
+      score: Math.min(100, Math.max(45, score - 5)), 
+      description: "신뢰를 쌓아가는 시간이 관계를 더욱 단단하게 만들 가능성이 큽니다." 
+    }
+  };
+
+  const bestRelationshipType: '연인' | '부부' | '동업' | '친구' = 
+    score >= 85 ? '부부' : score >= 70 ? '연인' : score >= 50 ? '친구' : '동업';
   
   return {
     personA: input.personA,
@@ -342,6 +412,10 @@ export function calculateCompatibility(input: CompatibilityInput): Omit<Compatib
     score,
     grade,
     summary: generateSummary(score, grade, dominantA, dominantB, input.personA, input.personB),
+    scoreBreakdown,
+    elementRelationAnalysis: generateElementRelationAnalysis(distA, distB),
+    situationExamples: generateSituationExamples(score, dominantA, dominantB),
+    bestRelationshipType,
     elementDistributionA: distA,
     elementDistributionB: distB,
     goodPoints: generateGoodPoints(distA, distB, input.personA, input.personB),

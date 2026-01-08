@@ -7,9 +7,16 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
-import { Heart, Copy, Check, Home, RefreshCw, Sparkles, AlertTriangle, MessageCircle, BarChart3, User } from 'lucide-react';
+import { Heart, Copy, Check, Home, RefreshCw, Sparkles, AlertTriangle, MessageCircle, BarChart3, User, Zap, Users, ShieldCheck, Briefcase } from 'lucide-react';
 import type { CompatibilityResult, ElementDistribution } from '@shared/saju-compatibility';
 import CopyLinkButton from '@/components/CopyLinkButton';
+
+const RELATIONSHIP_ICONS = {
+  '연인': Heart,
+  '부부': ShieldCheck,
+  '동업': Briefcase,
+  '친구': Users
+};
 
 const ELEMENT_COLORS: Record<string, string> = {
   '목': 'bg-green-500',
@@ -195,13 +202,95 @@ export default function SajuCompatibilityResultPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BarChart3 className="w-5 h-5" />
-                오행 분포
+                궁합 세부 점수
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {[
+                { label: '오행 상생', key: 'generating' },
+                { label: '성향 충돌 관리', key: 'personality' },
+                { label: '감정 소통', key: 'communication' },
+                { label: '장기 관계 안정성', key: 'stability' }
+              ].map((item) => (
+                <div key={item.key} className="space-y-1">
+                  <div className="flex justify-between text-sm">
+                    <span className="font-medium">{item.label}</span>
+                    <span className="text-muted-foreground">{(result.scoreBreakdown as any)[item.key].score}점</span>
+                  </div>
+                  <Progress value={(result.scoreBreakdown as any)[item.key].score} className="h-2" />
+                  <p className="text-xs text-muted-foreground">{(result.scoreBreakdown as any)[item.key].description}</p>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Zap className="w-5 h-5 text-yellow-500" />
+                오행 상호작용
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <ElementBar distribution={result.elementDistributionA} name={result.personA.name} />
               <hr className="border-border" />
               <ElementBar distribution={result.elementDistributionB} name={result.personB.name} />
+              <div className="mt-6 p-4 bg-muted/50 rounded-lg text-sm leading-relaxed">
+                {result.elementRelationAnalysis}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Users className="w-5 h-5 text-blue-500" />
+                현실 상황별 모습
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="p-4 border rounded-lg">
+                <h4 className="font-bold text-sm mb-2 flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 text-orange-500" />
+                  다툼과 갈등 상황
+                </h4>
+                <p className="text-sm text-muted-foreground">{result.situationExamples.conflict}</p>
+              </div>
+              <div className="p-4 border rounded-lg">
+                <h4 className="font-bold text-sm mb-2 flex items-center gap-2">
+                  <Briefcase className="w-4 h-4 text-blue-500" />
+                  중요한 의사결정 시
+                </h4>
+                <p className="text-sm text-muted-foreground">{result.situationExamples.decision}</p>
+              </div>
+              <div className="p-4 border rounded-lg">
+                <h4 className="font-bold text-sm mb-2 flex items-center gap-2">
+                  <Heart className="w-4 h-4 text-pink-500" />
+                  감정 회복 방식
+                </h4>
+                <p className="text-sm text-muted-foreground">{result.situationExamples.recovery}</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-green-500" />
+                추천 관계 유형
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-center py-6">
+              <div className="inline-flex items-center gap-3 px-6 py-3 bg-primary/10 rounded-full border border-primary/20">
+                {(() => {
+                  const Icon = RELATIONSHIP_ICONS[result.bestRelationshipType] || Users;
+                  return <Icon className="w-6 h-6 text-primary" />;
+                })()}
+                <span className="text-xl font-bold text-primary">{result.bestRelationshipType} 관계</span>
+              </div>
+              <p className="mt-4 text-sm text-muted-foreground">
+                두 분은 특히 <span className="font-bold text-foreground">{result.bestRelationshipType}</span>로서 함께할 때 시너지가 더욱 잘 발휘되는 경향이 있습니다.
+              </p>
             </CardContent>
           </Card>
 
