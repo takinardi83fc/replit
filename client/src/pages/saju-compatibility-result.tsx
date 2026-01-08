@@ -83,6 +83,13 @@ export default function SajuCompatibilityResultPage() {
 
   const { data: result, isLoading, error } = useQuery<CompatibilityResult>({
     queryKey: ['/api/compatibility/saju', resultId],
+    queryFn: async () => {
+      const response = await fetch(`/api/compatibility/saju/${resultId}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch result');
+      }
+      return response.json();
+    },
     enabled: !!resultId,
   });
 

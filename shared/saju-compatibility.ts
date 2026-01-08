@@ -101,6 +101,11 @@ function getHourBranch(hour: number): string {
 export function calculateElementDistribution(person: PersonInput): ElementDistribution {
   const distribution: ElementDistribution = { 목: 0, 화: 0, 토: 0, 금: 0, 수: 0 };
   
+  // MVP Implementation Note:
+  // Currently treats all dates as solar calendar for simplicity.
+  // Phase 2 will add proper lunar-to-solar conversion using korean-lunar-calendar package
+  // and 절기-based month branch calculations for authentic 사주 analysis.
+  
   const yearPillar = getYearPillar(person.birthYear);
   distribution[STEM_ELEMENTS[yearPillar.stem]] += 2;
   distribution[BRANCH_ELEMENTS[yearPillar.branch]] += 2;

@@ -141,6 +141,10 @@ export const ko = {
       backHome: '홈으로',
       previousQuestion: '이전 질문',
     },
+    sajuCompatibility: {
+      title: '사주 궁합 테스트',
+      description: '두 사람의 사주 오행으로 궁합을 알아보세요',
+    },
   },
   footer: {
     disclaimer: '이 테스트는 자기 성향을 탐색하기 위한 엔터테인먼트용이며, 심리적 진단이 아닙니다',
@@ -289,6 +293,10 @@ export const en = {
       questionLabel: (current: number, total: number) => `Question ${current} / ${total}`,
       backHome: 'Back Home',
       previousQuestion: 'Previous Question',
+    },
+    sajuCompatibility: {
+      title: 'Saju Compatibility Test',
+      description: 'Discover compatibility through two people\'s Saju Five Elements',
     },
   },
   footer: {

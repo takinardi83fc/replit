@@ -55,6 +55,8 @@ import BorderlineStyleTestPage from "@/pages/borderline-style-test";
 import BorderlineStyleResultPage from "@/pages/borderline-style-result";
 import AstrologyTestPage from "@/pages/astrology-test";
 import AstrologyResultPage from "@/pages/astrology-result";
+import SajuCompatibilityTestPage from "@/pages/saju-compatibility-test";
+import SajuCompatibilityResultPage from "@/pages/saju-compatibility-result";
 import ComingSoonPage from "@/pages/coming-soon";
 import NotFound from "@/pages/not-found";
 
@@ -110,6 +112,8 @@ function Router() {
       <Route path="/borderline-style-result" component={BorderlineStyleResultPage} />
       <Route path="/astrology-test" component={AstrologyTestPage} />
       <Route path="/astrology-result" component={AstrologyResultPage} />
+      <Route path="/saju-compatibility-test" component={SajuCompatibilityTestPage} />
+      <Route path="/saju-compatibility-result" component={SajuCompatibilityResultPage} />
       <Route path="/coming-soon" component={ComingSoonPage} />
       <Route component={NotFound} />
     </Switch>
