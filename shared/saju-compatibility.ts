@@ -214,129 +214,106 @@ const ELEMENT_NAMES: Record<Element, string> = {
   '목': '나무(목)', '화': '불(화)', '토': '흙(토)', '금': '쇠(금)', '수': '물(수)'
 };
 
-const ELEMENT_TRAITS: Record<Element, { positive: string[]; challenge: string[] }> = {
+const ELEMENT_DESCRIPTIONS: Record<Element, { 
+  traits: string[]; 
+  strengths: string[]; 
+  weaknesses: string[]; 
+  advice: string[];
+}> = {
   '목': {
-    positive: ['성장과 발전을 함께 추구', '창의적인 아이디어 교류', '서로의 꿈을 응원'],
-    challenge: ['고집이 강해 충돌 가능', '변화에 대한 의견 차이', '독립성으로 인한 거리감']
+    traits: ['성장을 추구하고 미래 지향적인'],
+    strengths: ['새로운 도전을 즐기며 서로의 성장을 응원하는'],
+    weaknesses: ['자존심이 강해 주도권 다툼이 생길 수 있는'],
+    advice: ['상대방의 속도에 맞춰주는 배려가 필요한']
   },
   '화': {
-    positive: ['열정적인 관계', '활발한 소통', '서로에게 에너지를 줌'],
-    challenge: ['감정 기복이 클 수 있음', '성급한 결정', '냉정함이 부족할 수 있음']
+    traits: ['열정적이고 솔직한 표현을 즐기는'],
+    strengths: ['활발한 소통으로 관계에 활력을 불어넣는'],
+    weaknesses: ['감정의 기복이 커서 순간적인 충돌이 잦을 수 있는'],
+    advice: ['말을 내뱉기 전 한 번 더 생각하는 여유가 필요한']
   },
   '토': {
-    positive: ['안정적이고 신뢰있는 관계', '현실적인 계획 수립', '서로를 든든히 지지'],
-    challenge: ['변화를 두려워할 수 있음', '고정관념에 빠지기 쉬움', '모험심 부족']
+    traits: ['안정적이고 포용력이 넓은'],
+    strengths: ['현실적인 계획을 함께 세우며 신뢰를 쌓아가는'],
+    weaknesses: ['변화를 두려워하고 보수적인 태도로 답답함을 줄 수 있는'],
+    advice: ['가끔은 과감한 변화와 새로운 시도를 즐겨야 하는']
   },
   '금': {
-    positive: ['원칙과 약속을 중시', '명확한 의사소통', '서로의 가치관 존중'],
-    challenge: ['융통성 부족', '비판적일 수 있음', '감정 표현이 서툴 수 있음']
+    traits: ['원칙을 중시하고 결단력이 있는'],
+    strengths: ['명확한 가치관을 공유하며 서로의 선을 존중하는'],
+    weaknesses: ['지나치게 논리적이라 정서적 공감이 부족할 수 있는'],
+    advice: ['옳고 그름보다 감정을 먼저 보듬어주는 노력이 필요한']
   },
   '수': {
-    positive: ['지혜로운 조언 교환', '깊은 정서적 교감', '직관적인 이해'],
-    challenge: ['우유부단할 수 있음', '걱정이 많음', '현실 도피 경향']
+    traits: ['유연하고 지혜로운 통찰력을 가진'],
+    strengths: ['깊은 정서적 교감을 통해 서로를 치유하는'],
+    weaknesses: ['걱정이 많고 우유부단하여 실행력이 떨어질 수 있는'],
+    advice: ['현실적인 문제를 회피하지 않고 직면하는 용기가 필요한']
   }
 };
 
-function generateGoodPoints(distA: ElementDistribution, distB: ElementDistribution, personA: PersonInput, personB: PersonInput): string[] {
-  const points: string[] = [];
+function generateEnhancedPoints(distA: ElementDistribution, distB: ElementDistribution, personA: PersonInput, personB: PersonInput) {
   const dominantA = getDominantElement(distA);
   const dominantB = getDominantElement(distB);
+  const sameElement = dominantA === dominantB;
+
+  const goodPoints: string[] = [];
+  const cautionPoints: string[] = [];
+  const communicationTips: string[] = [];
+  const detailedAnalysis: string[] = [];
+
+  // 1. 상세 분석 (강점 -> 이유 -> 현실적 주의점 구조)
+  if (sameElement) {
+    detailedAnalysis.push(`두 분 모두 ${ELEMENT_DESCRIPTIONS[dominantA].traits[0]} 성향을 공유하고 있습니다. 같은 가치관을 가졌기에 서로를 깊이 이해하는 강점이 있지만, 때로는 비슷한 단점까지 증폭되어 주도권 경쟁이 일어날 가능성이 있습니다.`);
+  } else {
+    detailedAnalysis.push(`${personA.name}님의 ${ELEMENT_DESCRIPTIONS[dominantA].traits[0]} 면모와 ${personB.name}님의 ${ELEMENT_DESCRIPTIONS[dominantB].traits[0]} 면모가 만난 조합입니다. 서로 다른 매력에 끌려 활력을 얻는 경향이 있으나, 소통 방식의 차이로 인한 오해가 생기지 않도록 현실적인 조율이 필요할 것으로 보입니다.`);
+  }
+
+  // 2. 잘 맞는 점
+  if (sameElement) {
+    goodPoints.push(`두 분은 ${ELEMENT_DESCRIPTIONS[dominantA].strengths[0]} 부분에서 완벽한 호흡을 보여주는 경향이 있습니다.`);
+  } else {
+    goodPoints.push(`${personA.name}님의 추진력과 ${personB.name}님의 포용력이 조화를 이루어 긍정적인 시너지를 내는 경향이 있습니다.`);
+  }
   
   if (isGenerating(dominantA, dominantB)) {
-    points.push(`${personA.name}님의 ${ELEMENT_NAMES[dominantA]} 기운이 ${personB.name}님의 ${ELEMENT_NAMES[dominantB]} 기운과 상생 관계로, 서로에게 긍정적인 에너지를 줍니다.`);
+    goodPoints.push(`한 사람의 에너지가 상대방의 부족한 부분을 채워주는 상생의 흐름이 강하게 나타나는 관계입니다.`);
   }
-  
-  if (dominantA === dominantB) {
-    points.push(`두 분 모두 ${ELEMENT_NAMES[dominantA]} 기운이 강해 서로를 깊이 이해할 수 있습니다.`);
-  }
-  
-  const traitA = ELEMENT_TRAITS[dominantA].positive[0];
-  const traitB = ELEMENT_TRAITS[dominantB].positive[1];
-  points.push(`${personA.name}님은 ${traitA}하고, ${personB.name}님은 ${traitB}하는 조합입니다.`);
-  
-  if (points.length < 3) {
-    points.push('서로 다른 관점을 통해 균형 잡힌 결정을 내릴 수 있습니다.');
-  }
-  
-  return points.slice(0, 3);
-}
+  goodPoints.push('서로의 독립적인 공간과 시간을 존중하며 안정적인 거리를 유지하는 지혜를 발휘하기 쉽습니다.');
 
-function generateCautionPoints(distA: ElementDistribution, distB: ElementDistribution, personA: PersonInput, personB: PersonInput): string[] {
-  const points: string[] = [];
-  const dominantA = getDominantElement(distA);
-  const dominantB = getDominantElement(distB);
-  
-  if (isControlling(dominantA, dominantB)) {
-    points.push(`${ELEMENT_NAMES[dominantA]}와 ${ELEMENT_NAMES[dominantB]}는 상극 관계로, 의견 충돌 시 감정 조절이 필요합니다.`);
-  }
-  
-  const challengeA = ELEMENT_TRAITS[dominantA].challenge[0];
-  const challengeB = ELEMENT_TRAITS[dominantB].challenge[0];
-  
-  points.push(`${personA.name}님은 ${challengeA}는 경향이 있으니 주의가 필요합니다.`);
-  points.push(`${personB.name}님은 ${challengeB}는 경향이 있으니 이해가 필요합니다.`);
-  
-  return points.slice(0, 3);
-}
-
-function generateCommunicationTips(distA: ElementDistribution, distB: ElementDistribution): string[] {
-  const dominantA = getDominantElement(distA);
-  const dominantB = getDominantElement(distB);
-  
-  const tips: string[] = [];
-  
-  const elementTips: Record<Element, string> = {
-    '목': '성장과 미래에 대한 이야기로 공감대를 형성하세요.',
-    '화': '감정을 솔직하게 표현하되, 상대방의 감정도 존중하세요.',
-    '토': '구체적인 계획과 실용적인 제안으로 대화하세요.',
-    '금': '논리적이고 명확한 의사소통을 하되, 융통성을 가지세요.',
-    '수': '깊은 대화와 경청으로 서로를 이해하세요.'
-  };
-  
-  tips.push(elementTips[dominantA]);
-  tips.push(elementTips[dominantB]);
-  
-  if (isControlling(dominantA, dominantB)) {
-    tips.push('의견 충돌 시 잠시 시간을 두고 대화를 재개하세요.');
-  } else if (isGenerating(dominantA, dominantB)) {
-    tips.push('서로의 장점을 칭찬하고 격려하는 습관을 가지세요.');
+  // 3. 주의할 점
+  if (sameElement) {
+    cautionPoints.push(`두 분 모두 ${ELEMENT_DESCRIPTIONS[dominantA].weaknesses[0]} 경향이 있어 다툼 시 해결이 늦어질 수 있습니다.`);
   } else {
-    tips.push('정기적으로 서로의 생각과 감정을 나누는 시간을 가지세요.');
+    cautionPoints.push(`${personA.name}님의 성급함과 ${personB.name}님의 신중함이 부딪혀 의사결정 과정에서 피로감이 생길 가능성이 있습니다.`);
   }
-  
-  return tips.slice(0, 3);
+  cautionPoints.push('사소한 서운함이 쌓여 큰 오해로 번지지 않도록 즉각적인 감정 해소가 필요한 구조입니다.');
+
+  // 4. 커뮤니케이션 팁
+  if (sameElement) {
+    communicationTips.push(`두 분은 ${ELEMENT_DESCRIPTIONS[dominantA].advice[0]} 태도가 관계의 핵심이 되는 경향이 있습니다.`);
+  } else {
+    communicationTips.push(`${personA.name}님은 조금 더 경청하고, ${personB.name}님은 조금 더 솔직하게 표현하는 연습이 도움이 될 가능성이 큽니다.`);
+  }
+  communicationTips.push('결과보다는 과정을 공유하며 정서적 유대감을 높이는 대화법을 추천하는 편입니다.');
+
+  return {
+    goodPoints: Array.from(new Set(goodPoints)).slice(0, 3),
+    cautionPoints: Array.from(new Set(cautionPoints)).slice(0, 3),
+    communicationTips: Array.from(new Set(communicationTips)).slice(0, 3),
+    detailedAnalysis: Array.from(new Set(detailedAnalysis))
+  };
 }
 
 function generateSummary(score: number, grade: string, dominantA: Element, dominantB: Element, personA: PersonInput, personB: PersonInput): string {
   const gradeMessages: Record<string, string> = {
-    '최고': `${personA.name}님과 ${personB.name}님은 천생연분! ${ELEMENT_NAMES[dominantA]}와 ${ELEMENT_NAMES[dominantB]}의 조화가 빛나는 최고의 궁합입니다.`,
-    '좋음': `${personA.name}님과 ${personB.name}님은 서로를 성장시키는 좋은 인연입니다. ${ELEMENT_NAMES[dominantA]}와 ${ELEMENT_NAMES[dominantB]}가 조화를 이룹니다.`,
+    '최고': `${personA.name}님과 ${personB.name}님은 천생연분입니다. ${ELEMENT_NAMES[dominantA]}와 ${ELEMENT_NAMES[dominantB]}의 조화가 빛나는 최고의 궁합으로 보이는 경향이 있습니다.`,
+    '좋음': `${personA.name}님과 ${personB.name}님은 서로를 성장시키는 좋은 인연입니다. ${ELEMENT_NAMES[dominantA]}와 ${ELEMENT_NAMES[dominantB]}가 조화를 이룰 가능성이 큽니다.`,
     '보통': `${personA.name}님과 ${personB.name}님은 서로 노력하면 좋은 관계를 만들 수 있는 인연입니다.`,
-    '주의': `${personA.name}님과 ${personB.name}님은 서로 이해하고 배려하는 노력이 특히 필요한 인연입니다.`
+    '주의': `${personA.name}님과 ${personB.name}님은 서로 이해하고 배려하는 노력이 특히 필요한 인연으로 해석됩니다.`
   };
   
   return gradeMessages[grade];
-}
-
-function generateDetailedAnalysis(distA: ElementDistribution, distB: ElementDistribution, personA: PersonInput, personB: PersonInput): string[] {
-  const analysis: string[] = [];
-  const dominantA = getDominantElement(distA);
-  const dominantB = getDominantElement(distB);
-  
-  analysis.push(`${personA.name}님은 ${ELEMENT_NAMES[dominantA]} 기운이 가장 강하며, ${ELEMENT_TRAITS[dominantA].positive[0]}하는 성향을 가지고 있습니다.`);
-  analysis.push(`${personB.name}님은 ${ELEMENT_NAMES[dominantB]} 기운이 가장 강하며, ${ELEMENT_TRAITS[dominantB].positive[0]}하는 성향을 가지고 있습니다.`);
-  
-  if (isGenerating(dominantA, dominantB)) {
-    analysis.push(`두 분의 오행은 상생 관계로, 한 사람의 기운이 다른 사람의 기운을 북돋아주는 관계입니다.`);
-  } else if (isControlling(dominantA, dominantB)) {
-    analysis.push(`두 분의 오행은 상극 관계로, 서로의 기운이 부딪힐 수 있으니 이해와 양보가 필요합니다.`);
-  } else if (dominantA === dominantB) {
-    analysis.push(`두 분은 같은 오행 기운을 가져 서로를 깊이 이해하지만, 비슷한 단점도 공유할 수 있습니다.`);
-  } else {
-    analysis.push(`두 분의 오행은 직접적인 상생/상극 관계는 아니지만, 서로 다른 관점으로 균형을 이룰 수 있습니다.`);
-  }
-  
-  return analysis;
 }
 
 function generateElementRelationAnalysis(distA: ElementDistribution, distB: ElementDistribution): string {
@@ -406,6 +383,8 @@ export function calculateCompatibility(input: CompatibilityInput): Omit<Compatib
   const bestRelationshipType: '연인' | '부부' | '동업' | '친구' = 
     score >= 85 ? '부부' : score >= 70 ? '연인' : score >= 50 ? '친구' : '동업';
   
+  const enhancedContent = generateEnhancedPoints(distA, distB, input.personA, input.personB);
+
   return {
     personA: input.personA,
     personB: input.personB,
@@ -418,9 +397,6 @@ export function calculateCompatibility(input: CompatibilityInput): Omit<Compatib
     bestRelationshipType,
     elementDistributionA: distA,
     elementDistributionB: distB,
-    goodPoints: generateGoodPoints(distA, distB, input.personA, input.personB),
-    cautionPoints: generateCautionPoints(distA, distB, input.personA, input.personB),
-    communicationTips: generateCommunicationTips(distA, distB),
-    detailedAnalysis: generateDetailedAnalysis(distA, distB, input.personA, input.personB),
+    ...enhancedContent
   };
 }
