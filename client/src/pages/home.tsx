@@ -14,6 +14,7 @@ export default function HomePage() {
   
   const tests = [
     { emoji: '🎆', iconBgColor: '#FEF08A', key: 'fortune2026', href: '/fortune2026-test', isComingSoon: false },
+    { emoji: '💑', iconBgColor: '#FFD1DC', key: 'sajuCompatibility', href: '/saju-compatibility-test', isComingSoon: false },
     { emoji: '🔮', iconBgColor: '#E9D5FF', key: 'astrology', href: '/astrology-test', isComingSoon: false },
     { emoji: '🧠', iconBgColor: '#E9D5FF', key: 'mbti', href: '/mbti-test', isComingSoon: false },
     { emoji: '☯️', iconBgColor: '#DBEAFE', key: 'fiveElements', href: '/five-elements-test', isComingSoon: false },
@@ -37,7 +38,6 @@ export default function HomePage() {
     { emoji: '💕', iconBgColor: '#FFD1DC', key: 'compatibility', href: '/compatibility-test', isComingSoon: false },
     { emoji: '🧠', iconBgColor: '#FFE5CC', key: 'adhd', href: '/adhd-test', isComingSoon: false },
     { emoji: '🎯', iconBgColor: '#E9D5FF', key: 'borderlineStyle', href: '/borderline-style-test', isComingSoon: false },
-    { emoji: '💑', iconBgColor: '#FFD1DC', key: 'sajuCompatibility', href: '/saju-compatibility-test', isComingSoon: false },
   ].map((test) => ({
     ...test,
     title: t(`tests.${test.key}.title`),
