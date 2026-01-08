@@ -3,6 +3,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useViewCount } from '@/hooks/useViewCount';
 import { Button } from '@/components/ui/button';
 import { Moon, Sun, Globe, Eye } from 'lucide-react';
+import PwaInstallButton from '@/components/PwaInstallButton';
 
 export default function Header() {
   const { theme, toggleTheme } = useTheme();
@@ -20,6 +21,8 @@ export default function Header() {
           </div>
           
           <div className="flex gap-2">
+            <PwaInstallButton />
+            
             <Button
               size="sm"
               variant="outline"
