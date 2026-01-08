@@ -78,7 +78,7 @@ export default function SajuCompatibilityResultPage() {
   const { toast } = useToast();
   const [copied, setCopied] = useState(false);
 
-  const searchParams = new URLSearchParams(location.split('?')[1] || '');
+  const searchParams = new URLSearchParams(window.location.search);
   const resultId = searchParams.get('id');
 
   const { data: result, isLoading, error } = useQuery<CompatibilityResult>({
